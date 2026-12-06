@@ -1,11 +1,44 @@
 package atf.j2.governance;
 import atf.testkit.AtfComponentTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.*;
 import java.util.regex.Pattern;
 import static org.junit.jupiter.api.Assertions.*;
 @AtfComponentTest
 public class J2DocumentationGovernanceTest {
+    private static final String STRATEGY = "docs/ATF_TestingStrategy.md";
+    private static final String SAGA_SCOPE = "| E2E | `NOT RUN` |";
+
+    @Test void declaresCanonicalStrategyAndUnrunSaga() throws Exception {
+        requireStrategy(J2Project.root());
+    }
+
+    @Test void missingStrategyBrokenRouteAndUnsupportedSagaPassAreRejected(@TempDir Path root) throws Exception {
+        Files.createDirectory(root.resolve("docs"));
+        Files.writeString(root.resolve("README.md"), "[Strategy](" + STRATEGY + ")\n");
+        Path strategy = root.resolve(STRATEGY);
+        assertTrue(assertThrows(AssertionError.class, () -> requireStrategy(root)).getMessage().contains("DOC-STRATEGY-PATH"));
+        Files.writeString(strategy, "| E2E | PASS | Unsupported result |\n");
+        assertTrue(assertThrows(AssertionError.class, () -> requireStrategy(root)).getMessage().contains("DOC-STRATEGY-SCOPE"));
+        Files.writeString(strategy, SAGA_SCOPE + " Scope only |\n");
+        requireStrategy(root);
+        Files.writeString(root.resolve("README.md"), "# Missing strategy link\n");
+        assertTrue(assertThrows(AssertionError.class, () -> requireStrategy(root)).getMessage().contains("DOC-STRATEGY-LINK"));
+    }
+
+    private static void requireStrategy(Path root) throws Exception {
+        Path strategy = root.resolve(STRATEGY);
+        assertTrue(Files.isRegularFile(strategy), "DOC-STRATEGY-PATH: publish " + STRATEGY);
+        assertTrue(Files.readString(root.resolve("README.md")).contains("](" + STRATEGY + ")"),
+                "DOC-STRATEGY-LINK: link the canonical strategy from README.md");
+        var sagaRows = Files.readAllLines(strategy).stream().filter(line -> line.startsWith("| E2E |")).toList();
+        assertEquals(1, sagaRows.size(),
+                "DOC-STRATEGY-SCOPE: publish one saga status");
+        assertTrue(sagaRows.getFirst().startsWith(SAGA_SCOPE),
+                "DOC-STRATEGY-SCOPE: a complete saga needs new native proof");
+    }
+
     @Test void keepsMarkdownTargetsRealAndDiagramsExplained() throws Exception {
         Path root = J2Project.root();
         try (var files = Files.walk(root)) {

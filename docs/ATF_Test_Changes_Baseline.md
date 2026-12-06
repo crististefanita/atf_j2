@@ -4936,3 +4936,19 @@ testChanges:
 Exemplele sunt extrase din README-uri și verificate pe JAR-urile fizice. Schimbarea păstrează perechile publicate și oracolele existente.
 
 </details>
+
+## Controlul strategiei de testare J2
+
+Strategia canonică păstrează ghidul și rutele existente. Controlul verifică documentul lipsă, navigarea ruptă și refuzul unui verdict de sagă fără dovadă.
+
+```yaml
+testChanges:
+  - id: J2-TEST-STRATEGY-ROUTE
+    status: VERIFIED
+    base: 3349313b34f4499bdf7e8d82a0383fe720b269bd
+    expires: 2026-12-21
+    reason: Păstrează ruta normativă a strategiei și limitele dovezii pentru saga Eventuate.
+    proof: 'mvn -B -pl atf-tests -am -Dtest=J2DocumentationGovernanceTest#declaresCanonicalStrategyAndUnrunSaga+missingStrategyBrokenRouteAndUnsupportedSagaPassAreRejected -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/j2/governance/J2DocumentationGovernanceTest.java
+```

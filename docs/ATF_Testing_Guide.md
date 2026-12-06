@@ -2,6 +2,8 @@
 
 ## Pe scurt
 
+[Strategia de testare J2](ATF_TestingStrategy.md) stabilește selecția și limitele dovezii. Ghidul păstrează inventarul și comenzile.
+
 J2 verifică Eventuate prin componente MOCK și SQL embedded și are acceptanță separată pentru infrastructura Kafka reală.
 Reporting este consumat ca JAR; auditul HTML se face extern, fără a cere modulul UI.
 
@@ -13,7 +15,7 @@ Reporting este consumat ca JAR; auditul HTML se face extern, fără a cere modul
 | guvernanță | [WholeAtfGovernanceSuiteTest](../atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java) | catalog, boundaries, selecții, documente, Git și JAR fizic |
 | infrastructură offline | [Setup contracts](../atf-setup/tests/Test-SetupContracts.ps1) | scripturi, configurație, ownership și proces; fără broker |
 | infrastructură reală | [Setup Kafka](../atf-setup/README.md) și proba Java Setup | engine, metadata și livrare corelată; fără certificarea efectelor Eventuate |
-| integration Eventuate | clientul/observerul framework-ului, de implementat | corelare de mesaje și efecte independente, cu provenance distinctă |
+| integrare | [Observatorul Kafka și citirile SQL](../atf-test-eventuate/README.md#live-și-sql-generic--intrări-curente) | probă de infrastructură cu proveniență proprie |
 | E2E | planul [Eventuate](ATF_Eventuate_Integration.md) | saga și efectele persistente; încă nedemonstrate |
 
 ## Traseul canonic al unei verificări
