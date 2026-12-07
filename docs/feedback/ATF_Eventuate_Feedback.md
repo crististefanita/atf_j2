@@ -25,6 +25,11 @@ Cele trei clase E2E sunt opt-in, finite și compilate; nu sunt încă acceptate 
 și randările inspectate; readiness, schema și cleanup-ul sunt probate inclusiv negativ.
 Fără timeout mărit sau replay al mutațiilor. Mongo/CQRS nu este inclus în rețeta redusă actuală.
 
+[Calificarea dosarului public](ATF_Reporting_Consumer_Feedback.md#report-j2-publication) leagă verdictul nativ de Extent.
+
+- Adăugați probe pentru Kafka sau MySQL indisponibil, HTTP ori CDC nepregătit și schemă incompatibilă. Fiecare refuz consemnează precondiția și verifică zero apeluri de creare client/comandă.
+- Verificați curățarea datelor după succes și după o excepție survenită după dispatch. Păstrați cauza inițială și numărul mutațiilor efective.
+
 ## EVT-IDEMPOTENCY-02 — prioritate 88
 
 După acceptanța aplicației, separați duplicatul de transport cu același message ID de operația

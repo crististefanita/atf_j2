@@ -10,7 +10,7 @@ consumată. Reporting se întreține în J0; Shop/AutoEx, UI și Debug UI au own
 
 | Ordine | Owner J2 / impact local | Prioritate | Dovada care lipsește |
 |---:|---|---:|---|
-| 1 | [Eventuate](ATF_Eventuate_Feedback.md) | 90 | readiness HTTP/CDC, schema și trei cazuri reale individual/prin suită |
+| 1 | [Eventuate](ATF_Eventuate_Feedback.md) | 90 | readiness HTTP/CDC, schema, trei cazuri reale și [dosarul calificat](ATF_Reporting_Consumer_Feedback.md#report-j2-publication) |
 | 2 | [Dependențe Reporting](ATF_Reporting_Consumer_Feedback.md) | J0 | proiecția SQL semantică și geometria RESULT; J2 acceptă binarul după livrare |
 | 3 | [SQL](ATF_SQL_Feedback.md) | 85 | mapper aplicație corelat cu snapshot-urile generice și schema reală |
 | 4 | [Setup](ATF_Setup_Feedback.md) | 84 | cauza primară la eșecul receipt-ului, ownership fizic și reluare după restart |
