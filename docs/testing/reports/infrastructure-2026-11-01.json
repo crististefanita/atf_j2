@@ -1,0 +1,17 @@
+{
+  "status" : "PASS",
+  "source" : "REAL_INFRASTRUCTURE_SYNTHETIC_BUSINESS_EVENT",
+  "applicationAcceptance" : "NOT_RUN",
+  "checks" : 14,
+  "sqlExecutions" : 2,
+  "kafkaCaptures" : 1,
+  "executionElapsed" : "PT5.576100906S",
+  "assertionMaxDisplayCharacters" : 240,
+  "bodyMaxDisplayCharacters" : 12000,
+  "artifactAudits" : {
+    "EXTENT" : "PASS",
+    "FALLBACK" : "PASS"
+  },
+  "coreCodeSource" : "file:/tmp/atf-runtime/lib/atf-core-1.0.0-c2.jar",
+  "reportingCodeSource" : "file:/tmp/atf-runtime/lib/atf-reporting-1.0.0-j10.jar"
+}

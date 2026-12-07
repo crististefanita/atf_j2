@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "representation": "PUBLIC_PROJECTION_OF_MAVEN_SUREFIRE_XML",
+  "sourceCommit": "02460aff693b5e44e28c26cd4ed1e0dc73475c05",
+  "runner": "Maven Surefire / JUnit Platform",
+  "runDate": "2026-12-07",
+  "tests": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "suite": "EventuateComponentSuite",
+      "report": "eventuate-component-extent.html",
+      "reportSha256": "3223dcd9e9e9c50d121fb810987c3e22ea7f3f53a50250b71a0400bcaf46fe79",
+      "scenarios": [
+        {
+          "className": "atf.eventuate.tests.component.EventuateApiContractComponentTest",
+          "method": "validatesObservedOrderAgainstIndependentContract(RecordedAssertions, EventuateEvidence)",
+          "seconds": "21.605",
+          "status": "PASS",
+          "nativeFile": "TEST-atf.eventuate.tests.component.EventuateApiContractComponentTest.xml",
+          "nativeSha256": "35c53dd2af56a2d91aed8fcb0ce7160c7f87e70e3700af46d35b9f429268c42a"
+        },
+        {
+          "className": "atf.eventuate.tests.component.EventuateConvergenceComponentTest",
+          "method": "separatesReadRetryFromConvergenceAndNeverReplaysCreation(RecordedAssertions, EventuateEvidence)",
+          "seconds": "4.967",
+          "status": "PASS",
+          "nativeFile": "TEST-atf.eventuate.tests.component.EventuateConvergenceComponentTest.xml",
+          "nativeSha256": "9f5f7ac6773461f5d5ba5d96cfedd7611f74e4d36dbcd40051ec199cb17e2e8e"
+        },
+        {
+          "className": "atf.eventuate.tests.component.EventuateMessageEvidenceComponentTest",
+          "method": "auditsDuplicateDeliveryWitnessWithoutClaimingRealBrokerProcessing(RecordedAssertions)",
+          "seconds": "0.523",
+          "status": "PASS",
+          "nativeFile": "TEST-atf.eventuate.tests.component.EventuateMessageEvidenceComponentTest.xml",
+          "nativeSha256": "1522d3dd837bd2833fd7be4e22a62649b31515a092f0014041806cee570021bf"
+        }
+      ]
+    },
+    {
+      "suite": "EventuateSqlComponentSuite",
+      "report": "eventuate-sql-extent.html",
+      "reportSha256": "3529d661b7d47eb601c2633bdb807037f51e0edc2364d10e2e8c57403243a9b0",
+      "scenarios": [
+        {
+          "className": "atf.eventuate.tests.component.sql.EventuateSqlTransactionComponentTest",
+          "method": "readsCommittedEffectsThroughIndependentConnections(RecordedAssertions, EventuateEvidence)",
+          "seconds": "2.144",
+          "status": "PASS",
+          "nativeFile": "TEST-atf.eventuate.tests.component.sql.EventuateSqlTransactionComponentTest.xml",
+          "nativeSha256": "1496834b1eef660db1f75073111872521853b222f0ecd23498dcb39bbcea968e"
+        },
+        {
+          "className": "atf.eventuate.tests.component.sql.EventuateSqlIdentityComponentTest",
+          "method": "rejectsWrongEffectsWithoutImplementingDeduplication(RecordedAssertions, EventuateEvidence)",
+          "seconds": "0.457",
+          "status": "PASS",
+          "nativeFile": "TEST-atf.eventuate.tests.component.sql.EventuateSqlIdentityComponentTest.xml",
+          "nativeSha256": "5065764acc0e3635210f2ae4c400e9b0981a5a0413cd6c2ccee12fb487064996"
+        },
+        {
+          "className": "atf.eventuate.tests.component.sql.EventuateSqlFailureComponentTest",
+          "method": "preservesSqlFailureAndNeverPromotesPartialEvidenceToPass(RecordedAssertions, EventuateEvidence)",
+          "seconds": "1.14",
+          "status": "PASS",
+          "nativeFile": "TEST-atf.eventuate.tests.component.sql.EventuateSqlFailureComponentTest.xml",
+          "nativeSha256": "c49640c62a28019d8a45b68c70ea2b749774f6a90e468ef65b8c261e46dfb946"
+        }
+      ]
+    }
+  ]
+}

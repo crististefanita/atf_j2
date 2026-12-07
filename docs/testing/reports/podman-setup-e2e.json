@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "representation": "PUBLIC_PROJECTION_OF_NATIVE_SETUP_RECEIPT",
+  "sourceCommit": "02460aff693b5e44e28c26cd4ed1e0dc73475c05",
+  "source": "REAL_REMOTE_PODMAN_E2E",
+  "observedAtUtc": "2026-12-07T06:44:55.5600238Z",
+  "status": "PASS",
+  "rounds": [
+    {
+      "name": "round-1",
+      "status": "PASS"
+    },
+    {
+      "name": "round-2",
+      "status": "PASS"
+    }
+  ],
+  "acceptance": "PASS",
+  "limitation": "Remote Podman provisioning only; no guest WSL2, Kafka or Eventuate claim.",
+  "probeIds": [
+    "5b57df7b592b4cc8960af6efc12d05fd",
+    "ff975108c3fc4dcfae4aeb3562fab294"
+  ],
+  "imageId": "e2ac70e7319a02c5a477f5825259bd118b94e8b02c279c67afa63adab6d8685b",
+  "nativeSha256": "23f59840d8152aefe5865c750413d79b26c7baa3e11e51601e90b0c170337610"
+}

@@ -21,4 +21,4 @@ Componentele păstrează cazul reproductibil și așteptarea independentă. Rule
 - Păstrează separat recepțiile componentelor, infrastructurii și sagăi. Admiterea unei probe intermediare susține numai afirmația observată.
 - Rulează în staging extern, cu pregătirea și curățarea deținute de selecția respectivă.
 
-[Scopul J2](ATF_J2_Scope.md) · [Dovezi Reporting](ATF_Reporting_Consumer.md) · [Execuție izolată](ATF_Build_And_Execution_Safety.md)
+[Scopul J2](ATF_J2_Scope.md) · [Dovezi Reporting](ATF_Reporting_Consumer.md) · [Execuție izolată](ATF_Build_And_Execution_Safety.md) · [Rapoarte de testare](testing/reports/README.md)

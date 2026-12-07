@@ -84,7 +84,7 @@ consumer. POM-urile sunt autoritatea pentru muchiile complete.
 
 ## Harta straturilor de test
 
-[Strategia de testare](docs/ATF_TestingStrategy.md) explică selecția probelor și perimetrul acceptării.
+[Strategia de testare](docs/ATF_TestingStrategy.md) explică selecția probelor și perimetrul acceptării. [Rapoartele de testare](docs/testing/reports/README.md) păstrează selecțiile reproductibile și dovezile publicate.
 
 | Nivel | Dovadă curentă sau criteriu |
 |---|---|
