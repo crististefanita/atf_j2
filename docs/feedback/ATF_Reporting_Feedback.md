@@ -3,7 +3,7 @@
 ## Pe scurt
 
 Implementarea și backlog-ul Reporting sunt întreținute numai în
-[J0 Reporting](../../../atf_j0/docs/feedback/ATF_Reporting_Feedback.md).
+[J0 Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Reporting_Feedback.md).
 J2 consumă JAR-ul; [feedback-ul adoptării](ATF_Reporting_Consumer_Feedback.md)
 deține impactul local și proba de revalidare.
 

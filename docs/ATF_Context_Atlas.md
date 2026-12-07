@@ -14,7 +14,7 @@ J2 dezvoltă framework-ul Kafka/mesagerie în jurul unui singur modul de test, c
 | request/response | [EventuateApiClient](../atf-test-eventuate/src/main/java/atf/eventuate/api/EventuateApiClient.java) | binding MOCK implicit: POST o tentativă, GET 503 cel mult două; seam separat pentru executori/politici/provenance explicite |
 | snapshot terminal | [EventuateExchange](../atf-test-eventuate/src/main/java/atf/eventuate/evidence/EventuateExchange.java), [collector](../atf-test-eventuate/src/main/java/atf/eventuate/evidence/EventuateEvidence.java) | Completed sau Terminal în ordinea și faza capturării; aceeași excepție, fără răspuns inventat și fără dublarea callback-ului |
 | script finit | [ScriptedApiTransport](../atf-test-eventuate/src/main/java/atf/eventuate/mock/ScriptedApiTransport.java) | ordonat, strict, fără răspuns verde când se epuizează ruta |
-| fixture JSON Mock | [contract](../../atf_j0/atf-mock/README.md#json-strict-și-potrivire-numerică-exactă), [parser](../../atf_j0/atf-mock/src/main/java/atf/mock/MockJsonDocument.java) | expected furnizat, request și response write consumă documentul complet; duplicate și coerciția YAML sunt refuzate; raw read și wildcard rămân fixture-uri explicite |
+| fixture JSON Mock | [contract](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-mock/README.md#json-strict-%C8%99i-potrivire-numeric%C4%83-exact%C4%83), [parser](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-mock/src/main/java/atf/mock/MockJsonDocument.java) | expected furnizat, request și response write consumă documentul complet; duplicate și coerciția YAML sunt refuzate; raw read și wildcard rămân fixture-uri explicite |
 | convergență | [OrderAwaiter](../atf-test-eventuate/src/main/java/atf/eventuate/await/OrderAwaiter.java) | clock/pause injectate; aplică OrderContract integral la fiecare observație; un răspuns corect sosit după deadline nu converge |
 | eșec de convergență | [contract și diagramă](../atf-test-eventuate/README.md#istoricul-convergenței--snapshot-terminal), [snapshot](../atf-test-eventuate/src/main/java/atf/eventuate/await/OrderConvergenceSnapshot.java) | un snapshot per invocare, aceeași excepție și cauză, fără replay; clock defect înseamnă timp necunoscut, iar zero observații nu inventează un ordin |
 | identitate business | [OrderContract](../atf-test-eventuate/src/main/java/atf/eventuate/validation/OrderContract.java) | expected independent: ID, stare și rejectionReason; decodorul refuză overflow înainte de long și păstrează limitele signed long |
@@ -25,7 +25,7 @@ J2 dezvoltă framework-ul Kafka/mesagerie în jurul unui singur modul de test, c
 | boundary JSON strict | [contract binar](ATF_Core_Consumer.md#document-json-complet-și-evidence-fidel) | Core refuză trailing content și duplicate; Mock/Validation folosesc primitiva strictă comună, cu politicile proprii pentru null |
 | comparație scalară | [contract](../atf-validation/README.md#egalitate-scalară--fără-coerciția-containerelor), [regresie](../atf-validation/src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java) | aceeași regulă pentru path și fiecare proprietate din array; string gol real acceptat, containere refuzate; null textual compatibil, tipul cerut separat |
 | media type JSON | [contract](../atf-validation/README.md#content-type--clasificare-semantică-json), [regresie](../atf-validation/src/test/java/atf/validation/media/JsonMediaTypeContractTest.java) | cinci contracte canonice delegă tipul/subtipul către Core; parametrii nu imită JSON; contains literal și validarea body-ului sunt independente |
-| politica auditului Kit | [contract și pachete](../lib/README.TestKit.md#scope-și-integrare), [regresia TEST_BODY](../../atf_j0/atf-test-kit/src/test/java/atf/testkit/assertions/requirements/TestBodyAssertionRequirementComponentTest.java) | audit general în assertions, politica în requirements; prag opt per pachet, main și cazurile păstrate |
+| politica auditului Kit | [contract și pachete](../lib/README.TestKit.md#scope-și-integrare), [regresia TEST_BODY](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-test-kit/src/test/java/atf/testkit/assertions/requirements/TestBodyAssertionRequirementComponentTest.java) | audit general în assertions, politica în requirements; prag opt per pachet, main și cazurile păstrate |
 | audit JUnit | [EventuateComponentExtension](../atf-test-eventuate/src/test/java/atf/eventuate/tests/support/EventuateComponentExtension.java) | Kit decide o singură dată; adaptorul transferă comparațiile fără reevaluare |
 | raport | [ComponentReportRun](../atf-test-eventuate/src/main/java/atf/eventuate/reporting/ComponentReportRun.java) | owner serial class/suite; trei faze, close înaintea notificării căii absolute |
 | infrastructură | [Setup atlas](ATF_Setup_Atlas.md) | Kafka remote și Java Windows demonstrate individual/prin două runde; revalidarea engine-ului și rutei rămâne obligatorie |
@@ -38,8 +38,8 @@ Reporting este binarul consumat; proveniența J6 (demo2) și J7 rămâne istoric
 
 | Schimbare | Contract și probă |
 |---|---|
-| mască literală și Authorization quoted/trunchiat | [Core security](../../atf_j0/atf-core/src/main/java/atf/core/security/README.md); comparație originală → redacție → preview → Extent/fallback |
-| MIME și headere efective | [Core HTTP](../../atf_j0/atf-core/README.md#media-type-headere-și-vocabular-de-protocol); tip/subtip, precedență și o singură expediere |
+| mască literală și Authorization quoted/trunchiat | [Core security](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/src/main/java/atf/core/security/README.md); comparație originală → redacție → preview → Extent/fallback |
+| MIME și headere efective | [Core HTTP](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/README.md#media-type-headere-%C8%99i-vocabular-de-protocol); tip/subtip, precedență și o singură expediere |
 | sursă compilabilă versus output | [ATF Tests](../atf-tests/README.md#inventarul-comun-al-surselor-java); descoperire POM separată de parcurgerea rădăcinii Java |
 | import comun în J2 | [manifestul platformei](../atf-tests/README.md#proveniența-surselor-platformei-j2); import și adaptări locale revizuite, istoric al amprentelor și gate J2 strict; relocările de probe păstrează path-ul anterior |
 
@@ -131,7 +131,7 @@ cere efectele aplicației și corelare SQL/Kafka; proba H2 nu îl închide.
 - [SqlEvidencePublisher](../atf-test-eventuate/src/main/java/atf/eventuate/reporting/SqlEvidencePublisher.java) publică fapte prin ReportObservation și rânduri JSON, nu un pas SQL dedicat. Snapshot-ul vechi Eventuate este o proiecție de domeniu.
 - Noul [atf-sql](../atf-sql/README.md) capturează template, binds typed, schema ordonată și celule din aceeași execuție. Adaptorul său publică momentan observations JSON, fără pas SQL nativ.
 
-[Cererea canonică J0](../../atf_j0/docs/feedback/ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile)
+[Cererea canonică J0](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-%C8%99i-rezultate-auditabile)
 propune pași SQL neutri și bugete distincte pentru query și rezultate.
 [Adoptarea J2](feedback/ATF_Reporting_Consumer_Feedback.md#sql--handoff-către-j0-și-adoptare-ulterioară)
 cere integrarea snapshot-ului generic cu un candidat JAR verificat; J13 și preview-ul

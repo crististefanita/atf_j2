@@ -410,7 +410,7 @@ Limitele implementării rămân explicite:
 
 - `AMBIGUOUS` există în enum, dar evaluatorul nu îl produce.
 - Run ledger, lifecycle, review/state, reporting și regression delta rămân în [feedback-ul AI](../docs/feedback/README_AI_Evaluation.md).
-- Modelele țintă și deciziile de boundary sunt în [designul AI](../../atf_j0/docs/ATF_AI_Evaluation_Design.md); schemele propuse nu sunt semnături suplimentare ale API-ului implementat.
+- Modelele țintă și deciziile de boundary sunt în [designul AI](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/architecture/ATF_AI_Evaluation_Design.md); schemele propuse nu sunt semnături suplimentare ale API-ului implementat.
 - `REGEX_RESTRICTED` cere un matcher cu execuție limitată; scorul tehnic existent nu este încă o rubrică business configurabilă pe caz.
 
 ## Utilizare ca JAR

@@ -118,5 +118,5 @@ JAR/POM și acceptanță proprie a J2, fără înlocuirea binarului sub aceeași
 
 ## Profil explicit și surse temporale
 
-[Contractul J0](../../atf_j0/atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) separă intenția callerului de inspecția artifactului; apelul legacy rămâne Extent/HTTP.
+[Contractul J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md#inspec%C8%9Bia-artifactului-cu-inten%C8%9Bie-explicit%C4%83) separă intenția callerului de inspecția artifactului; apelul legacy rămâne Extent/HTTP.
 The [current library provenance](../library-provenance.json) identifies the delivered binary and consumer acceptance; source and the Reporting harness remain in J0.

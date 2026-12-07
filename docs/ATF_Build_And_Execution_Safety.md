@@ -202,7 +202,7 @@ care nu este director refuză lotul fără modificări live. Preflight-ul nu cre
 părinții lipsă; directoarele se creează numai pentru fișierul executat.
 Execuția revalidează fiecare destinație; un eșec I/O ori drift apărut ulterior
 poate lăsa un lot parțial promovat. Atomicitatea rămâne per fișier, fără rollback
-al lotului; probele permanente sunt la [Core](../../atf_j0/atf-core/README.md#manifest-și-promovare-guarded).
+al lotului; probele permanente sunt la [Core](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/README.md#manifest-%C8%99i-promovare-guarded).
 
 - Verificați și recitiți starea efectivă după orice eroare; nu interpretați
   excepția ca dovadă că niciun fișier nu s-a schimbat.

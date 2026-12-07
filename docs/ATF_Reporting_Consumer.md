@@ -52,7 +52,7 @@ Catalogul live are cinci module; [scopul J2](ATF_J2_Scope.md) exclude UI/Debug
 
 ## Reporting Tests la producător
 
-Regresiile permanente și sursa rămân în [J0](../../atf_j0/atf-reporting-tests/README.md).
+Regresiile permanente și sursa rămân în [J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting-tests/README.md).
 Matricea consumerului verifică adaptorul J2 și nu substituie gate-ul bibliotecii.
 
 ## Gate-ul extern Reporting
@@ -84,7 +84,7 @@ impactul local și revalidarea cerută; backlog-ul generic este numai în J0.
 
 [Library provenance](../library-provenance.json) identifies the current Core / Reporting pair, source snapshot and independent consumer acceptance. Only the latest JAR/POM pairs are kept directly in `lib`; source and the permanent Reporting harness stay in J0.
 
-- The [inline audit contract](../../atf_j0/docs/ATF_Inline_Audit_Contract.md) owns complete PNG and assertion evidence. The [navigation contract](ATF_Large_Report_Navigation.md) owns cold readiness and unchanged deadlines.
+- The [inline audit contract](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/reporting/ATF_Inline_Audit_Contract.md) owns complete PNG and assertion evidence. The [navigation contract](ATF_Large_Report_Navigation.md) owns cold readiness and unchanged deadlines.
 
 - The latest release verification is retained beside the producer package, following [evidence retention](ATF_Workspace_Synchronization.md#release-evidence-retention). It is distinct from fresh application, device, broker and ASR execution.
 

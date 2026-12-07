@@ -84,7 +84,7 @@ Parametrul `sensitive` este o indicație pentru publisher; snapshot-ul brut răm
 dovadă în memorie. Nu logați valorile brute. Adaptorul de test maschează bind-urile
 marcate și folosește redactorul JAR pentru proiecția publicată.
 
-- Pașii SQL nativi și bugetele HTML distincte sunt cerute la [ownerul J0](../../atf_j0/docs/feedback/ATF_Reporting_Feedback.md). Preview-ul assertions rămâne **240**.
+- Pașii SQL nativi și bugetele HTML distincte sunt cerute la [ownerul J0](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-%C8%99i-rezultate-auditabile). Preview-ul assertions rămâne **240**.
 - Observațiile JSON actuale nu sunt prezentate ca un renderer SQL deja livrat.
 
 ## Verificare

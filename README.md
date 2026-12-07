@@ -80,7 +80,7 @@ consumer. POM-urile sunt autoritatea pentru muchiile complete.
 
 - [Guvernanța](atf-tests/README.md) verifică deployment-ul real, fără a reduce catalogul când lipsește un modul.
 - [Perimetrul fără browser](docs/ATF_J2_Scope.md) este protejat prin catalog explicit și probe negative; sync-ul nu restaurează modulele retrase.
-- [Reporting Tests în J0](../atf_j0/atf-reporting-tests/README.md) păstrează regresiile bibliotecii; J2 verifică propriul adaptor pe JAR.
+- [Reporting Tests în J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting-tests/README.md) păstrează regresiile bibliotecii; J2 verifică propriul adaptor pe JAR.
 
 ## Harta straturilor de test
 
@@ -151,8 +151,8 @@ Testele native se păstrează în J0, iar acceptanța pe binar rulează în TMP.
 
 | Topic | Current owner contract |
 |---|---|
-| neutral ACTION/OBSERVE, failures and assertion ownership | [Reporting API](../atf_j0/atf-reporting/README.md#neutral-ui-attribution-and-failure-ownership) |
-| complete PNG, redacted inline evidence and preview 240 | [Inline audit](../atf_j0/docs/ATF_Inline_Audit_Contract.md) |
+| neutral ACTION/OBSERVE, failures and assertion ownership | [Reporting API](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md#neutral-ui-attribution-and-failure-ownership) |
+| complete PNG, redacted inline evidence and preview 240 | [Inline audit](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/reporting/ATF_Inline_Audit_Contract.md) |
 | incremental navigation, cold readiness and original deadlines | [Navigation](docs/ATF_Large_Report_Navigation.md) |
 | latest verification note beside the producer package | [Evidence retention](docs/ATF_Workspace_Synchronization.md#release-evidence-retention) |
 

@@ -11,7 +11,7 @@ primește și verifică livrarea potrivită propriului deployment.
 | Workspace | Rol | Suprafață existentă |
 |---|---|---|
 | `atf_j0` | sursă Core/Reporting/Console/Mock/Test Kit, teste native și `atf-reporting-tests`; referință pentru contractele comune | 12 module sursă; Core și guvernanța comune reconciliate |
-| `atf_j1` | testarea AutoEx și Shop | 6 module sursă și acceptanță proprie. [Proveniență J1](../../atf_j1/library-provenance.json) |
+| `atf_j1` | testarea AutoEx și Shop | 6 module sursă și acceptanță proprie. [Proveniență J1](https://github.com/crististefanita/atf_j1/blob/main_RO/lib/library-provenance.json) |
 | `atf_j2` | WIP pentru Kafka/mesagerie, fără browser ori Shop/AutoEx | 5 module sursă și 5 biblioteci J0. Observerul Kafka are probă reală, iar aplicația Eventuate completă rămâne `NOT RUN`. [Scopul J2](ATF_J2_Scope.md) |
 | `atf_j3` | consumer speech, patru module sursă; Core și Reporting prin JAR | C3/J20 în lib și acceptanță proprie, fără module web ori mesagerie |
 | `atf_j4` | Android consumer, four source modules; Core / Reporting flat pairs | separate component, archived rendering and device acceptance |
@@ -88,7 +88,7 @@ Kafka în Podman prin scripturi. Observerul Kafka are acum probă reală proprie
 5. Verifică separat fiecare consumer: bootstrap Maven/IDE, tranzitive,
    CodeSource/hash, guvernanță și adaptoarele afectate. Schimbările de raport
    cer Extent/fallback, timing, assertions colapsabile, expandări și limita 240.
-6. Promovează numai fișierele reconciliate prin [guard-ul Core](../../atf_j0/atf-core/README.md#manifest-și-promovare-guarded).
+6. Promovează numai fișierele reconciliate prin [guard-ul Core](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/README.md#manifest-%C8%99i-promovare-guarded).
    Dacă o țintă diferă de baseline, oprește acea promovare și revalidează diferența.
 7. Recitește livrabilele live și consemnează starea fiecărei ținte. Un J1 verde
    nu devine dovadă pentru J2, iar promovarea per fișier nu este o tranzacție
@@ -116,12 +116,12 @@ Contractul inventarului este la [ownerul guvernanței](../atf-tests/README.md#in
 Domeniile consumerilor sunt distincte: J1 deține scenariile web AutoEx/Shop,
 iar J2 este destinat cozilor și mesajelor. Acceptanța MOCK verifică integrarea ATF și Reporting; scenariile de broker au contracte și probe proprii.
 
-Acceptanța J2 Eventuate și limita hostului sunt în [dovada consumerului](../../atf_j2/docs/ATF_J2_Verification.md); instalarea prerequisites nu certifică engine ori broker.
+Acceptanța J2 Eventuate și limita hostului sunt în [dovada consumerului](ATF_J2_Verification.md); instalarea prerequisites nu certifică engine ori broker.
 
 ## J2 fără module browser — perimetru distinct
 
 J2 declară cinci module sursă: cinci platformă, Setup, Eventuate și guvernanță; Core este bibliotecă externă.
-[Scope-ul J2](../../atf_j2/docs/ATF_J2_Scope.md) delimitează contractul fără
+[Scope-ul J2](ATF_J2_Scope.md) delimitează contractul fără
 UI/Debug sau Playwright; retragerea este implementată în checkout-ul J2.
 
 Nu restaurați modulele browser prin sync. Atlasele, README-urile și feedback-urile

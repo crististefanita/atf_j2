@@ -3,7 +3,7 @@
 ## Pe scurt
 
 J2 deține modelul și adaptorul aplicației; J0 deține Reporting.
-Contractele complete ale bibliotecii sunt [la producător](../../atf_j0/docs/ATF_Reporting_Contract.md).
+Contractele complete ale bibliotecii sunt [la producător](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/reporting/ATF_Reporting_Contract.md).
 Această pagină fixează cerințele aplicabile consumerului J2 pe Reporting.
 
 ## Arborele unui test

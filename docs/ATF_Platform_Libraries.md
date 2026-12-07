@@ -67,7 +67,7 @@ Native library commands run at J0 only. Acceptance against a published JAR compi
 - Builds, caches, recovery copies and the latest package verification note stay in the owned producer TMP stage. Official docs describe contracts rather than iterative release history.
 - Changes start at J0, preserve the 240-character default preview and auditable collapsible assertions, then receive separate component acceptance in every affected consumer. No device, external broker or ASR acceptance is inferred from offline checks.
 
-See [workspace synchronization](ATF_Workspace_Synchronization.md) and [isolated execution](ATF_Build_And_Execution_Safety.md). The source owners are [Console](../../atf_j0/atf-console/README.md) and [Mock](../../atf_j0/atf-mock/README.md).
+See [workspace synchronization](ATF_Workspace_Synchronization.md) and [isolated execution](ATF_Build_And_Execution_Safety.md). The source owners are [Console](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-console/README.md) and [Mock](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-mock/README.md).
 
 
 ## Eventuate fixture integration

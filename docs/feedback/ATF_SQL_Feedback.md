@@ -47,8 +47,8 @@ reală; memoria driverului nu este confundată cu bugetul payload-ului capturat.
 
 ## Reporting — handoff, fără implementare J2
 
-[REPORT-SQL-STEPS-116](../../../atf_j0/docs/feedback/ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile)
-și [componentele dedicate](../../../atf_j0/docs/feedback/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql)
+[REPORT-SQL-STEPS-116](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-%C8%99i-rezultate-auditabile)
+și [componentele dedicate](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql)
 cer SQL semantic cu query/results configurabile separat. J2 furnizează acum
 faptele typed și matricea consumer; J0 păstrează API-ul neutru și ambele renderere.
 
@@ -84,7 +84,7 @@ Proof: sql-diagnostic-probe.log in j2-quality-64e05d574c24 under TMP.
 
 **Priority: 79/100** = impact 30 + gap 22 + actionable 19 + documentation 8.
 **Owner:** SQL acceptance support in test scope; neutral support reuse has
-[Kit handoff](../../../atf_j0/docs/feedback/ATF_Common_Test_Support_Feedback.md).
+[Kit handoff](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Common_Test_Support_Feedback.md).
 
 - The first native SQL matrix stops with Native SQL JUnit verdict differs and an opaque MutableTestExecutionSummary$DefaultFailure object identity.
 - Its HTML correctly retains SQLTimeoutException; the launcher error alone loses the useful cause.

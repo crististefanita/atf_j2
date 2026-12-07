@@ -3,7 +3,7 @@
 ## Pe scurt
 
 Consumerul J2 păstrează valoarea, identitatea și verdictul înainte de display.
-Rendererul și layout-ul aparțin Reporting JAR; [contractul complet](../../atf_j0/docs/ATF_Reporting_Display_Contract.md)
+Rendererul și layout-ul aparțin Reporting JAR; [contractul complet](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/reporting/ATF_Reporting_Display_Contract.md)
 și regresiile generice rămân în J0.
 
 | Suprafață | Contract J2 |

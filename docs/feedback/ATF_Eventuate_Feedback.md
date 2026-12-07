@@ -122,4 +122,4 @@ J2 still needs real HTTP deadline and cleanup evidence under [EVT-CONVERGENCE-CO
 - Criteriul existent de readiness LIVE rămâne deschis până la conexiunea laboratorului și probele aplicației.
 - Îmbunătățiți la caller diagnosticul cauzei imbricate cu redacția existentă; fără replay POST ori timeout mărit.
 
-Historical evidence: the J14 increment's journeys-j2-live.log and consumer-journeys/j2-live in its dated staging. The [inline audit contract](../../../atf_j0/docs/ATF_Inline_Audit_Contract.md) defines publication boundaries; it does not rerun the journey.
+Historical evidence: the J14 increment's journeys-j2-live.log and consumer-journeys/j2-live in its dated staging. The [inline audit contract](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/reporting/ATF_Inline_Audit_Contract.md) defines publication boundaries; it does not rerun the journey.

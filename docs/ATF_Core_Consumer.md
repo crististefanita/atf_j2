@@ -78,7 +78,7 @@ flowchart LR
 ## Limita acceptanței Reporting
 
 Reporting deține profilul explicit, timing-ul capturat/publicare și disclosure-ul standard.
-Aceste probe sunt distincte de Core și de acceptanțele aplicațiilor; the [Reporting owner contract](../../atf_j0/atf-reporting/README.md) defines the independent publication boundaries.
+Aceste probe sunt distincte de Core și de acceptanțele aplicațiilor; the [Reporting owner contract](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md) defines the independent publication boundaries.
 
 ## Document JSON complet și evidence fidel
 

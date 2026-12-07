@@ -27,7 +27,7 @@ preced certificarea saga sau idempotency business.
 - Proiecția SQL depinde de contractul J0 pentru query, binds și rezultate cu limite independente. [Criteriul de adopție](ATF_Reporting_Consumer_Feedback.md#sql--handoff-către-j0-și-adoptare-ulterioară)
 - Precizia numerică Mock este închisă pe Core C2: aceeași probă publică
   selectează 201 pentru nominal și 409 pentru valoarea distinctă și control.
-  [Contractul livrat](../../../atf_j0/atf-mock/README.md#json-strict-și-potrivire-numerică-exactă)
+  [Contractul livrat](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-mock/README.md#json-strict-%C8%99i-potrivire-numeric%C4%83-exact%C4%83)
   păstrează regula; rândul rezidual 86 este retras, fără ștergerea regresiilor.
 
 Parsarea JSON, fixture-urile complete, schemele, contractul JSON documentat o singură dată, egalitatea scalară, media type și identitatea integrală au contracte și regresii
@@ -74,9 +74,9 @@ Constatările despre Core, Reporting, Console, Mock și Test Kit merg la ownerul
 
 | Domeniu | Registru canonic |
 |---|---|
-| Core și validarea documentului JSON | [J0 Core](../../../atf_j0/docs/feedback/ATF_Core_Feedback.md) |
-| Reporting și mesagerie în renderer | [J0 Reporting](../../../atf_j0/docs/feedback/ATF_Reporting_Feedback.md) |
-| regresii generice Reporting | [J0 Reporting Tests](../../../atf_j0/docs/feedback/ATF_Reporting_Tests_Feedback.md) |
+| Core și validarea documentului JSON | [J0 Core](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Core_Feedback.md) |
+| Reporting și mesagerie în renderer | [J0 Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Reporting_Feedback.md) |
+| regresii generice Reporting | [J0 Reporting Tests](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) |
 | Shop/AutoEx | [J1 business](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) |
 | Debug UI | [J1 Debug](https://github.com/crististefanita/atf_j1/blob/main_RO/atf-debug-ui/README.md#identitatea-path-ului-uri) |
 
@@ -152,7 +152,7 @@ Owned TMP root: j2-quality-64e05d574c24; source snapshot: 439 files.
 
 EVT-KAFKA-CAPTURE-121 (84) and SQL-HARNESS-DIAGNOSTICS-122 (79) join the active
 owner registers. Close neither real LIVE acceptance nor a generic J0 criterion
-from these controlled results. [Shared support handoff](../../../atf_j0/docs/feedback/ATF_Common_Test_Support_Feedback.md)
+from these controlled results. [Shared support handoff](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Common_Test_Support_Feedback.md)
 keeps the reusable boundary explicit; it is a proposal, not delivered code.
 
 <a id="producer-correlation--core-and-kit"></a>

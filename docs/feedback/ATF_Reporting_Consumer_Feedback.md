@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-J2 verifică adaptoarele și oracolele Eventuate, Mock și SQL. J0 deține biblioteca și regresiile rendererului. [Contractul Reporting](../../../atf_j0/atf-reporting/README.md) · [Proveniența binarelor](../../library-provenance.json)
+J2 verifică adaptoarele și oracolele Eventuate, Mock și SQL. J0 deține biblioteca și regresiile rendererului. [Contractul Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md) · [Proveniența binarelor](../../library-provenance.json)
 
 <a id="report-j2-publication"></a>
 
@@ -27,19 +27,19 @@ J2 verifică adaptoarele și oracolele Eventuate, Mock și SQL. J0 deține bibli
 
 ## Contracte consolidate
 
-[Contractul temporal](../../../atf_j0/atf-reporting/README.md#originea-duratelor-sub-o-fază-capturată) și [contractul de afișare](../../../atf_j0/docs/ATF_Reporting_Display_Contract.md) rămân la J0.
+[Contractul temporal](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md#originea-duratelor-sub-o-faz%C4%83-capturat%C4%83) și [contractul de afișare](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/reporting/ATF_Reporting_Display_Contract.md) rămân la J0.
 
 <a id="sql--handoff-către-j0-și-adoptare-ulterioară"></a>
 
 ## SQL — proiecție semantică și bugete
 
-Captura typed JDBC și oracolele aplicației există în J2. [REPORT-SQL-STEPS-116](../../../atf_j0/docs/feedback/ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile)
-și [probele neutre SQL](../../../atf_j0/docs/feedback/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql) rămân la J0.
+Captura typed JDBC și oracolele aplicației există în J2. [REPORT-SQL-STEPS-116](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-%C8%99i-rezultate-auditabile)
+și [probele neutre SQL](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql) rămân la J0.
 
 După livrarea lor, adaptorul proiectează aceeași captură JDBC, fără replay SELECT. Bugetele propuse query 4.096, binds 2.048,
 rezultate 16.384 și payload 1.048.576 nu sunt încă proprietăți HTML disponibile; assertions 240 rămâne separat.
 
 ## Geometria RESULT
 
-[REPORT-FALLBACK-RESULT-WIDTH-101](../../../atf_j0/docs/feedback/ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge)
+[REPORT-FALLBACK-RESULT-WIDTH-101](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometric%C4%83-pentru-badge)
 rămâne distinct: badge-ul Warning trebuie măsurat în celulă și wrapper, la viewport normal și panou îngust, cu mutant geometric refuzat.

@@ -28,7 +28,7 @@ separat în închiderea incrementului; nu sunt deduse din aceste 23.
 - Mutanții ID/query lipsă și număr rotunjit sunt refuzați. FAIL-ul neconsumat păstrează `SQLSyntaxErrorException`; un SQL error așteptat și verificat rămâne observație într-un test PASS.
 
 - Inspectorul generic J10 rămâne neconform pentru acest profil legitim fără HTTP: șase Extent refuză `request response evidence split`, iar cele șase fallback primesc și cerințe ale shell-ului Extent. Rezultatele originale sunt salvate, fără request-uri fictive sau transformarea lor în PASS.
-- J0 a livrat ulterior [profilul explicit de inspecție](../../atf_j0/atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) pentru rapoarte fără HTTP. Rezultatul J10 de mai sus rămâne martorul original al incrementului.
+- J0 a livrat ulterior [profilul explicit de inspecție](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md#inspec%C8%9Bia-artifactului-cu-inten%C8%9Bie-explicit%C4%83) pentru rapoarte fără HTTP. Rezultatul J10 de mai sus rămâne martorul original al incrementului.
 
 ## Kafka/MySQL reale, în același engine
 
@@ -70,7 +70,7 @@ păstrează readiness-ul HTTP/CDC, mapping-ul SQL și cazurile individual/prin s
 [SQL](../atf-sql/README.md) · [LIVE atlas](../atf-test-eventuate/src/main/java/atf/eventuate/live/README.md)
 · [Setup](../atf-setup/README_Eventuate.md) · [feedback J2](feedback/README.md).
 Bugetele JDBC nu sunt bugete HTML; pașii SQL și limitele de afișare rămân
-[cerință J0](../../atf_j0/docs/feedback/ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile).
+[cerință J0](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-%C8%99i-rezultate-auditabile).
 
 ## Închidere verificată pe sursele promovate
 

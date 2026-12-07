@@ -2973,7 +2973,7 @@ testChanges:
 
 ## Control tehnic verificat — pregătirea gate-ului de geometrie
 
-[Contractul fixture-ului UI](../../atf_j0/atf-ui/README.md#gate-ul-fixture-ului-de-geometrie)
+[Contractul fixture-ului UI](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-ui/README.md#gate-ul-fixture-ului-de-geometrie)
 separă pregătirea de activarea unică; păstrează bugetele și oracolele native.
 
 <details>
@@ -2997,8 +2997,8 @@ testChanges:
 
 ## Control tehnic verificat — ownerul probei de compactare
 
-[UI](../../atf_j0/atf-ui/README.md#inspectorul-de-rețea--limită-generică-de-responsabilitate)
-verifică prezentarea; [Shop](../../atf_j0/atf-test-practice-shop/README.md#boundary-ul-probelor-api)
+[UI](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-ui/README.md#inspectorul-de-re%C8%9Bea--limit%C4%83-generic%C4%83-de-responsabilitate)
+verifică prezentarea; [Shop](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-test-practice-shop/README.md#boundary-ul-probelor-api)
 verifică datele coșului și activarea reală. Excepția Shop din testChanges
 nu înlocuiește review-ul ori proba comportamentală.
 

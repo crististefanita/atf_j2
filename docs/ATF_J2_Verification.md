@@ -223,7 +223,7 @@ request-ul invalid ajunge la fallback, fără schimbarea priorității rutelor.
 | Core C1 | validDocument acceptă trailing content și documentul al doilea; validateWriteExchange întoarce zero încălcări în proba publică |
 | limită numerică | două valori decimale distincte se potrivesc după conversia Double; criteriul nou rămâne deschis, separat de sintaxa JSON |
 
-Contractul stabil și probele sunt în [README Mock](../../atf_j0/atf-mock/README.md#json-strict-și-potrivire-numerică-exactă).
+Contractul stabil și probele sunt în [README Mock](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-mock/README.md#json-strict-%C8%99i-potrivire-numeric%C4%83-exact%C4%83).
 
 - Dovezi TMP: incrementul atf-j2-mock-json-615a89c6ad, mock-before.log,
   mock-gates.log, mock-matrix/acceptance.json și promovările controlate.
@@ -259,7 +259,7 @@ media-before.log, media-final-gates.log, media-matrix/acceptance.json,
 media-matrix/row-verdict-audit.json, browser-audit.json și promovările controlate J2/J0.
 
 - Randarea fallback warning a măsurat RESULT de aproximativ 56,9 px și badge
-de 61,8 px; wrapperul de 870 px are scrollWidth 877 px. [Feedback-ul J0](../../atf_j0/docs/feedback/ATF_Reporting_Feedback.md)
+de 61,8 px; wrapperul de 870 px are scrollWidth 877 px. [Feedback-ul J0](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/ATF_Reporting_Feedback.md)
 păstrează criteriul REPORT-FALLBACK-RESULT-WIDTH-101 și proba de componentă,
 fără a transfera clasificarea MIME către renderer.
 
@@ -482,8 +482,8 @@ actuale se citesc la owner și nu sunt redeschise automat prin acest tabel.
 | OrderAwaiter direct, istoric | APPROVED cu orderId 99 acceptat de predicatul state-only; corectat de incrementul de mai sus | [contractul curent](../atf-test-eventuate/README.md) |
 | buget virtual 25 ms, citire 40 ms | PASS refuzat, revenire la 40 ms; fără dovada anulării citirii | același criteriu; SLA LIVE separat |
 | transport scriptat epuizat, istoric | pierderea în collector este corectată; snapshot-ul și cauza originală sunt păstrate | [contractul terminal actual](../atf-test-eventuate/README.md#snapshot-uri-terminale-și-faze) |
-| redacție Core | JSON valid mascat; quoted text și fallback JSON invalid păstrează canary-ul sintetic | [Core](../../atf_j0/atf-core/README.md#media-type-headere-și-vocabular-de-protocol) |
-| media type | text/plain cu parametrul profile=json clasificat ca JSON | istoric; [contractul Core actual](../../atf_j0/atf-core/README.md#media-type-headere-și-vocabular-de-protocol) |
+| redacție Core | JSON valid mascat; quoted text și fallback JSON invalid păstrează canary-ul sintetic | [Core](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/README.md#media-type-headere-%C8%99i-vocabular-de-protocol) |
+| media type | text/plain cu parametrul profile=json clasificat ca JSON | istoric; [contractul Core actual](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/README.md#media-type-headere-%C8%99i-vocabular-de-protocol) |
 | Content-Type construit | default JSON și override form apar simultan; oprire înainte de send | istoric; contract Core și proba de precedență header |
 
 Artifactul negativ terminal rămâne probă de închidere neexecutată în acest

@@ -35,5 +35,5 @@ Același obiect de excepție și evidence-ul fără răspuns inventat sunt proba
 ## Unde se aprofundează
 
 [Atlas J2](ATF_Context_Atlas.md), [Testing](ATF_Testing_Guide.md) și
-[display contract](../../atf_j0/docs/ATF_Reporting_Display_Contract.md) descriu compoziția curentă.
-Contractele browser și screenshot-urile aplicațiilor web sunt la [J1](../../atf_j1/docs/ATF_Evidence_Capture_Contract.md).
+[display contract](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/reporting/ATF_Reporting_Display_Contract.md) descriu compoziția curentă.
+Contractele browser și screenshot-urile aplicațiilor web sunt la [J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/reporting/ATF_Evidence_Capture_Contract.md).
