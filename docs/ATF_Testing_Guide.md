@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-[Strategia de testare J2](ATF_TestingStrategy.md) stabilește selecția și limitele dovezii. Ghidul păstrează inventarul și comenzile.
+[Strategia de testare J2](ATF_TestingStrategy.md) stabilește selecția și limitele dovezii. Pentru alegeri rapide și citirea dovezilor, începe cu [ghidul de rulare](ATF_TestingGuide.md). Mai jos găsești inventarul tehnic și comenzile detaliate.
 
 J2 verifică Eventuate prin componente MOCK și SQL embedded și are acceptanță separată pentru infrastructura Kafka reală.
 Reporting este consumat ca JAR; auditul HTML se face extern, fără a cere modulul UI.

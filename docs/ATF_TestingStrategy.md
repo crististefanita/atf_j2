@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-J2 verifică adaptoarele de mesagerie, politicile de observare și efectele SQL. Această strategie stabilește ce poate demonstra fiecare selecție. [Ghidul de testare](ATF_Testing_Guide.md) păstrează inventarul și intrările de execuție.
+J2 verifică adaptoarele de mesagerie, politicile de observare și efectele SQL. Această strategie stabilește ce poate demonstra fiecare selecție. [Ghidul de rulare](ATF_TestingGuide.md) leagă nivelurile de comenzi și dovezi. [Inventarul tehnic](ATF_Testing_Guide.md) păstrează detaliile selecțiilor.
 
 ## Niveluri și limite
 
