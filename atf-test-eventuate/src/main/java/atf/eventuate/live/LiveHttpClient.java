@@ -74,5 +74,26 @@ public final class LiveHttpClient implements AutoCloseable {
     public OrderObservation observe(long orderId, Duration remaining) { return api(remaining).observe(orderId); }
     public int customerMutations() { return customerMutations; }
     public int orderMutations() { return orderMutations; }
+    public void health(URI endpoint, Duration remaining) throws Exception {
+        if (endpoint.getHost() == null || endpoint.getUserInfo() != null || endpoint.getQuery() != null || endpoint.getFragment() != null)
+            throw new IllegalArgumentException("Explicit health endpoint without credentials or query required");
+        var origin = new URI(endpoint.getScheme(), endpoint.getRawAuthority(), "/", null, null);
+        var response = executor(origin, remaining).execute(atf.core.http.request.ApiRequest.of("GET", endpoint.getRawPath())).response();
+        var status = JsonDocuments.read(response.body()).path("status");
+        if (response.status() != 200 || !status.isTextual() || !status.textValue().equals("UP"))
+            throw new IllegalStateException("HTTP readiness is not UP; business mutations refused");
+    }
+    public void cdcReady(URI endpoint, Duration budget) throws Exception {
+        var deadline = new LiveDeadline(budget);
+        health(endpoint, deadline.remaining());
+        var origin = new URI(endpoint.getScheme(), endpoint.getRawAuthority(), "/", null, null);
+        var response = executor(origin, deadline.remaining()).execute(atf.core.http.request.ApiRequest.of(
+                "GET", "/actuator/metrics/eventuate.cdc.leader")).response();
+        var measurements = JsonDocuments.read(response.body()).path("measurements");
+        if (response.status() != 200 || !measurements.isArray() || measurements.size() != 1
+                || !measurements.get(0).path("value").isNumber()
+                || measurements.get(0).path("value").decimalValue().compareTo(java.math.BigDecimal.ONE) != 0)
+            throw new IllegalStateException("CDC reader leadership is not ready; business mutations refused");
+    }
     @Override public void close() { if (client != null) client.shutdownNow(); }
 }

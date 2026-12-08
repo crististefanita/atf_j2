@@ -16,7 +16,7 @@ public class GovernanceDeploymentTest {
         prepare(true);
         assertEquals(List.of("atf-reporting/README.md"), GovernanceDeployment.read(root).documentationTargets("atf-reporting/README.md"));
         prepare(false);
-        assertEquals(List.of("docs/ATF_Reporting_Library_Atlas.md", "docs/ATF_Reporting_Consumer.md"),
+        assertEquals(List.of("lib/README.Reporting.md", "docs/reporting/ATF_Reporting_Consumer.md"),
                 GovernanceDeployment.read(root).documentationTargets("atf-reporting/README.md"));
         assertEquals(List.of("missing.md"), GovernanceDeployment.read(root).documentationTargets("missing.md"),
                 "An arbitrary absent target must never be silently substituted");
@@ -63,6 +63,16 @@ public class GovernanceDeploymentTest {
     }
 
     private void prepare(boolean reportingSource) throws Exception { DeploymentFixture.prepare(root, reportingSource); }
+
+    @Test void binaryDeploymentRefusesACopiedGovernanceSourceOwner() throws Exception {
+        prepare(false);
+        GovernanceDeployment.read(root);
+        Path shadow = Files.createDirectory(root.resolve("atf-governance-kit"));
+        assertEquals("GOV-GOVERNANCE-SHADOW",
+                assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root)).getMessage());
+        Files.delete(shadow);
+        GovernanceDeployment.read(root);
+    }
 
     @Test void binaryConsumerAndExternalHarnessKeepExplicitCatalogs() throws Exception {
         prepare(false);
@@ -128,7 +138,7 @@ public class GovernanceDeploymentTest {
 
     @Test void foundationDocumentationTargetsItsOwnContractAndPreservesUnknownTargetRefusal() throws Exception {
         foundation(false); var deployment = GovernanceDeployment.read(root);
-        assertEquals(List.of("docs/ATF_Reporting_Consumer.md", "docs/ATF_Workspace_Synchronization.md"),
+        assertEquals(List.of("docs/reporting/ATF_Reporting_Consumer.md", "docs/execution/ATF_Workspace_Synchronization.md"),
                 deployment.documentationTargets("atf-test-practice-shop/README.md"));
         assertEquals(List.of("missing.md"), deployment.documentationTargets("missing.md"));
     }
@@ -154,7 +164,7 @@ public class GovernanceDeploymentTest {
     @Test void eventuateRefusesUiShadowsAndUsesItsOwnDocumentation() throws Exception {
         eventuate(); var deployment = GovernanceDeployment.read(root);
         for (String module : List.of("atf-ui", "atf-debug-ui")) {
-            assertEquals(List.of("docs/ATF_J2_Verification.md", "docs/ATF_Eventuate_Integration.md"),
+            assertEquals(List.of("docs/testing/ATF_Testing_Guide.md", "docs/testing/ATF_Eventuate_Integration.md"),
                     deployment.documentationTargets(module + "/README.md"));
             Files.createDirectory(root.resolve(module));
             assertEquals("GOV-UI-SHADOW: " + module, assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root)).getMessage());

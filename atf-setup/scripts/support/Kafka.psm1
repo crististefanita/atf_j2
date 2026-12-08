@@ -106,11 +106,14 @@ function Wait-AtfKafkaReady {
     do {
         $remaining = $budget - $clock.Elapsed.TotalSeconds
         if ($remaining -lt 1) { break }
-        $remoteLimit = "$([Math]::Min(4, [Math]::Floor($remaining)))s"
-        $probe = Invoke-AtfPodman $Config @('exec', $Config.kafka.container, 'timeout', '--signal=TERM', '--kill-after=1s',
+        # A cold JVM can exceed four seconds. Use the existing remaining budget, never a renewed per-attempt deadline.
+        $localLimit = [Math]::Floor($remaining)
+        if ($localLimit -lt 3) { break }
+        $remoteLimit = "$($localLimit - 2)s"
+        $probe = Invoke-AtfPodman $Config @('exec', '--env', 'KAFKA_HEAP_OPTS=-Xms16m -Xmx64m', $Config.kafka.container, 'timeout', '--signal=TERM', '--kill-after=1s',
             $remoteLimit, '/opt/kafka/bin/kafka-broker-api-versions.sh',
             '--bootstrap-server', "$($Config.kafka.container):29092") -OutputDirectory $OutputDirectory `
-            -TimeoutSeconds ([Math]::Min(5, [Math]::Floor($remaining))) -AllowFailure
+            -TimeoutSeconds $localLimit -AllowFailure
         if ($probe.ExitCode -eq 0 -and $clock.Elapsed.TotalSeconds -le $budget) { return }
         $remaining = $budget - $clock.Elapsed.TotalSeconds
         if ($remaining -gt 0) { Start-Sleep -Milliseconds ([Math]::Min(500, [Math]::Floor($remaining * 1000))) }

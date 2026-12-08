@@ -2,6 +2,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 Import-Module "$PSScriptRoot/AtfSetup.psm1"
+Import-Module "$PSScriptRoot/RemotePodman.psm1"
 
 function Read-AtfEventuateConfig {
     param([Parameter(Mandatory)][string]$Path)
@@ -18,14 +19,16 @@ function Read-AtfEventuateConfig {
     }
     if($c.minimumAvailableMiB -lt 2048 -or $c.startupSeconds -lt 1 -or $c.startupSeconds -gt 180){throw 'Invalid laboratory limits.'}
     $c.spec=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($c | ConvertTo-Json -Depth 8 -Compress)))).ToLowerInvariant()
+    $c.remote=Read-AtfRemotePodmanConfig (Join-Path (Split-Path -Parent $Path) 'remote-podman.json')
+    if($c.remote.podman.connection -cne $c.connection){throw 'Eventuate remote connection identity differs.'}
     return $c
 }
 
 function Invoke-AtfEventuatePodman {
     param([Parameter(Mandatory)]$Config,[Parameter(Mandatory)][string[]]$Arguments,
           [Parameter(Mandatory)][string]$OutputDirectory,[int]$TimeoutSeconds=30,[switch]$AllowFailure)
-    Invoke-AtfSetupProcess -File (Resolve-AtfPodman) -Arguments (@('--connection',$Config.connection)+$Arguments) `
-        -OutputDirectory $OutputDirectory -TimeoutSeconds $TimeoutSeconds -AllowFailure:$AllowFailure
+    Invoke-AtfRemotePodman $Config.remote $Arguments -OutputDirectory $OutputDirectory `
+        -TimeoutSeconds $TimeoutSeconds -AllowFailure:$AllowFailure
 }
 
 function Get-AtfEventuateContainer {
@@ -76,4 +79,11 @@ function Write-AtfEventuateReceipt {
     }
 }
 
-Export-ModuleMember -Function Read-AtfEventuateConfig,Invoke-AtfEventuatePodman,Get-AtfEventuateContainer,Assert-AtfEventuateInfrastructure,Wait-AtfEventuateCommand,Write-AtfEventuateReceipt
+function Assert-AtfEventuateCleanupPassword {
+    $password = [Environment]::GetEnvironmentVariable('ATF_EVENTUATE_CLEANUP_PASSWORD')
+    if ($password -cnotmatch '^[A-Za-z0-9_-]{20,128}$') {
+        throw 'Set ATF_EVENTUATE_CLEANUP_PASSWORD to a private 20-128 character base64url value.'
+    }
+}
+
+Export-ModuleMember -Function Assert-AtfEventuateCleanupPassword,Read-AtfEventuateConfig,Invoke-AtfEventuatePodman,Get-AtfEventuateContainer,Assert-AtfEventuateInfrastructure,Wait-AtfEventuateCommand,Write-AtfEventuateReceipt

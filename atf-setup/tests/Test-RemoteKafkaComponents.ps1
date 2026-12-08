@@ -115,6 +115,19 @@ try {
     $launcher=Get-Content -LiteralPath (Join-Path $packageOutput 'Run-KafkaHostAccess.ps1') -Raw
     $encoded=[regex]::Match($launcher,"FromBase64String\('([^']+)'\)").Groups[1].Value
     Equal $package.archiveSha256 ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Convert]::FromBase64String($encoded)))) 'Single-file launcher embeds the exact reviewed archive'
+    $kafkaModule=Get-Module Kafka
+    & $kafkaModule {
+        function script:Invoke-AtfPodman {
+            param($Config,$Arguments,$OutputDirectory,$TimeoutSeconds,[switch]$AllowFailure)
+            $script:readinessArguments=$Arguments;$script:readinessTimeout=$TimeoutSeconds
+            @{ExitCode=0;Stdout='controlled cold-start readiness acknowledgement'}
+        }
+    }
+    Wait-AtfKafkaReady $config $output
+    $probe=& $kafkaModule {@{arguments=$script:readinessArguments;timeout=$script:readinessTimeout}}
+    Equal $true ($probe.timeout -gt 4 -and $probe.timeout -le $config.kafka.readinessSeconds) 'Cold JVM uses the single remaining readiness budget rather than four seconds'
+    Equal $true ($probe.arguments -contains 'KAFKA_HEAP_OPTS=-Xms16m -Xmx64m') 'Readiness JVM has an independent small heap'
+    Equal $true ($probe.arguments -contains '--kill-after=1s') 'Remote readiness process remains bounded'
     $receipt.status='PASS'
 } catch {$receipt.status='FAIL';$receipt.failure=$_.Exception.Message;throw}
 finally {

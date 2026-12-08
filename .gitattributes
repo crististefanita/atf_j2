@@ -1,0 +1,6 @@
+config/atf-governance-tools/* -text
+lib/*.pom -text
+config/provenance/platform-provenance.json -text
+config/provenance/test-change-controls.yaml -text
+docs/testing/reports/*.html -text
+docs/testing/reports/*.json -text

@@ -51,7 +51,7 @@ final class BinaryReportingFixture {
         inputs.putArray("nativeTests").addObject().put("path", "src/test/java/fixture/NativeTest.java")
                 .put("sha256", "b".repeat(64));
         metadata.put("producerInputsSha256", ReportingGovernanceSurface.hashJson(inputs));
-        new ObjectMapper().writeValue(root.resolve("library-provenance.json").toFile(), metadata);
+        new ObjectMapper().writeValue(root.resolve("lib/library-provenance.json").toFile(), metadata);
     }
     private static final class HiddenReference { ApiRequest request; }
 }

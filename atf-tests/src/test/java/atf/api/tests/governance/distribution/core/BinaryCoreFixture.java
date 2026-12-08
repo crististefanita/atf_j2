@@ -15,7 +15,7 @@ final class BinaryCoreFixture {
     BinaryCoreFixture(Path root) throws Exception {
         this.root = root;
         var modules = AtfModuleIds.REACTOR_MODULES.stream()
-                .filter(n -> !java.util.List.of("atf-core", "atf-reporting", "atf-reporting-tests").contains(n)).toList();
+                .filter(n -> !java.util.List.of("atf-core", "atf-reporting", "atf-reporting-tests", "atf-governance-kit").contains(n)).toList();
         for (String module : modules) { Files.createDirectories(root.resolve(module)); Files.writeString(root.resolve(module + "/pom.xml"), "<project/>"); }
         Files.writeString(root.resolve("pom.xml"), "<project><properties><atf.core.version>fixture</atf.core.version>"
                 + "<atf.reporting.version>fixture</atf.reporting.version></properties><modules>"
@@ -46,7 +46,7 @@ final class BinaryCoreFixture {
         core.put("publishedPomSha256", ReportingGovernanceSurface.hash(pom));
         var inputs = core.putObject("producerInputs"); inputs.put("files", 1); inputs.put("sha256", "a".repeat(64));
         inputs.putArray("nativeTests").addObject().put("path", "src/test/java/NativeTest.java").put("sha256", "b".repeat(64));
-        core.put("producerInputsSha256", digest(inputs)); mapper.writeValue(root.resolve("library-provenance.json").toFile(), metadata);
+        core.put("producerInputsSha256", digest(inputs)); mapper.writeValue(root.resolve("lib/library-provenance.json").toFile(), metadata);
     }
     static String digest(ObjectNode node) throws Exception {
         return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")

@@ -1,0 +1,12 @@
+{
+  "api": 1,
+  "version": "1.0.0-g2-t5",
+  "classifier": "tools",
+  "archive": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t5-tools.zip",
+  "archiveSha256": "ee67c8aba6551267d67f7514a022481ea122014b2460024d1e96c56160103c00",
+  "loader": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs",
+  "loaderSha256": "f117eb5cec5e16f1390ece9edfb6786930af27ec28f70b3a7951ebb2576870dd",
+  "manifestSha256": "73361d383b074d5d85c6cf3be39f60ecc7b0ce794a1debe4929c10348c57bc81",
+  "nodeRequirement": ">=24.22.3 <25",
+  "qualifiedRuntime": "v24.22.3"
+}

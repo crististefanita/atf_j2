@@ -1,70 +1,155 @@
 package atf.j2.governance;
+
 import atf.testkit.AtfComponentTest;
+import atf.api.tests.governance.documentation.DocumentationGovernanceSupport;
+import atf.governance.documentation.DocumentationGovernance;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import java.nio.file.*;
-import java.util.regex.Pattern;
 import static org.junit.jupiter.api.Assertions.*;
+
+/** J2 owns deployment facts and mandatory rule selection; the library owns Markdown algorithms. */
 @AtfComponentTest
 public class J2DocumentationGovernanceTest {
-    private static final String STRATEGY = "docs/ATF_TestingStrategy.md";
-    private static final String SAGA_SCOPE = "| E2E | `NOT RUN` |";
-
-    @Test void declaresCanonicalStrategyAndUnrunSaga() throws Exception {
-        requireStrategy(J2Project.root());
+    @Test
+    void activeReferencesRequireVerifiedLocalProvenance(@org.junit.jupiter.api.io.TempDir java.nio.file.Path proof) throws Exception {
+        var root = J2Project.root();
+        var receipt = proof.resolve("project-references.json");
+        var process = new ProcessBuilder("node", root.resolve("config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs").toString(),
+                "project-documents", root.toString(), "atf_j2", "crististefanita")
+                .directory(root.toFile()).redirectErrorStream(true).redirectOutput(receipt.toFile()).start();
+        try {
+            if (!process.waitFor(60, java.util.concurrent.TimeUnit.SECONDS)) {
+                throw new AssertionError("Project reference governance timed out");
+            }
+            if (process.exitValue() != 0) {
+                throw new AssertionError(Files.readString(receipt));
+            }
+        } finally {
+            if (process.isAlive()) process.destroyForcibly();
+        }
     }
 
-    @Test void missingStrategyBrokenRouteAndUnsupportedSagaPassAreRejected(@TempDir Path root) throws Exception {
-        Files.createDirectory(root.resolve("docs"));
-        Files.writeString(root.resolve("README.md"), "[Strategy](" + STRATEGY + ")\n");
-        Path strategy = root.resolve(STRATEGY);
-        assertTrue(assertThrows(AssertionError.class, () -> requireStrategy(root)).getMessage().contains("DOC-STRATEGY-PATH"));
-        Files.writeString(strategy, "| E2E | PASS | Unsupported result |\n");
-        assertTrue(assertThrows(AssertionError.class, () -> requireStrategy(root)).getMessage().contains("DOC-STRATEGY-SCOPE"));
-        Files.writeString(strategy, SAGA_SCOPE + " Scope only |\n");
-        requireStrategy(root);
-        Files.writeString(root.resolve("README.md"), "# Missing strategy link\n");
-        assertTrue(assertThrows(AssertionError.class, () -> requireStrategy(root)).getMessage().contains("DOC-STRATEGY-LINK"));
+    @Test void allCurrentDocumentsExecuteTheRequiredSharedRules() throws Exception {
+        Path root=J2Project.root();
+        var findings=new ArrayList<DocumentationGovernanceSupport.Violation>();
+        int documents=0;
+        try(var files=Files.walk(root)) {
+            for(Path file:files.filter(path->DocumentationGovernanceSupport.isGovernedMarkdown(root,path)).toList()) {
+                documents++;
+                DocumentationGovernanceSupport.validateShared(file,root,findings,
+                        DocumentationGovernanceSupport.visualProfile(),DocumentationGovernance.Rule.PATHS,
+                        DocumentationGovernance.Rule.ARTIFACT_NAMES,DocumentationGovernance.Rule.LINKS);
+            }
+        }
+        assertTrue(documents>=40,"A missing inventory must not pass");
+        DocumentationGovernanceSupport.assertNoViolations("J2 required shared rules",findings);
     }
 
-    private static void requireStrategy(Path root) throws Exception {
-        Path strategy = root.resolve(STRATEGY);
-        assertTrue(Files.isRegularFile(strategy), "DOC-STRATEGY-PATH: publish " + STRATEGY);
-        assertTrue(Files.readString(root.resolve("README.md")).contains("](" + STRATEGY + ")"),
-                "DOC-STRATEGY-LINK: link the canonical strategy from README.md");
-        var sagaRows = Files.readAllLines(strategy).stream().filter(line -> line.startsWith("| E2E |")).toList();
-        assertEquals(1, sagaRows.size(),
-                "DOC-STRATEGY-SCOPE: publish one saga status");
-        assertTrue(sagaRows.getFirst().startsWith(SAGA_SCOPE),
-                "DOC-STRATEGY-SCOPE: a complete saga needs new native proof");
+    @Test void configurationAndProvenanceHaveOneAuthoritativeLocation() throws Exception {
+        requireLayout(J2Project.root());
     }
 
-    @Test void keepsMarkdownTargetsRealAndDiagramsExplained() throws Exception {
-        Path root = J2Project.root();
-        try (var files = Files.walk(root)) {
-            for (Path file : files.filter(path -> path.toString().endsWith(".md") && !path.toString().contains("target") && !path.toString().contains(".git")).toList()) {
-                String text = Files.readString(file);
-                assertFalse(text.contains("\uFFFD"), file.toString());
-                String prose = text.replaceAll("(?s)```.*?```", "");
-                var links = Pattern.compile("!?\\[[^\\]]*]\\(([^)]+)\\)").matcher(prose);
-                while (links.find()) {
-                    String target = links.group(1).split("#", 2)[0];
-                    if (target.isEmpty() || target.contains("://") || target.startsWith("mailto:")) continue;
-                    assertTrue(Files.exists(file.getParent().resolve(java.net.URLDecoder.decode(target, java.nio.charset.StandardCharsets.UTF_8)).normalize()), file + " -> " + target);
-                }
-                var diagrams = Pattern.compile("(?s)```mermaid\\R(.*?)```\\s*(.*)").matcher(text);
-                while (diagrams.find()) {
-                    assertTrue(diagrams.group(1).contains("%%{init:"), file.toString());
-                    assertTrue(diagrams.group(2).startsWith("<details>"), "Diagram needs its adjacent legend: " + file);
+    @Test void missingMovesAndDuplicateRootCopiesAreRejected(@TempDir Path root) throws Exception {
+        var paths=List.of("config/atf.yaml","lib/library-provenance.json","config/provenance/platform-provenance.json",
+                "docs/execution/ATF_Workspace_Rules.md");
+        for(String name:paths) {Path file=root.resolve(name);Files.createDirectories(file.getParent());Files.writeString(file,"fixture");}
+        requireLayout(root);
+        for(String name:paths) {
+            Path file=root.resolve(name);Files.delete(file);
+            assertThrows(IllegalStateException.class,()->requireLayout(root),name);
+            Files.writeString(file,"fixture");requireLayout(root);
+        }
+        for(String name:List.of("AGENTS.md","atf.yaml","library-provenance.json","platform-provenance.json")) {
+            Files.writeString(root.resolve(name),"duplicate");
+            assertThrows(IllegalStateException.class,()->requireLayout(root),name);
+            Files.delete(root.resolve(name));requireLayout(root);
+        }
+    }
+
+    @Test void documentsTheActualModulesAndSelectedLibraryVersions() throws Exception {
+        Path root=J2Project.root();
+        String architecture=Files.readString(root.resolve("docs/architecture/ATF_Architecture.md"));
+        int count = J2Project.MODULES.size();
+        assertTrue(architecture.contains("The reactor declares exactly "+count+" local modules.")
+                || architecture.contains("Reactorul declară exact "+count+" module locale."));
+        String readme=Files.readString(root.resolve("README.md"));
+        for(String module:J2Project.MODULES) assertTrue(readme.contains("("+module+"/README.md)"),module);
+        String guide=Files.readString(root.resolve("lib/README.md"));
+        assertDocumentedVersions(root,guide);
+        var version=J2Project.pom(root).getElementsByTagName("atf.core.version").item(0).getTextContent();
+        String mutant=guide.replace("atf-core:"+version,"atf-core:0.0.0-obsolete");
+        assertNotEquals(guide,mutant);
+        assertThrows(IllegalStateException.class,()->assertDocumentedVersions(root,mutant));
+        assertDocumentedVersions(root,guide+"\nHistorical example: atf-core:0.0.0-obsolete\n");
+    }
+
+    @Test void moduleDiscoveryRetainsTheReportDirectoryAndPreviewSettings() throws Exception {
+        Path root=J2Project.root();
+        Path yaml=root.resolve("config/atf.yaml");
+        for(Path start:java.util.stream.Stream.concat(java.util.stream.Stream.of(root),
+                J2Project.MODULES.stream().map(root::resolve)).toList()) {
+            assertEquals(yaml,atf.core.config.module.AtfModuleConfigurationLoader.discover(start));
+            assertEquals(yaml,atf.core.config.source.ApiBootstrapConfigurationLoader.discover(start));
+            var settings=atf.reporting.configuration.AtfReportConfigurationLoader.load(
+                    new atf.reporting.configuration.AtfReportConfigurationContext(start,null,null));
+            assertEquals(root.resolve("artifacts/reports"),settings.outputDirectory());
+            assertEquals(240,settings.reportingSettings().assertionMaxDisplayCharacters());
+            assertEquals(12000,settings.reportingSettings().bodyMaxDisplayCharacters());
+        }
+    }
+
+    @Test void thematicNavigationKeepsIndexedGroupsOfAtMostEightEntries() throws Exception {
+        requireNavigation(J2Project.root().resolve("docs"));
+    }
+
+    @Test void oversizedAndUnindexedGroupsHaveIndependentRepairs(@TempDir Path root) throws Exception {
+        Path docs=Files.createDirectory(root.resolve("docs"));
+        Files.writeString(docs.resolve("README.md"),"# Index");
+        for(int index=0;index<7;index++) Files.writeString(docs.resolve("Guide"+index+".md"),"# Guide");
+        requireNavigation(docs);
+        Files.writeString(docs.resolve("Guide7.md"),"# Extra");
+        assertThrows(IllegalStateException.class,()->requireNavigation(docs));
+        Files.delete(docs.resolve("Guide7.md"));requireNavigation(docs);
+        Files.delete(docs.resolve("README.md"));
+        assertThrows(IllegalStateException.class,()->requireNavigation(docs));
+        Files.writeString(docs.resolve("README.md"),"# Index");requireNavigation(docs);
+    }
+
+    private static void requireNavigation(Path docs) throws Exception {
+        try(var tree=Files.walk(docs)) {
+            for(Path directory:tree.filter(Files::isDirectory).toList()) {
+                try(var children=Files.list(directory)) {
+                    var entries=children.filter(path->Files.isDirectory(path)||path.toString().endsWith(".md")).toList();
+                    if(entries.isEmpty()) continue;
+                    if(entries.size()>8||!Files.isRegularFile(directory.resolve("README.md")))
+                        throw new IllegalStateException("DOC-NAVIGATION "+directory+" entries="+entries.size());
                 }
             }
         }
     }
-    @Test void documentsTheActualDeploymentAndLibraryOwner() throws Exception {
-        Path root = J2Project.root();
-        String architecture = Files.readString(root.resolve("docs/ATF_Architecture.md"));
-        assertTrue(architecture.contains("exact cele " + J2Project.MODULES.size() + " module"));
-        String atlas = Files.readString(root.resolve("docs/ATF_Context_Atlas.md"));
-        assertTrue(atlas.contains("demo2") && atlas.contains("atf_j0") && atlas.contains("MOCK"));
+
+    private static void assertDocumentedVersions(Path root,String guide) throws Exception {
+        var pom=J2Project.pom(root);
+        for(String artifact:List.of("core","reporting","console","mock","test-kit","governance-kit")) {
+            String key=artifact.equals("test-kit")?"testkit":artifact.equals("governance-kit")?"governancekit":artifact;
+            String version=pom.getElementsByTagName("atf."+key+".version").item(0).getTextContent();
+            String prefix="| atf-"+artifact+":";
+            var rows=guide.lines().filter(line->line.startsWith(prefix)).toList();
+            if(rows.size()!=1||!rows.getFirst().startsWith(prefix+version+" |"))
+                throw new IllegalStateException("DOC-LIBRARY-VERSION "+artifact+" selected="+version);
+        }
+    }
+
+    private static void requireLayout(Path root) {
+        for(String name:List.of("config/atf.yaml","lib/library-provenance.json","config/provenance/platform-provenance.json",
+                "docs/execution/ATF_Workspace_Rules.md"))
+            if(!Files.isRegularFile(root.resolve(name))) throw new IllegalStateException("J2-LAYOUT-MISSING "+name);
+        for(String name:List.of("AGENTS.md","atf.yaml","library-provenance.json","platform-provenance.json"))
+            if(Files.exists(root.resolve(name))) throw new IllegalStateException("J2-LAYOUT-DUPLICATE "+name);
     }
 }

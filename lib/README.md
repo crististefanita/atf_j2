@@ -1,50 +1,39 @@
-# Biblioteci ATF
+# ATF platform libraries
 
-## Pe scurt
+## At a glance
 
-Java 21 și Maven; cinci JAR-uri, cu dependențele tranzitive declarate în POM. Ghidurile sunt autonome față de sursele producătorului.
+J2 consumes six physical JAR/POM pairs. Java 21 and Maven resolve their declared transitive dependencies; the consumer does not rebuild producer source.
 
-| Ghid | Artefact, grup `atf.api` | Utilizare |
+| Selected artifact | Guide | Responsibility |
 |---|---|---|
-| [Core](README.Core.md) | `atf-core` | HTTP, configurație, JSON și lifecycle. |
-| [Reporting](README.Reporting.md) | `atf-reporting` | Extent/fallback și dovezi auditabile. |
-| [Console](README.Console.md) | `atf-console` | Diagnostic Maven și IntelliJ. |
-| [Mock](README.Mock.md) | `atf-mock` | Componente și contracte HTTP offline. |
-| [Test Kit](README.TestKit.md) | `atf-test-kit` · audit și lifecycle JUnit neutru | Clasificare, comparații și suportul testelor. |
+| atf-core:1.0.0-c6 | [Core](README.Core.md) | Configuration, HTTP, JSON and lifecycle primitives |
+| atf-reporting:1.0.0-j27 | [Reporting](README.Reporting.md) | Public evidence ports and Extent/fallback |
+| atf-console:1.0.0-c3 | [Console](README.Console.md) | Configured console diagnostics |
+| atf-mock:1.0.0-m3 | [Mock](README.Mock.md) | Deterministic finite HTTP fixtures |
+| atf-test-kit:1.0.0-k6 | [Test Kit](README.TestKit.md) | Recorded comparisons and neutral JUnit lifecycle |
+| atf-governance-kit:1.0.0-g19 | [Governance Kit](README.Governance.md) | Portable checks invoked by native consumer tests |
 
-## Integrare
+## Integration
 
-1. Într-o copie TMP a unui consumer ATF, `mvn -B -ntp -N validate` instalează perechile din lib în repository-ul Maven selectat.
-2. Declarați dependența în modulul apelant; coordonatele și versiunea sunt în POM-ul alăturat JAR-ului.
-3. IntelliJ folosește același JDK și repository Maven; reîncărcați POM-ul rădăcină.
+From an owned TMP checkout, Maven validate installs each actual adjacent POM and JAR into the selected writable repository. Keep dependency scopes in each caller: main support uses compile; native test adapters use test. Reload the root Maven project in IntelliJ with the same JDK and repository.
 
-<details>
-<summary>Consumer nou, fără reactor ATF</summary>
+~~~powershell
+mvn -B -ntp -N validate
+~~~
 
-Copiați perechile JAR/POM în lib; din proiectul nou, în TMP:
+Never generate an empty published POM. [Core compatibility](../docs/architecture/ATF_Core_Consumer.md) permits only the explicitly qualified Console C3 and Mock M3 substitutions from declared Core C5 to selected C6.
 
-```powershell
-Get-ChildItem lib\*.pom | ForEach-Object {
-    mvn org.apache.maven.plugins:maven-install-plugin:3.2.0:install-file "-Dfile=$([IO.Path]::ChangeExtension($_.FullName,'jar'))" "-DpomFile=$($_.FullName)" -DgeneratePom=false
-    if ($LASTEXITCODE) { throw "Instalare eșuată: $($_.Name)" }
-}
-```
+## Identity and acceptance
 
-Declarați, de exemplu, `atf.api:atf-reporting:<versiunea din POM>` în dependențe. Folosiți scope `compile` pentru support în src/main și `test` doar în src/test; Maven rezolvă dependențele tranzitive.
-
-</details>
-
-## Identitate și verificare
-
-- O singură pereche JAR/POM per bibliotecă, indexul și cele cinci ghiduri, direct în lib.
-- În ATF, pom.xml selectează versiunile; library-provenance.json păstrează hash-urile și originea.
-- Guvernanța și acceptanța rulează în TMP; fiecare consumer verifică propriul profil și classpath.
-
-## Mentenanță și feedback
-
-Păstrați contractele locale și acceptanța în acest proiect. Pentru o incompatibilitate, înregistrați coordonatele, hash-urile JAR/POM, o reproducere minimă și rezultatul așteptat/observat.
+- Keep exactly one selected pair per library, this index, six named guides and [library-provenance.json](library-provenance.json) directly in lib.
+- The root POM selects versions. Provenance identifies binary hashes, producer inputs and the scope of each receipt.
+- Published POM bytes are protected by .gitattributes. Native acceptance compares physical pairs, embedded POMs, loaded CodeSource and rejected mutations.
+- Producer qualification is separate from consumer execution. A dependency declaration does not execute native producer tests from a JAR.
+- [Historical source imports](../config/provenance/README.md) are not the current reactor inventory.
 
 <a id="shared-library-source"></a>
+<a id="source-and-feedback-ownership"></a>
 
-> **Sursa bibliotecilor:** [Catalog · ATF J0](https://github.com/crististefanita/atf_j0/blob/HEAD/lib/README.md).
-> POM-ul, proveniența și testele acestui proiect stabilesc versiunea consumată și acceptanța locală.
+## Source and feedback ownership
+
+J0 owns Core, Reporting, Console, Mock, Test Kit and Governance Kit implementations and their native regressions. The [local manifest](library-provenance.json) records producer identity. [J2 library feedback](../docs/feedback/libraries/README.md) retains consumer acceptance and owner handoffs, without duplicating a producer backlog.

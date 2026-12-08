@@ -11,6 +11,7 @@
     <artifactId>atf-tests</artifactId>
     <name>ATF Tests</name>
     <dependencies>
+        <dependency><groupId>atf.api</groupId><artifactId>atf-governance-kit</artifactId><version>${atf.governancekit.version}</version><scope>test</scope></dependency>
         <dependency>
             <groupId>atf.api</groupId>
             <artifactId>atf-console</artifactId>

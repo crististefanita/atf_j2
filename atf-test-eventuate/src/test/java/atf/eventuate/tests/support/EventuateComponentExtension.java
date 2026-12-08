@@ -58,7 +58,7 @@ public final class EventuateComponentExtension implements ComponentAuditAdapter 
                         status(phase.outcome()), executionDiagnostic(phase, result), phase.timing().map(timing ->
                         new atf.reporting.model.timing.ReportPhaseTiming(timing.elapsed(), timing.intervals())).orElse(null))).toList();
                 owner.report.publish(context.getRequiredTestClass().getSimpleName(), context.getRequiredTestClass().getPackageName(),
-                        context.getDisplayName(), phases, status(result.outcome()), evidence);
+                        nativeMethod(context.getRequiredTestMethod()), context.getDisplayName(), phases, status(result.outcome()), evidence);
             }
             @Override public void close() { context.getStore(DATA).remove(EventuateEvidence.class); }
         };
@@ -66,10 +66,23 @@ public final class EventuateComponentExtension implements ComponentAuditAdapter 
     private static AtfReportStatus status(ComponentAssertionAudit.Outcome outcome) {
         return switch (outcome) { case PASS -> AtfReportStatus.PASS; case FAIL -> AtfReportStatus.FAIL; case ABORTED -> AtfReportStatus.SKIP; };
     }
+    private static String nativeMethod(Method method) {
+        String parameters = java.util.Arrays.stream(method.getParameterTypes()).map(Class::getSimpleName)
+                .collect(java.util.stream.Collectors.joining(", "));
+        return method.getName() + (method.getParameterCount() == 0 ? "" : "(" + parameters + ")");
+    }
     private static String executionDiagnostic(ComponentAssertionAudit.PhaseResult phase, ComponentAssertionAudit.Result result) {
+        if (phase.diagnostic().isBlank()) return "";
         boolean assertionOwnsFailure = result.failure() instanceof AssertionError
                 && phase.checks().stream().anyMatch(check -> !check.passed());
-        return assertionOwnsFailure ? "" : phase.diagnostic();
+        if (assertionOwnsFailure) return "";
+        var diagnostic = new StringBuilder(phase.diagnostic());
+        Throwable cause = result.failure() == null ? null : result.failure().getCause();
+        var seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Throwable, Boolean>());
+        while (cause != null && seen.add(cause) && seen.size() <= 8) {
+            diagnostic.append("\nCaused by: ").append(cause); cause = cause.getCause();
+        }
+        return diagnostic.toString();
     }
     @Override public boolean supportsParameter(ParameterContext parameter, ExtensionContext context) {
         return parameter.getParameter().getType() == EventuateEvidence.class || audit.supportsParameter(parameter, context);

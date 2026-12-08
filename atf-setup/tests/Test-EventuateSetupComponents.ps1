@@ -50,7 +50,10 @@ try {
     Equal $true $primary.Data.Contains('ATF_SETUP_RECEIPT_FAILURE') 'Receipt failure remains a secondary diagnostic'
     Refuses {Write-AtfEventuateReceipt @{status='PASS'} (Join-Path $blocked 'receipt.json') $null} 'Could not find' 'Receipt-only failure remains a failure'
     $errors=$null;$tokens=$null
-    foreach($name in @('Build-EventuateApplication.ps1','Start-EventuateLive.ps1','Run-EventuateAcceptance.ps1','scripts/Export-EventuateRuntime.ps1')) {
+    foreach($name in @('Build-EventuateApplication.ps1','Start-EventuateLive.ps1','Run-EventuateAcceptance.ps1','scripts/Export-EventuateRuntime.ps1',
+            'Wait-EventuateApplication.ps1','Prepare-EventuateSelectionRuntime.ps1','Run-RemoteEventuateSelection.ps1','Run-EventuateSelection.ps1',
+            'scripts/Recover-EventuateApplication.ps1','scripts/Initialize-EventuateCleanup.ps1','Reconcile-EventuateOwnedData.ps1',
+            'Review-EventuateSelection.ps1')) {
         $null=[Management.Automation.Language.Parser]::ParseFile((Join-Path "$PSScriptRoot/.." $name),[ref]$tokens,[ref]$errors)
         Equal 0 $errors.Count "Parser accepts $name"
     }

@@ -18,6 +18,8 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
         Element pom = xml(Files.readString(root.resolve("pom.xml")));
         List<String> actual = children(child(pom, "modules"), "module").stream().map(Element::getTextContent).map(String::strip).toList();
         boolean source = actual.contains(AtfModuleIds.REPORTING);
+        if (!source && Files.exists(root.resolve(AtfModuleIds.GOVERNANCE_KIT)))
+            throw new IllegalStateException("GOV-GOVERNANCE-SHADOW");
         String coreVersion = text(child(pom, "properties"), "atf.core.version");
         boolean binaryCore = !coreVersion.isBlank();
         if (binaryCore && (source || !coreVersion.matches("[A-Za-z0-9][A-Za-z0-9._-]*")))
@@ -40,6 +42,7 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
         boolean foundation = List.of("foundation", "eventuate").contains(profile);
         List<String> binaryGate = AtfModuleIds.REACTOR_MODULES.stream()
                 .filter(module -> source || !module.equals(AtfModuleIds.REPORTING))
+                .filter(module -> source || !module.equals(AtfModuleIds.GOVERNANCE_KIT))
                 .filter(module -> !binaryCore || !module.equals(AtfModuleIds.CORE))
                 .filter(module -> !binaryKit || !module.equals(AtfModuleIds.TEST_KIT))
                 .filter(module -> !platform || !List.of(AtfModuleIds.CONSOLE, AtfModuleIds.MOCK).contains(module))
@@ -82,19 +85,19 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
     public List<String> documentationTargets(String configured) {
         for (String artifact : List.of("console", "mock"))
             if (!sourceModules.contains("atf-" + artifact) && configured.equals("atf-" + artifact + "/README.md"))
-                return List.of("docs/ATF_Platform_Libraries.md");
+                return List.of("lib/README.md");
         if (!sourceModules.contains(AtfModuleIds.TEST_KIT) && configured.equals("atf-test-kit/README.md")) return List.of("lib/README.TestKit.md");
-        if (!coreSource() && configured.equals("atf-core/README.md")) return List.of("docs/ATF_Core_Consumer.md");
+        if (!coreSource() && configured.equals("atf-core/README.md")) return List.of("docs/architecture/ATF_Core_Consumer.md");
         String module = configured.contains("/") ? configured.substring(0, configured.indexOf('/')) : "";
         if (List.of(AtfModuleIds.UI, AtfModuleIds.DEBUG_UI).contains(module) && !sourceModules.contains(module) && configured.equals(module + "/README.md"))
-            return List.of("docs/ATF_J2_Verification.md", "docs/ATF_Eventuate_Integration.md");
+            return List.of("docs/testing/ATF_Testing_Guide.md", "docs/testing/ATF_Eventuate_Integration.md");
         if (consumerModule(module) && !sourceModules.contains(module) && configured.equals(module + "/README.md"))
-            return List.of("docs/ATF_Reporting_Consumer.md", "docs/ATF_Workspace_Synchronization.md");
+            return List.of("docs/reporting/ATF_Reporting_Consumer.md", "docs/execution/ATF_Workspace_Synchronization.md");
         if (!sourceModules.contains(AtfModuleIds.REPORTING_TESTS)
                 && List.of("atf-reporting-tests/README.md", "atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md").contains(configured))
-            return List.of("docs/ATF_Reporting_Library_Atlas.md", "docs/ATF_Testing_Guide.md");
+            return List.of("lib/README.Reporting.md", "docs/testing/ATF_Testing_Guide.md");
         return !reportingSource && configured.equals("atf-reporting/README.md")
-                ? List.of("docs/ATF_Reporting_Library_Atlas.md", "docs/ATF_Reporting_Consumer.md") : List.of(configured);
+                ? List.of("lib/README.Reporting.md", "docs/reporting/ATF_Reporting_Consumer.md") : List.of(configured);
     }
 
     private static boolean consumerModule(String module) {

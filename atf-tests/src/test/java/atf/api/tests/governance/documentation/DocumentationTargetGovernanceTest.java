@@ -1,5 +1,7 @@
 package atf.api.tests.governance.documentation;
 
+import atf.api.tests.governance.documentation.structure.DocumentationReadmeStructureGovernanceTest;
+
 import atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest;
 
 import atf.testkit.documentation.DocumentationTarget;
@@ -26,22 +28,21 @@ import static atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoo
 @DocumentationTarget("atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md")
 @DocumentationTarget("atf-reporting/README.md")
 @DocumentationTarget("atf-test-kit/README.md")
-@DocumentationTarget("docs/ATF_Api_Test_Guide.md")
-@DocumentationTarget("docs/ATF_Architecture.md")
-@DocumentationTarget("docs/ATF_Context_Atlas.md")
-@DocumentationTarget("docs/ATF_Build_And_Execution_Safety.md")
-@DocumentationTarget("docs/ATF_Evidence_Capture_Contract.md")
-@DocumentationTarget("docs/ATF_Reporting_Contract.md")
-@DocumentationTarget("docs/ATF_Testing_Guide.md")
-@DocumentationTarget("docs/ATF_Test_Changes_Baseline.md")
-@DocumentationTarget("docs/ATF_Test_Infrastructure_Annotations.md")
-@DocumentationTarget("docs/README_Atf_BestPractices.md")
-@DocumentationTarget("docs/README_Atf_CodeBestPractices.md")
-@DocumentationTarget("docs/README_Atf_DocumentationBestPractices.md")
+@DocumentationTarget("docs/testing/ATF_Api_Test_Guide.md")
+@DocumentationTarget("docs/architecture/ATF_Architecture.md")
+@DocumentationTarget("docs/execution/ATF_Build_And_Execution_Safety.md")
+@DocumentationTarget("docs/reporting/ATF_Evidence_Capture_Contract.md")
+@DocumentationTarget("docs/reporting/ATF_Reporting_Contract.md")
+@DocumentationTarget("docs/testing/ATF_Testing_Guide.md")
+@DocumentationTarget("docs/governance/ATF_Test_Changes_Baseline.md")
+@DocumentationTarget("docs/testing/ATF_Test_Infrastructure_Annotations.md")
+@DocumentationTarget("docs/governance/practices/README_Atf_BestPractices.md")
+@DocumentationTarget("docs/governance/practices/README_Atf_CodeBestPractices.md")
+@DocumentationTarget("docs/governance/practices/README_Atf_DocumentationBestPractices.md")
 @DocumentationTarget("docs/README.md")
-@DocumentationTarget("docs/feedback/ATF_Reporting_Feedback.md")
+@DocumentationTarget("docs/feedback/libraries/ATF_Reporting_Feedback.md")
 @DocumentationTarget("docs/feedback/README.md")
-@DocumentationTarget("docs/feedback/README_AI_Evaluation.md")
+@DocumentationTarget("docs/governance/ATF_Governance_Library.md")
 @DocumentationTarget("atf-tests/README.md")
 @DocumentationTarget("atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md")
 @DocumentationTarget("atf-test-practice-shop/README.md")

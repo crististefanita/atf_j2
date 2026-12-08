@@ -42,16 +42,16 @@ public class ReportingGovernanceSurfaceTest {
     void alteredPublishedBytesCannotReuseTheOriginalProvenance(String part) throws Exception {
         var fixture = new BinaryReportingFixture(root);
         if (part.equals("inputs")) {
-            Path provenance = root.resolve("library-provenance.json");
+            Path provenance = root.resolve("lib/library-provenance.json");
             Files.writeString(provenance, Files.readString(provenance).replace("NativeTest.java", "ChangedTest.java"));
         } else Files.write(part.equals("jar") ? fixture.jar : fixture.pom, new byte[]{1}, java.nio.file.StandardOpenOption.APPEND);
         String expected = switch (part) { case "jar" -> "GOV-BINARY-HASH"; case "pom" -> "GOV-BINARY-POM-HASH"; default -> "GOV-BINARY-PRODUCER-INPUTS-HASH"; };
         assertEquals(expected, assertThrows(IllegalStateException.class, () -> ReportingGovernanceSurface.read(root)).getMessage());
     }
-    @Test void theMinimalLibraryNeedsOnlyAJarAndPomInLib() throws Exception {
+    @Test void theMinimalLibraryRetainsItsPairAndProvenanceInLib() throws Exception {
         new BinaryReportingFixture(root);
         try (var files = Files.list(root.resolve("lib"))) {
-            assertEquals(List.of("atf-reporting-fixture.jar", "atf-reporting-fixture.pom"),
+            assertEquals(List.of("atf-reporting-fixture.jar", "atf-reporting-fixture.pom", "library-provenance.json"),
                     files.map(path -> path.getFileName().toString()).sorted().toList());
         }
         ReportingGovernanceSurface.read(root).assertStandalonePom();
@@ -60,7 +60,7 @@ public class ReportingGovernanceSurfaceTest {
     @Test void aRehashedButMissingNativeCatalogIsRejected() throws Exception {
         new BinaryReportingFixture(root);
         var mapper = new ObjectMapper();
-        Path file = root.resolve("library-provenance.json");
+        Path file = root.resolve("lib/library-provenance.json");
         var provenance = (ObjectNode) mapper.readTree(file.toFile());
         var inputs = (ObjectNode) provenance.path("producerInputs");
         inputs.remove("nativeTests");

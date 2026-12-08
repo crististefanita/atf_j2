@@ -13,6 +13,12 @@ final class LiveEvidencePublisher {
             .disable(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
             .disable(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DURATIONS_AS_TIMESTAMPS);
     private LiveEvidencePublisher() { }
+    static void readiness(AtfReportPorts.Phase phase, EventuateEvidence evidence, String name) {
+        if (name.equals("TEST BODY")) {
+            for (var ready : evidence.readiness()) observation(phase, "Application readiness · " + (ready.ready() ? "READY" : "NOT RUN"),
+                    List.of(new ReportField("Execution source", ready.source())), ready);
+        }
+    }
     static void publish(AtfReportPorts.Phase phase, EventuateEvidence evidence, String name) {
         for (var kafka : evidence.kafka(name)) observation(phase, "Kafka observer · LIVE", List.of(
                 new ReportField("Observer group", kafka.groupId()),
@@ -21,6 +27,8 @@ final class LiveEvidencePublisher {
         for (var sql : evidence.liveSql(name)) observation(phase, "SQL witness · LIVE · " + (sql.complete() ? "COMPLETE" : "FAILED"), List.of(
                 new ReportField("SQL provenance", "SQL_LIVE"), new ReportField("Independent read-only connection", Boolean.toString(sql.readOnly())),
                 new ReportField("Requested order ID", Long.toString(sql.orderId())), new ReportField("SQL elapsed", sql.elapsed().toString())), sql);
+        if (name.equals("TEST BODY")) for (var cleanup : evidence.cleanup()) observation(phase, "Owned cleanup · " + cleanup.status(),
+                List.of(new ReportField("Cleanup outcome", cleanup.status().name())), cleanup);
     }
     private static void observation(AtfReportPorts.Phase phase, String title, List<ReportField> fields, Object facts) {
         if (!phase.supportsObservations()) throw new IllegalStateException("LIVE observation capability required");

@@ -55,6 +55,7 @@ public class AtfTestLayerArchitectureTest {
             "ReportingStandaloneObservationTest.java",
             "ReportingStandaloneJsonFidelityTest.java",
             "ReportingStandaloneResourceAutonomyTest.java",
+            "ReportConfigurationLayoutTest.java",
             "ReportingStandaloneTagCompatibilityTest.java",
             "StandaloneBoundaryRules.java", "StandaloneBoundaryRulesTest.java",
             "ReportingModuleSource.java", "ReportingSourceArchitectureTest.java");

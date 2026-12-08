@@ -1,485 +1,82 @@
-# ATF Validation — contracte independente de motorul de randare
+# Validation — response contracts and decisions
 
-`atf-validation` este modulul care transformă un `ApiResponse` și un contract
-de response într-o decizie verificabilă și într-un set de assertions publicabil.
-Este un JAR reutilizabil: nu face HTTP, nu cunoaște Extent și nu construiește
-HTML/CSS.
+## At a glance
 
-## Pe scurt
+Validation produces a decision from Core response facts and a caller-owned contract. A neutral publication port receives the evaluated rows and verdict.
 
-**Trasee rapide:** [API public](#responsabilități-publice) · [Audit componentă](#limita-față-de-auditul-testelor-componente) · [Comparator AI](#comparatorul-ai--contract-implementat) · [Probe locale](#verificare-rapidă)
+| Boundary | Entry point |
+|---|---|
+| Response rules and schema resource lookup | [contract](src/main/java/atf/validation/contract) |
+| One evaluation and strict/warning policy | [evaluation](src/main/java/atf/validation/evaluation) |
+| Renderer-neutral publication | [ResponseContractReporter](src/main/java/atf/validation/publishing/ResponseContractReporter.java) |
+| Evaluation of captured AI fields | [AiEvaluationEvaluator](src/main/java/atf/validation/ai/AiEvaluationEvaluator.java) |
+| Consumer wiring and examples | [API testing guide](../docs/testing/ATF_Api_Test_Guide.md) |
 
-| Input | Decision | Output |
-|---|---|---|
-| response + rules | contract evaluation | typed validation outcome |
-| outcome + evidence sink | semantic publication | port neutru către reporting |
-| invalid payload | failure evidence | fără renderer în runtime |
-
-## Diagramă de bază
-
-Diagrama arată fluxul de date și colaborarea runtime; nu este graful de
-dependențe Maven. Graful de module și sensul săgeților sunt în README-ul
-rădăcină și în `docs/ATF_Architecture.md`.
+## From response to decision
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Core["Core JAR"] -->|alimentează| Validation["Validation"]
-    Tests["Reporting tests"] -. fixtures .-> Validation
-    Validation -->|calculează| Decision["Verdict typed"]
-    Decision -->|publică| Sink["Sink"]
-    Sink -->|adaptează| Adapter["Adaptor"]
-    Adapter -->|transmite| Reporting["Reporting"]
+    subgraph Boundary["Evaluate, decide, publish"]
+        direction TB
+        Response["Core response"] -->|supplies facts| Rules["Rule evaluation"]
+        Contract["Case contract"] -->|declares expectations| Rules
+        Rules -->|supplies evaluated rows| Policy["Outcome policy"]
+        Policy -->|through the reporter| Port["Validation sink"]
+    end
 ```
 
 <details>
-<summary><strong>Legendă — verdict fără renderer</strong></summary>
+<summary><strong>Legend — facts, expectations and publication</strong></summary>
 
-- `atf-core` oferă modele și porturi neutre;
-- `atf-validation` evaluează contractul și produce decizia typed;
-- `ValidationSink` este singurul seam către publicare;
-- adapterul consumerului mapează evidence-ul spre `atf-reporting`, fără să schimbe verdictul calculat;
-- `atf-reporting` rămâne standalone și nu devine dependent de `atf-validation`.
-Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Core | core models |
-| Reporting tests | reporting tests |
-| Verdict typed | typed decision |
-| Sink | validation sink |
-| Adaptor | consumer adapter |
-| publică | publică prin |
-| transmite | trimite către |
+- The case and response provide independent inputs. Each rule uses its full-value comparison contract before display.
+- The policy derives the verdict from evaluated rows. The sink presents those same rows without reevaluation.
+- Validation bounds and redacts display values when recording rows. The comparison result still reflects the full input.
 
 </details>
 
-Direcția este intenționată:
+<details>
+<summary><strong>References — implementation and controls</strong></summary>
 
-- `atf-core` definește modele neutre și porturi mici;
-- `atf-validation` depinde numai de core și de biblioteca JSON necesară evaluării;
-- `atf-core` orchestrează mecanica generică a request-ului și lifecycle-ului, dar
-  nu deține regulile de contract;
-- consumerul mapează decizia către portul reporting folosit de propria compoziție;
-- `atf-reporting` deține exclusiv Extent, HTML, CSS, asset-urile și finalizarea
-  artifactului, fără dependență de acest modul;
-- `atf-reporting-tests` test scope verifică modulele prin fake-uri deterministe și
-  scenarii de integrare; `atf-tests` păstrează numai guvernanța globală a reactorului.
+- [Evaluator](src/main/java/atf/validation/evaluation/ValidationEvaluator.java)
+- [Default policy](src/main/java/atf/validation/evaluation/DefaultValidationOutcomePolicy.java)
+- [Recording-port checks](src/test/java/atf/validation/ResponseContractReporterTest.java)
 
-## Alege forma validării
+</details>
 
-| Caz | Intrare și rezultat | Verificarea potrivită |
+## JSON and schema fidelity
+
+| Input boundary | Interpretation | Native proof |
 |---|---|---|
-| response API și reguli | `ResponseContract` → `ValidationDecision` | [contracte pure](src/test/java/atf/validation/ResponseContractTest.java) |
-| evaluare și publicare prin port | `ResponseContractReporter` + `ValidationSink` | [protocol, refuz și cleanup](src/test/java/atf/validation/protocol/ValidationProtocolTest.java) |
-| comparație JUnit auditabilă | extensia consumerului → Test Kit | [limita auditului componentelor](#limita-față-de-auditul-testelor-componente) |
-| output AI deja furnizat | evaluator pur → snapshot immutable | [contractul implementat](#comparatorul-ai--contract-implementat) |
+| Body and path presence | Distinguish invalid or absent documents, missing paths and explicit JSON null. | [Presence tests](src/test/java/atf/validation/JsonPresenceContractTest.java) |
+| Scalar text and schema equality | Scalar rules compare the full scalar text and refuse containers. Schema enum/const rules compare typed JSON values. | [Scalar tests](src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java) and [schema equality](src/main/java/atf/validation/contract/schema/JsonValueEquality.java) |
+| JSON media type | Parse the type token, including supported structured suffixes and case handling. Parameters cannot supply the media type. | [Media-type tests](src/test/java/atf/validation/media/JsonMediaTypeContractTest.java) |
+| Schema | Refuse unsupported capabilities, bad resources and unresolved references. | [Schema tests](src/test/java/atf/validation/JsonSchemaContractTest.java) |
 
-Expected-ul este input independent; evaluarea produce verdictul înaintea
-redactării sau preview-ului. Alegerea profilului de raport și a rendererului
-aparține compoziției, iar publicarea nu reevaluează comparația.
+[Schema capabilities](src/main/java/atf/validation/contract/schema/JsonSchemaCapabilities.java) and [typed equality](src/main/java/atf/validation/contract/schema/JsonValueEquality.java) define the implemented subset.
 
-Pentru adopție, începe cu un rezultat pur și un sink controlat; adaugă
-integrarea rendererului numai la ownerul adaptorului. [Utilizarea ca JAR](#utilizare-ca-jar)
-și [proba locală](#verificare-rapidă) delimitează dependențele și acceptanța.
+## Decision and audit
 
-## Responsabilități publice
-
-| Componentă | Responsabilitate | Nu deține |
-|---|---|---|
-| `ResponseContract` | fațadă fluentă pentru compunerea regulilor și lifecycle one-shot | transport sau UI |
-| `ResponseContractRuleSet` | construiește regulile pentru status, headers, JSON path, arrays și schema I/O | duplicate identity sau verdict global |
-| `ContractEvaluation` + `contract.json` | document complet, lazy și local evaluării; `JsonPathSupport` distinge invalid, missing și present | cache global ori markeri de afișare în predicat |
-| `JsonSchemaValidator` + `contract.schema` | preflight recursiv al capabilităților, apoi validarea instanței și egalitate numerică fără narrowing | rezolvare externă sau ignorarea constrângerilor necunoscute |
-| `ResponseValidationRule` | descrie o regulă individuală | lifecycle-ul request-ului |
-| `ValidationEvaluator` | evaluează regulile și calculează statusul | Extent și markup |
-| `ValidationOutcomePolicy` | exprimă politica strictă sau soft-warning fără booleani împrăștiați | transport sau UI |
-| `ValidationDecision` | păstrează verdictul, mesajul, assertions și regula soft/fail | publicarea artifactului |
-| `ValidationTable` | agregă assertions într-o singură colecție | layout-ul tabelului |
-| `ResponseContractReporter` | leagă evaluarea de `ValidationSink` | implementarea sink-ului |
-| `SchemaResourceResolver` | limitează căile relative la rădăcinile declarate; păstrează acceptarea explicită a căilor absolute pentru compatibilitate | raportare și politica viitoare de acces |
-| `AiEvaluationCase` + `AiFieldExpectation` | expected versionat, independent de output; fiecare field poate declara o cerință typed de grounding | apelarea unui model, output-ul observat sau decizia consumerului asupra expected-ului business |
-| `AiEvaluationEvaluator` + `AiEvaluationPolicy` | comparații typed, score ponderat, threshold explicit și hard-fail critic | provider AI, renderer sau workflow review |
-| `AiInvocationEvidence` | clasifică real/mock/fallback/unknown și păstrează referințe opace request/response/output | payload, prompt, token, credential sau invocation efectivă |
-| `ai.grounding`: `AiGroundingRequirement`, `AiSourceReference`, `AiGroundingObservation` | allowlist de source IDs și verdict per field fără a copia payload-ul sursei | ambiguitate/run-level ledger sau reporting |
-| `AiEvaluationSnapshot` + `AiFieldComparison` | snapshot immutable `COMPLETE` cu policy, timestamp, invocation, comparații, observații de grounding și hard-fails cu expected/observed/reason/evidence reference | run-level evidence ledger și proiecție raport |
-
-`ResponseContract` nu mai conține mecanica fiecărei reguli. `ResponseContractRuleSet`
-producește definiții compozabile (`identity`, `title`, regulă contextuală),
-inclusiv adapterul pentru schema I/O. Fațada păstrează compatibilitatea DSL-ului,
-deduplicarea și regula one-shot; `ValidationEvaluator` rămâne singurul owner al
-deciziei aggregate și al politicii strict/warning.
-
-## Portul către raportare
-
-Validarea nu primește `ExtentTest`, `ExtentReports` sau un tip concret de request.
-Primește doar:
-
-```java
-ValidationDecision decision = reporter.validate(
-        request,
-        "Validate response contract",
-        response,
-        contract,
-        warningMode);
-```
-
-`request` trebuie doar să implementeze `ValidationSink`. Portul deschide o
-singură zonă de validation, primește toate rândurile într-un tabel agregat,
-publică statusul calculat și se închide determinist. Consumerul poate adapta
-această evidence către portul reporting pe care îl folosește; `atf-reporting`
-nu importă acest modul și nu primește direct `ValidationDecision`.
-
-### Cauza primară și refuzul înaintea evaluării
-
-`ResponseContractReporter` separă evaluarea, publicarea și închiderea:
-
-- Un FAIL strict păstrează `ApiValidationException`; close-ul defect devine suppressed.
-- Erorile de publicare/completare sunt propagate fără repetarea scrierii în scope.
-- O eroare runtime de evaluare publică o singură dovadă FAIL, dacă sink-ul permite;
-  erorile secundare rămân inspectabile și nu produc self-suppression.
-
-`ValidationTable.check(...)` verifică lifecycle-ul, identitatea și callback-ul
-înainte să execute predicatul. După publicare sau pentru o identitate invalidă,
-numărul evaluărilor este zero.
-
-- Un predicat eligibil care aruncă se execută o dată și produce dovada FAIL;
-  comparația integrală precede redacția și preview-ul 240.
-
-Probele de port sunt în [ValidationProtocolTest](src/test/java/atf/validation/protocol/ValidationProtocolTest.java),
-fără renderer ori fixture-uri business.
-
-Și testele UI folosesc același contract de assertions:
-
-```text
-Playwright check → AtfAssertion → UiExtentReportSession
-                 → ASSERTION | EXPECTED | ACTUAL | RESULT
-```
-
-API și UI împart forma tabelului; verdictul și ownerul evidence-ului rămân
-specifice verificării. Consumerul alege sesiunea individuală sau partajată de
-suită și păstrează rezultatul fiecărui scenariu.
-
-### Limita față de auditul testelor componente
-
-- `ResponseContract` și `ValidationEvaluator` evaluează contracte API; nu există
-  încă un evaluator general de aserțiuni pentru modele și componente.
-- `ValidationTable` redactează valorile și numele pe context complet prin Core, apoi păstrează un preview, implicit
-  maximum 240 de caractere pe câmp, inclusiv marcajul `…` la trunchiere; constructorul
-  permite o limită pozitivă explicită. O extensie viitoare păstrează plafonul
-  configurat, inclusiv în detaliile expandate. `ValidationPreviewRedactionTest` protejează ordinea redactare → plafon și verdictul calculat pe inputul integral.
-- Comparația se face pe valorile integrale; scurtarea textului raportat nu
-  schimbă verdictul. Mesajul auditabil trebuie să explice diferența în limita
-  configurată, inclusiv când diferența este dincolo de preview.
-- Componentele AutoEx și Shop folosesc
-  [fațada JUnit auditabilă din Test Kit](../lib/README.TestKit.md#scope-și-integrare),
-  adaptată de consumer la `AssertionStep` Reporting. Extensia evaluatorului pur
-  este descrisă separat ca [design amânat](#evaluator-general-pentru-modele).
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px","actorFontSize":"15px","messageFontSize":"12px","noteFontSize":"12px"},"themeCSS":".actor { font-size: 15px !important; } .messageText, .labelText, .loopText, .noteText { font-size: 12px !important; }","sequence":{"actorFontSize":15,"messageFontSize":12,"noteFontSize":12,"width":120,"height":42,"actorMargin":40,"messageMargin":24,"mirrorActors":false,"wrap":true,"wrapPadding":6}}}%%
-sequenceDiagram
-    participant T as Test
-    participant E as Core runtime
-    participant V as atf-validation
-    participant S as ValidationSink
-    participant R as atf-reporting
-
-    T->>E: execute semantic operation
-    E-->>T: ApiResponse
-    T->>V: contract + response
-    V->>V: evaluate rules
-    V->>S: start validation
-    V->>S: one aggregate assertion table
-    V->>S: complete PASS/WARNING/FAIL
-    S->>R: renderer-neutral evidence
-```
-
-<details>
-<summary><strong>Legendă — secvența unei validări</strong></summary>
-
-- testul execută operația și trimite response-ul către evaluator;
-- evaluatorul compune un singur tabel de assertions și un verdict agregat;
-- sink-ul primește evidence renderer-neutral, iar reporting-ul doar îl proiectează.
-Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
+| Selection | Failed comparisons |
 |---|---|
-| Core runtime | atf-core / generic lifecycle |
+| Strict, the J2 default | FAIL. The publisher emits the decision before throwing when the caller requests fail-fast. |
+| Explicit warning | WARNING. Failed comparisons remain visible. |
+| JUnit-owned assertion policy | The caller may receive the published decision with throwOnFailure disabled and assert it independently. |
 
-</details>
+- ResponseContract refuses empty rule sets and repeated evaluation.
+- An evaluation exception remains primary when publishing its diagnostic or closing the scope also fails.
+- Assertions use the J2 240-character preview. Body previews have their own bound.
 
-### Evaluator general pentru modele
+[Reporting consumption](../docs/reporting/ATF_Reporting_Consumer.md) owns the adapter boundary.
 
-Propunerea `CONSUMER-COMPONENT-ASSERTIONS-01` este o extensie amânată.
-`ValidationEvaluator` evaluează astăzi contracte API, iar auditul componentelor
-folosește comparația JUnit din Kit și adaptorul consumerului către Reporting.
-Aceste contracte sunt utilizabile independent de un evaluator general nou.
+## Evaluate captured AI fields
 
-<details>
-<summary><strong>Criterii pentru o schimbare separată</strong></summary>
+[AiEvaluationEvaluator](src/main/java/atf/validation/ai/AiEvaluationEvaluator.java) consumes case-owned field expectations, observed fields and supplied invocation/source metadata. It returns field comparisons, a weighted score and hard failures, including missing required grounding. Invocation and retrieval belong to the caller.
 
-- Testul consumerului furnizează expected independent, observația și regula
-  business. Validation deține evaluarea pură și rezultatul imutabil; adaptorul
-  convertește rezultatul fără a repeta comparația.
-- Un model, un adaptor API și un adaptor UI din ambele module trebuie să
-  demonstreze operatorii necesari înaintea extinderii API-ului.
-- Tipurile, `null`, diferențele dincolo de preview și mesajul concis sunt probe
-  negative obligatorii. Redactarea precedă plafonul, implicit 240 inclusiv `…`.
-- Politica JUnit și excepțiile așteptate rămân în Kit. Extensia nu introduce
-  dependențe Kit către Core, Validation ori Reporting.
+[Pure evaluator tests](src/test/java/atf/validation/ai/AiEvaluationEvaluatorTest.java) check field policies and source-reference admission. The [LangGraph pilot](../atf-tests/src/test/review/README.md) has its own captured Eventuate evidence protocol.
 
-</details>
+## Verification
 
-## Reguli de separare
+Run the selected Validation unit tests in TMP. The [Eventuate API component](../atf-test-eventuate/src/test/java/atf/eventuate/tests/component/EventuateApiContractComponentTest.java) and its [artifact checks](../atf-test-eventuate/src/test/java/atf/eventuate/tests/support/acceptance/ValidationReportAcceptance.java) own rendered consumer acceptance.
 
-1. Nu se adaugă importuri Extent, HTML, CSS sau JUnit în `src/main` al acestui
-   modul.
-2. Regula de contract este pură și testabilă cu un response construit în memorie.
-3. `warningMode` poate transforma o încălcare într-un soft assertion `WARNING`,
-   dar nu ascunde rândul, mesajul sau actualul din tabel.
-4. O validare publică un singur tabel agregat; nu se creează câte un container
-   pentru fiecare assertion.
-5. Reporterul nu decide business verdictul; folosește rezultatul evaluatorului.
-6. Căile relative de schema nu pot ieși din rădăcinile declarate; o cale absolută
-   existentă este acceptată de contractul de compatibilitate și nu oferă aceeași izolare.
-7. `atf-validation` nu deschide sau închide sesiunea de raportare; lifecycle-ul
-   aparține testului/execution, iar rendererul aparține reporting.
-
-## JSON — prezență, document și capabilități
-
-Contractul parsează lazy un singur document complet per evaluare. Nu există
-cache global de răspunsuri. Portul public ResponseValidationRule rămâne compatibil; contextul de parsare nu supraviețuiește apelului.
-
-Documentul invalid, calea nesuportată, proprietatea
-absentă și valoarea prezentă sunt stări distincte; JSON null este prezent.
-Trailing content, documentul gol și cheile duplicate sunt refuzate. Markerul
-`<missing>` este numai diagnostic; o valoare textuală reală cu acest conținut
-poate fi comparată, însă absența nu satisface equals.
-
-| JSON path acceptat | Semnificație |
-|---|---|
-| `$`, `$.id`, `$[0].id` | rădăcină, proprietăți simple și indecși nenegativi |
-| `id`, `items[0].id` | forma relativă compatibilă pentru proprietăți simple |
-| `/a~1b/~0x` | JSON Pointer, cu escaparea slash și tilde |
-| wildcard, recursive descent, filtre, quoted properties în brackets | nesuportate; produc rând nereușit, inclusiv pentru absent |
-
-`jsonPathRequired` și `jsonPathExists` acceptă null explicit. `jsonPathAbsent`
-cere document valid și cale validă absentă. `jsonPathType` nu deduce tipul null
-din lipsă sau eroare.
-
-Comparația integrală precede preview-ul 240 și redacția;
-politica warning schimbă severitatea, fără să transforme predicatul în PASS.
-
-### Egalitate scalară — fără coerciția containerelor
-
-`jsonPathEquals` și `everyArrayItemEquals` folosesc aceeași regulă: numai o
-valoare scalară prezentă poate satisface expected-ul textual. Obiectele și
-array-urile sunt refuzate inclusiv pentru expected gol sau text JSON identic.
-
-| Valoare observată | Contract și dovadă ACTUAL |
-|---|---|
-| string, inclusiv șir gol | textul integral este comparat exact; spațiile nu sunt eliminate |
-| număr sau boolean | reprezentarea textuală Jackson păstrează compatibilitatea DSL; nu este egalitate numerică de schemă |
-| null explicit | comparabil cu textul null; folosiți și jsonPathType când tipul trebuie distins de string |
-| obiect sau array | comparație nereușită; ACTUAL păstrează JSON-ul containerului, apoi redacția și preview-ul |
-| absent ori document/cale invalidă | comparație nereușită, cu diagnosticul stării, fără valoare scalară inventată |
-
-- `everyArrayItemEquals` cere obiect și proprietate scalară în fiecare element;
-un singur container sau câmp absent refuză regula. Array-ul gol satisface
-cuantificarea; cardinalitatea necesară se declară separat prin jsonArraySize
-ori schema cu minItems.
-
-- DSL-ul textual nu compară structuri. Pentru enum structural se folosește
-subsetul de schemă de mai jos; tipurile și egalitatea numerică au acolo
-contract separat.
-
-[Regresia scalară](src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java)
-verifică ambele reguli, strict/warning, portul neutru și diferențele dincolo
-de preview. Probele de artifact sunt în consumer, fără renderer în acest modul.
-
-### Subsetul JSON Schema
-
-Evaluatorul implementează un subset explicit al dialectului 2020-12, fără
-rezolvare externă sau acces la rețea. Dacă `$schema` este prezent, singura valoare
-acceptată este `https://json-schema.org/draft/2020-12/schema`. Capabilitățile sunt
-validate recursiv înaintea instanței, inclusiv în proprietăți absente.
-
-Un keyword
-necunoscut ori o valoare invalidă refuză contractul, fără ignorare implicită.
-
-| Grup | Capabilități acceptate |
-|---|---|
-| schemă | obiect, inclusiv obiect gol, sau boolean true/false |
-| tip și enum | cele șapte tipuri JSON Schema, uniuni fără duplicate, enum nevid cu egalitate numerică matematică; integer include numerele integrale |
-| obiect | required, properties, additionalProperties boolean ori subschemă; false se aplică și fără properties |
-| array | items boolean ori subschemă, minItems, maxItems |
-| string | minLength/maxLength în code points Unicode, pattern cu sintaxă Java regex |
-| număr | minimum/maximum fără conversie la int/long sau pierdere de precizie |
-| metadata | title, description, $comment textuale; default ca date; examples array |
-
-- Schema și instanța trebuie să fie fiecare un document JSON complet. Un fișier
-gol nu este schema obiect goală; true și obiectul gol nu acceptă un body invalid.
-
-- `const`, `$ref`, combinatorii, format și celelalte keywords sunt refuzate explicit;
-acesta nu este un evaluator complet JSON Schema. Alegerea unei biblioteci mai
-largi trebuie să păstreze portul neutru și probele publice ale acestui subset.
-
-- [JsonPresenceContractTest](src/test/java/atf/validation/JsonPresenceContractTest.java)
-și [JsonSchemaContractTest](src/test/java/atf/validation/JsonSchemaContractTest.java)
-protejează nominalele și contraexemplele. Acceptanța rendererului rămâne la
-[consumerul Eventuate](../docs/ATF_Eventuate_Testing.md#acceptanța-raportului).
-
-### Content-Type — clasificare semantică JSON
-
-`contentTypeJson()` delegă tipul/subtipul concret către MediaTypes.isJson din
-Core. Parametrii nu pot transforma un tip text/plain în JSON; ACTUAL
-păstrează headerul observat, redactat și limitat după evaluare.
-
-| Header observat | Verdictul regulii |
-|---|---|
-| application/json, inclusiv cu charset | PASS; tipul și subtipul sunt case-insensitive |
-| application/problem+json sau application/vnd.atf+json | PASS; sufix JSON concret |
-| text/json sau text/vnd.atf+json | PASS conform vocabularului Core, fără restricție implicită la application |
-| text/plain cu profile="application/json" | FAIL; parametrul nu este tipul/subtipul |
-| application/jsonp, tip absent, wildcard ori listă de tipuri | FAIL; cerința este un tip JSON concret |
-
-- `userItem`, `userCollection`, `postItem`, `postCollection` și
-  `relationshipCollection` folosesc regula semantică, cu statusurile și
-  cerințele de payload păstrate.
-- `contentTypeContains` rămâne operație literală de compatibilitate.
-  Rândul semantic are identitatea Content-Type JSON, distinctă de cel literal,
-  astfel încât ambele reguli pot fi compuse în același contract.
-- Clasificarea nu validează sintaxa integrală a parametrilor sau body-ul.
-  Regulile JSON verifică separat documentul și câmpurile cerute.
-
-[JsonMediaTypeContractTest](src/test/java/atf/validation/media/JsonMediaTypeContractTest.java)
-protejează cele cinci contracte, strict/warning, nominale și parametri
-înșelători; acceptanța portului neutru și a artifactului rămâne la consumer.
-
-## Teste de contract
-
-Testele modulului protejează separat:
-
-- compunerea și evaluarea contractelor;
-- statusurile `PASS`, `WARNING` și `FAIL`;
-- agregarea tuturor assertions într-o singură tabelă;
-- publicarea printr-un fake `ValidationSink`, fără Extent;
-- rezolvarea sigură a schemelor și respingerea traversal-ului;
-- închiderea scope-ului și publicarea failure-ului când evaluarea aruncă.
-- evaluatorul AI pur: expected versionat, comparații typed, missing/invented și
-  output nedeclarat, hard-fail critic, threshold configurabil și agregare
-  ponderată; fără provider, browser sau renderer.
-
-Testele sunt ratchet tests: când un contract eșuează, se repară
-implementarea, nu se relaxează assertion-ul pentru a face build-ul verde.
-Validarea vizuală a artifactului rămâne responsabilitatea suitei din
-`atf-reporting-tests`; verificarea manuală finală folosește ATF Debug/TAB MCP.
-
-## Comparatorul AI — contract implementat
-
-`atf.validation.ai` evaluează output-ul furnizat de consumer. Expected-ul
-versionat se construiește separat, iar evaluatorul produce un instantaneu
-`COMPLETE` fără să invoce un model sau un renderer.
-
-| Contract | Comportament executabil |
-|---|---|
-| Comparații | `EXACT`, `NORMALIZED_TEXT`, `SET`, `ORDERED_LIST`, `RANGE`, `ALLOWED_VARIANTS`, `PRESENT`, `ABSENT` |
-| Expected / observed | copii defensive inclusiv pentru valori nested; căile expected duplicate sunt respinse |
-| Prezența informației | lipsa critică, invenția critică și contradicția dintre sursă și expected au motive distincte |
-| Output nedeclarat | hard-fail implicit; când politica permite câmpul extra, mismatch-ul și penalizarea rămân vizibile |
-| Scor și verdict | scor ponderat, prag explicit; eșecul critic prevalează asupra scorului |
-| Invocare | numai `REAL_AI` cu referințe complete poate primi quality score; mock/fallback sunt `NOT_EVALUATED`; output-ul produs cu mod `UNKNOWN` sau dovezile reale incomplete produc `FAIL` |
-| Fundamentare per field | source IDs allowlisted; `SUPPORTED`, `UNSUPPORTED`, `MISSING_REFERENCE`, `NOT_REQUIRED`; fundamentarea obligatorie lipsă/nesuportată produce hard-fail |
-| Instantaneu | policy, timestamp din `Clock`, invocation, comparații, grounding și hard-fails cu field/expected/observed/reason/evidence reference |
-
-Responsabilitățile sunt separate între pachetul `ai` (comparator și snapshot),
-`ai.grounding` (cerințe și referințe) și `ai.invocation` (proveniența apelului).
-`AiEvaluationValues` păstrează intern mecanica de copiere; guvernanța coeziunii
-protejează inventarul pachetului și limita de opt clase.
-
-| Probă în `AiEvaluationEvaluatorTest` | Ce protejează |
-|---|---|
-| comparații, threshold și critical mismatch | evaluare deterministă și precedența hard-fail |
-| missing/invented/undeclared output | diagnostice distincte și referința la output |
-| real/mock/fallback și invocation incompletă | eligibilitatea scorului și refuzul dovezilor incomplete |
-| grounding lipsă sau în afara allowlist-ului | `MISSING_GROUNDING_REFERENCE` / `UNSUPPORTED_GROUNDING` |
-| clock injectat și mutații ale valorilor nested | finalizare `COMPLETE` și imuabilitate |
-
-Limitele implementării rămân explicite:
-
-- `AMBIGUOUS` există în enum, dar evaluatorul nu îl produce.
-- Run ledger, lifecycle, review/state, reporting și regression delta rămân în [feedback-ul AI](../docs/feedback/README_AI_Evaluation.md).
-- Modelele țintă și deciziile de boundary sunt în [designul AI](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/architecture/ATF_AI_Evaluation_Design.md); schemele propuse nu sunt semnături suplimentare ale API-ului implementat.
-- `REGEX_RESTRICTED` cere un matcher cu execuție limitată; scorul tehnic existent nu este încă o rubrică business configurabilă pe caz.
-
-## Utilizare ca JAR
-
-Un consumator care are nevoie numai de validare depinde de:
-
-```xml
-<dependency>
-    <groupId>atf.api</groupId>
-    <artifactId>atf-validation</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
-</dependency>
-```
-
-Pentru raportare Extent se adaugă separat `atf-reporting` și se furnizează un
-`ValidationSink`. Astfel pachetele pot fi versionate și reutilizate fără ca un
-consumator de contracte să tragă în classpath rendererul sau asset-urile HTML.
-
-## Verificare rapidă
-
-| Decizie | Sursă și limită |
-|---|---|
-| Evaluare pură și verdict typed | [sursa ownerului](src/main/java/atf/validation/evaluation/ValidationEvaluator.java); probă: [ResponseContractTest](src/test/java/atf/validation/ResponseContractTest.java) |
-| Dependențe și source-set-uri | [POM](pom.xml); scope-ul declarat este autoritatea pentru integrare |
-| Ce nu demonstrează această probă | Trecerea contractului nu validează transportul, rendererul sau un provider AI. |
-
-<details>
-<summary><strong>Comandă pentru proba locală</strong></summary>
-
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
-
-```powershell
-mvn -B -pl atf-validation -am "-Dtest=ResponseContractTest,ValidationPreviewRedactionTest,AiEvaluationEvaluatorTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
-```
-
-Comanda selectează proba numită și construiește dependențele; nu declară
-trecerea întregului modul. Trecerea contractului nu validează transportul, rendererul sau un provider AI.
-
-</details>
-
-### Vocabular HTTP independent de locale
-
-Comparația case-insensitive Content-Type și identitatea regulii pentru un
-header folosesc `Locale.ROOT`. DSL-ul `contentTypeContains` rămâne o verificare
-de conținut declarată de caller; nu devine clasificator MIME ori parser de body.
-
-[ResponseContractRuleSetTest](src/test/java/atf/validation/contract/ResponseContractRuleSetTest.java)
-verifică aceeași decizie nominală, refuzul unui tip diferit și identitatea regulii
-în `tr-TR`; testul izolează și restaurează starea JVM.
-
-## Contract JSON și subset de schemă
-
-Contractul canonic este [JSON — prezență, document și capabilități](#json--prezență-document-și-capabilități),
-cu [egalitatea scalară](#egalitate-scalară--fără-coerciția-containerelor) și
-[subsetul JSON Schema](#subsetul-json-schema). Acest traseu păstrează ancora existentă fără a dubla regulile normative.
-
-### Probe și integrare
-
-Regresii permanente: [prezență și containere](src/test/java/atf/validation/JsonPresenceContractTest.java)
-și [subsetul schemei](src/test/java/atf/validation/JsonSchemaContractTest.java).
-Acceptanța API sintetică în Extent/fallback verifică separat verdictul,
-rândurile și preview-ul; nu demonstrează transport real sau acuratețe speech.
-
-Contractul MIME comun este reconciliat la ownerul J0 și în J1/J3; originea
-candidatului J2 rămâne în istoricul său. Reporting consumă rezultatele deja
-evaluate, fără clasificare MIME în renderer.
-
-### Parser comun și proprietatea datelor
-
-Documentele complete folosesc JsonDocuments din Core: fără duplicate ori
-trailing content, cu decimale exacte. Validation păstrează diagnosticele și
-politica proprie pentru null; nu deține un mapper strict paralel.
+[Validation feedback](../docs/feedback/libraries/ATF_Validation_Feedback.md) accepts new public counterexamples; demonstrated fixes belong in this contract rather than a completed TODO diary.

@@ -11,7 +11,7 @@ import atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest;
 import atf.api.tests.governance.distribution.ReportingHarnessOwnershipTest;
 import atf.api.tests.governance.documentation.DocumentationDiagramGovernanceTest;
 import atf.api.tests.governance.documentation.DocumentationProseGovernanceTest;
-import atf.api.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest;
+import atf.api.tests.governance.documentation.structure.DocumentationReadmeStructureGovernanceTest;
 import atf.api.tests.governance.documentation.DocumentationStyleGovernanceTest;
 import atf.api.tests.governance.documentation.DocumentationTargetGovernanceTest;
 import atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest;
@@ -33,6 +33,10 @@ import org.junit.platform.suite.api.Suite;
         atf.j2.governance.J2ConsumerSelectionGovernanceTest.class,
         atf.j2.governance.J2DocumentationGovernanceTest.class,
         J2SqlModuleGovernanceTest.class,
+        atf.api.tests.governance.documentation.structure.J2TestingStrategyGovernanceTest.class,
+        atf.api.tests.governance.documentation.structure.J2DiagramContractTest.class,
+        atf.libraries.governance.GovernanceLibraryAdoptionTest.class,
+        atf.api.tests.governance.documentation.language.DocumentationLanguageGovernanceTest.class,
         atf.api.tests.governance.distribution.core.CoreGovernanceSurfaceTest.class,
         GovernanceDeploymentTest.class,
         ReportingGovernanceSurfaceTest.class,

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "scope": "CAPTURED_EVIDENCE_ONLY",
+  "caseIdentifiers": ["api", "convergence", "message", "suite"],
+  "contexts": [
+    "docs/ATF_TestingStrategy.md",
+    "atf-test-eventuate/README.md",
+    "docs/governance/ATF_Evidence_Review.md"
+  ]
+}

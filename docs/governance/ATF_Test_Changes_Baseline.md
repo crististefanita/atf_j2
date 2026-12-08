@@ -1,0 +1,121 @@
+# Test-change controls
+
+## At a glance
+
+Exact-path controls relate protected changes to a real immutable Git base, expiry, reason and a reproducible command. A command in a control is a proposed proof, rather than a passing execution receipt.
+
+## Current controls
+
+- Active work belongs to its [owner feedback](../feedback/quality/ATF_Documentation_Feedback.md).
+- After successful verification, move the same control here as VERIFIED.
+- Remove it only when the reviewed diff no longer contains those paths.
+- Renames need both exact paths; deletion requires explicit allowDelete.
+
+<details>
+<summary>Verified control — J2 documentation, diagrams and local evidence review</summary>
+
+```yaml
+testChanges:
+  - id: J2-DOCUMENTATION-GOVERNANCE-20261207
+    status: VERIFIED
+    base: e3d86772ed20838a3ac42eba15fc29df822897cf
+    expires: 2027-01-06
+    reason: Align binary deployment and documentation, then strengthen source-backed diagrams, legends and emulator-free native policy without changing module count.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest -Dsurefire.failIfNoSpecifiedTests=false test
+    allowDelete: true
+    paths:
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/support/review/NativeReviewCommand.java
+      - atf-tests/pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureOwnershipBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/DeploymentFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeploymentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationGovernanceSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationProseGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationStyleGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DynamicPathDocumentationArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguageGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguagePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguageRules.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/legend/DiagramLegendRules.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/DocumentationLocalLinks.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/MarkdownAnchorIndex.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/J2DiagramContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/J2TestingStrategyGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/j2/governance/J2DeploymentGovernanceTest.java
+      - atf-tests/src/test/java/atf/j2/governance/J2DocumentationGovernanceTest.java
+      - atf-tests/src/test/java/atf/j2/governance/J2GovernanceSuite.java
+      - atf-tests/src/test/java/atf/j2/governance/J2Project.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - atf-tests/src/test/java/atf/libraries/governance/GovernanceLibraryAdoptionTest.java
+      - atf-tests/src/test/review/README.md
+      - atf-tests/src/test/review/native-review.mjs
+      - atf-tests/src/test/review/package-lock.json
+      - atf-tests/src/test/review/package.json
+      - atf-tests/src/test/review/pilot.mjs
+      - atf-tests/src/test/review/pilot.test.mjs
+      - atf-tests/src/test/review/review-inputs.mjs
+      - atf-tests/src/test/review/source-context.mjs
+      - pom.xml
+```
+
+</details>
+
+<details>
+<summary>Verified control — Eventuate readiness, cleanup and evidence publication</summary>
+
+```yaml
+testChanges:
+  - id: J2-EVENTUATE-PUBLICATION-20261207
+    status: VERIFIED
+    base: e3d86772ed20838a3ac42eba15fc29df822897cf
+    expires: 2027-01-06
+    reason: Prevent business mutations before readiness, qualify owned cleanup and correlate original native results with independently audited report artifacts.
+    proof: mvn -B -ntp -pl atf-test-eventuate,atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest,LiveReadinessContractTest,OwnedCleanupContractTest,MysqlAccessContractTest,KafkaCorrelationContractTest,PublicationGateContractTest -Dsurefire.failIfNoSpecifiedTests=false test
+    allowDelete: false
+    paths:
+      - atf-test-eventuate/pom.xml
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/e2e/EventuateApprovedOrderE2eTest.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/e2e/EventuateInsufficientCreditE2eTest.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/e2e/EventuateUnknownCustomerE2eTest.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/e2e/support/LiveExecutions.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/e2e/support/LiveOrderChecks.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/support/EventuateComponentExtension.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/support/publication/EventuatePublicationCommand.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/support/publication/LiveExpectedProfiles.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/unit/live/cleanup/MysqlAccessContractTest.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/unit/live/cleanup/OwnedCleanupContractTest.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/unit/live/kafka/KafkaCorrelationContractTest.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/unit/live/readiness/LiveReadinessContractTest.java
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/unit/publication/PublicationGateContractTest.java
+```
+
+</details>
+
+## Historical controls
+
+[Original historical YAML](../../config/provenance/test-change-controls.yaml) preserves original IDs, bases, reasons and expiry without rebasing them to this deployment. Historical ineligible records are not current authorization. The current [manifest](../../lib/library-provenance.json) records archive identity.
+
+[Native policy](../../atf-tests/README.md#test-change-control) · [Workspace rules](../execution/ATF_Workspace_Rules.md)

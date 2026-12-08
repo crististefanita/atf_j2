@@ -1,20 +1,41 @@
-# Core — contracte și mecanisme comune
+# Core — shared contracts and mechanisms
 
-## Pe scurt
+## At a glance
 
-`atf-core` oferă vocabularul și mecanismele reutilizabile ale ATF. Folosiți-l pentru a compune adaptoare și execuții, păstrând regulile aplicației în consumer.
+`atf-core` provides ATF's reusable vocabulary and mechanisms. Use it to compose adapters and executions while keeping application rules in the consumer.
 
-| Aveți nevoie de | API de pornire |
+| Need | Starting API |
 |---|---|
-| Cereri, răspunsuri și execuție HTTP | `ApiRequest`, `ApiResponse`, `ApiTransport`, `ApiExecutor` |
-| Configurație capturată pentru o rulare | `AtfConfiguration`, `ApiSettingsSnapshot`, `AtfRuntimeSnapshot` |
-| JSON strict și redactarea datelor sensibile | `JsonDocuments`, `SensitiveDataRedactor` |
-| Eliberarea resurselor în ordine inversă | `CleanupRegistry` |
-| Sincronizare selectivă cu verificarea baseline-ului | `AtfPromotionManifest`, `AtfPromotionGuard` |
+| HTTP requests, responses, and execution | `ApiRequest`, `ApiResponse`, `ApiTransport`, `ApiExecutor` |
+| Configuration captured for a run | `AtfConfiguration`, `ApiSettingsSnapshot`, `AtfRuntimeSnapshot` |
+| Strict JSON and sensitive-data redaction | `JsonDocuments`, `SensitiveDataRedactor` |
+| Releasing resources in reverse order | `CleanupRegistry` |
+| Selective synchronization with baseline verification | `AtfPromotionManifest`, `AtfPromotionGuard` |
 
-## Exemplu minim
+<a id="selected-publication"></a>
+## Selected publication
 
-Fragment într-o metodă care poate propaga `IOException`; construiește datele fără a trimite un request:
+| Property | Selected value |
+|---|---|
+| Coordinate | `atf.api:atf-core:1.0.0-c6` |
+| Physical pair | [JAR](atf-core-1.0.0-c6.jar) · [POM](atf-core-1.0.0-c6.pom) |
+| Producer native qualification | 313 tests; 52 suites; 0 failures/errors/skipped |
+
+A source-free binary consumer and a production rebuild were verified separately. The evidence qualifies the Core publication; each project verifies its integration. Immutable Console c3 and Mock m3 POMs retain Core c5, with c5→c6 substitution admitted only by the explicit compatibility profile.
+
+<details>
+<summary>Identity — Core c6 publication hashes</summary>
+
+```text
+JAR SHA-256: 77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6
+POM SHA-256: 8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba
+```
+
+</details>
+
+## Minimal example
+
+Snippet inside a method that may propagate `IOException`; it constructs the data without sending a request:
 
 ```java
 import atf.core.http.request.ApiRequest;
@@ -29,21 +50,23 @@ var body = JsonDocuments.read("{\"total\":19.90}");
 var total = body.path("total").decimalValue();
 ```
 
-`url` este `https://example.test/api/orders/42`. `JsonDocuments` respinge cheile duplicate și conținutul rămas după document; numerele zecimale nu trec prin `double`.
+`url` is `https://example.test/api/orders/42`. `JsonDocuments` rejects duplicate keys and trailing content after the document; decimal numbers are not converted through `double`.
 
-## Utilizare în ATF
+## Use in ATF
 
-- Injectați un `ApiTransport` în `ApiExecutor`; transportul real sau mock se alege explicit la compoziție.
-- `HttpClientTransport` și `UrlConnectionTransport` propagă anularea către operația deținută; fallback-ul include body-ul în deadline. Anularea nu dovedește rollback și nu autorizează replay.
-- Reutilizați snapshot-ul de configurație al rulării; oracolul, aserțiunile și verdictul de business aparțin consumerului.
-- Păstrați modelul original pentru comparație; redactarea și preview-ul se aplică la publicarea diagnosticului.
-- Core expune porturi neutre; [Console](README.Console.md), [Mock](README.Mock.md) și [Reporting](README.Reporting.md) au roluri distincte.
+- Inject an `ApiTransport` into `ApiExecutor`; select the real or mock transport explicitly during composition.
+- `HttpClientTransport` and `UrlConnectionTransport` propagate cancellation to the owned operation; the fallback includes the body in the deadline. Cancellation does not prove rollback or authorize replay.
+- Reuse the run's configuration snapshot; the oracle, assertions, and business verdict belong to the consumer.
+- Keep the original model for comparison; apply redaction and preview limits when publishing diagnostics.
+- Core exposes neutral ports; [Console](README.Console.md), [Mock](README.Mock.md), and [Reporting](README.Reporting.md) have distinct roles.
+
+Core/API/module discovery checks the nearest directory and its config child before walking upward; root files and explicit overrides retain priority.
 
 ---
 
-Verificați contractul consumat pe perechea JAR/POM locală; [mentenanța și feedback-ul](README.md#mentenanță-și-feedback) folosesc coordonatele, hash-urile și o reproducere minimă.
+Record Core findings against its Maven coordinate, version, and JAR/POM hashes. The local guide describes the consumed contract; provenance identifies the inspected bytes.
 
 <a id="shared-library-source"></a>
 
-> **Sursa bibliotecii:** [Core · ATF J0](https://github.com/crististefanita/atf_j0/blob/HEAD/lib/README.Core.md).
-> POM-ul, proveniența și testele acestui proiect stabilesc versiunea consumată și acceptanța locală.
+> **Library source:** [Core · ATF J0](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Core.md).
+> This project’s POM, provenance and tests define the consumed version and local acceptance.

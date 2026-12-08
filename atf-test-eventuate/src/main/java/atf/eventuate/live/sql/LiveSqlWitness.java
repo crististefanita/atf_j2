@@ -79,4 +79,24 @@ public final class LiveSqlWitness implements AutoCloseable {
         throw new IllegalStateException("SQL money must be exact DECIMAL");
     }
     @Override public void close() { executor.close(); }
+    public void qualifySchema(Duration budget) throws SQLException {
+        var deadline = new LiveDeadline(budget);
+        for (String template : List.of(ORDER_QUERY, RESERVATION_QUERY)) {
+            String projection = template.substring(0, template.indexOf(" WHERE ")) + " WHERE 1 = 0";
+            var snapshot = executor.query(new SqlQuery(projection), deadline.remaining()).requireComplete();
+            int width = template.equals(ORDER_QUERY) ? 5 : 3;
+            if (!snapshot.readOnlyAcknowledged() || snapshot.columns().size() != width || !snapshot.rows().isEmpty())
+                throw new SQLException("Pinned witness projection does not match the application schema");
+            for (int index : List.of(0, 1))
+                if (snapshot.columns().get(index).jdbcType() != java.sql.Types.BIGINT)
+                    throw new SQLException("Application identity column must be BIGINT");
+            if (snapshot.columns().get(2).jdbcType() != java.sql.Types.DECIMAL)
+                throw new SQLException("Application money column must be exact DECIMAL");
+        }
+    }
+    public void verifyUnknownReference(Duration budget) throws SQLException {
+        var result = executor.query(new SqlQuery("SELECT id FROM customer WHERE id = ?",
+                List.of(new SqlParameter(JDBCType.BIGINT, Long.MAX_VALUE))), budget).requireComplete();
+        if (!result.rows().isEmpty()) throw new SQLException("Unknown-customer reference belongs to existing data; mutation refused");
+    }
 }

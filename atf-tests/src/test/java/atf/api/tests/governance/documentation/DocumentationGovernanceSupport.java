@@ -41,7 +41,7 @@ public final class DocumentationGovernanceSupport {
         });
     }
 
-    static boolean isReadme(Path path) {
+    public static boolean isReadme(Path path) {
         if (!Files.isRegularFile(path)
                 || !path.getFileName().toString().equalsIgnoreCase("README.md")) {
             return false;
@@ -61,11 +61,48 @@ public final class DocumentationGovernanceSupport {
         }
         Path docsRoot = root.resolve("docs").toAbsolutePath().normalize();
         return isReadme(path)
+                || (Files.isRegularFile(normalized) && normalized.getFileName().toString()
+                .toLowerCase(java.util.Locale.ROOT).matches("readme[-_].+\\.md"))
                 || (Files.isRegularFile(normalized) && normalized.getParent().equals(projectRoot.resolve("lib"))
-                && List.of("README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md")
+                && List.of("README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md", "README.Governance.md")
                 .contains(normalized.getFileName().toString()))
                 || (Files.isRegularFile(normalized)
-                && normalized.startsWith(docsRoot)
+                && (normalized.startsWith(docsRoot) || isModuleDocumentation(projectRoot, normalized))
                 && normalized.getFileName().toString().toLowerCase().endsWith(".md"));
+    }
+
+    private static boolean isModuleDocumentation(Path root, Path file) {
+        Path relative = root.relativize(file);
+        return relative.getNameCount() >= 3 && relative.getName(1).toString().equals("docs")
+                && Files.isRegularFile(root.resolve(relative.getName(0)).resolve("pom.xml"));
+    }
+
+    /** Converts stable library diagnostics without changing native assertion ownership. */
+    public static List<Violation> localViolations(
+            List<atf.governance.documentation.DocumentationGovernanceSupport.Violation> findings) {
+        return findings.stream().map(item -> new Violation(item.code(), item.file(), item.line(),
+                item.finding(), item.rule(), item.fix())).toList();
+    }
+
+    public static void validateShared(Path path, Path root, List<Violation> violations,
+            atf.governance.documentation.DocumentationProfile profile,
+            atf.governance.documentation.DocumentationGovernance.Rule... rules) {
+        try {
+            violations.addAll(localViolations(atf.governance.documentation.DocumentationGovernance.validate(
+                    root, path, Files.readAllLines(path), profile, rules)));
+        } catch (Exception error) {
+            violations.add(violation("DOC-READ", root, path, 1,
+                    "README could not be read: " + error.getMessage(),
+                    "every governed document must be readable by the native scan",
+                    "fix the file encoding or filesystem access before changing content"));
+        }
+    }
+
+    /** The caller owns orientation and legend policy; the library owns its algorithms. */
+    public static atf.governance.documentation.DocumentationProfile visualProfile() {
+        return new atf.governance.documentation.DocumentationProfile("en",
+                List.of("Overview", "At a glance", "Pe scurt"), true, true)
+                .withLegendStyle(atf.governance.documentation.DocumentationProfile.LegendStyle.COMPOSITE)
+                .withEdgeLabelPolicy(atf.governance.documentation.DocumentationProfile.EdgeLabelPolicy.ALL);
     }
 }

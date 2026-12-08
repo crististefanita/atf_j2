@@ -22,7 +22,9 @@ public final class ComponentReportRun implements AutoCloseable {
     private final SensitiveDataRedactor redactor = new SensitiveDataRedactor();
     private final Thread owner = Thread.currentThread();
     private boolean closed;
+    private final atf.eventuate.publication.RunAudit audit;
     public ComponentReportRun(Path directory, Renderer renderer) {
+        audit = new atf.eventuate.publication.RunAudit(renderer.name());
         try { Files.createDirectories(directory); } catch (java.io.IOException failure) { throw new java.io.UncheckedIOException(failure); }
         Path file = directory.resolve("eventuate-" + renderer.name().toLowerCase(java.util.Locale.ROOT) + "-"
                 + Instant.now().toString().replace(':', '-') + "-" + UUID.randomUUID().toString().substring(0, 8) + ".html");
@@ -32,16 +34,19 @@ public final class ComponentReportRun implements AutoCloseable {
     }
     public String display(String name, String value) { return redactor.redactField(name, value); }
     public int previewLimit() { return settings.assertionMaxDisplayCharacters(); }
-    public void publish(String testClass, String testPackage, String title, List<PhaseEvidence> phases,
+    public void publish(String testClass, String testPackage, String method, String title, List<PhaseEvidence> phases,
                         AtfReportStatus status, EventuateEvidence evidence) {
         requireOwner();
+        audit.capture(testPackage + "." + testClass, method, title, status.name(), phases, evidence);
         var live = evidence.profile() == EventuateEvidence.Profile.LIVE_E2E;
-        var tags = live ? List.of("e2e", "eventuate", "live", "kafka", "sql") : evidence.sql().isEmpty() ? List.of("component", "eventuate", "mock")
-                : List.of("component", "eventuate", "sql", "embedded");
+        var tags = new java.util.ArrayList<>(live ? List.of("e2e", "eventuate", "live", "kafka", "sql")
+                : evidence.sql().isEmpty() ? List.of("component", "eventuate", "mock") : List.of("component", "eventuate", "sql", "embedded"));
+        if (audit.identity().qualified()) tags.add(audit.identity().marker());
         try (var scenario = session.startScenario(testClass, testPackage, title, tags)) {
             for (var data : phases) try (var phase = scenario.startPhase(data.name())) {
                 phase.detail("HTTP evidence source", evidence.source());
                 if (data.timing() != null) phase.executionTiming(data.timing());
+                LiveEvidencePublisher.readiness(phase, evidence, data.name());
                 ApiEvidencePublisher.publish(phase, evidence.entries(data.name()), data.status());
                 ConvergenceEvidencePublisher.publish(phase, evidence.convergences(data.name()));
                 SqlEvidencePublisher.publish(phase, evidence.sql(data.name()));
@@ -61,5 +66,6 @@ public final class ComponentReportRun implements AutoCloseable {
         if (closed) return;
         requireOwner(); session.close(); closed = true;
         if (!Files.isRegularFile(reportPath())) throw new IllegalStateException("Report was not published");
+        audit.complete(reportPath());
     }
 }

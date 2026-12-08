@@ -1,71 +1,61 @@
-# Documentația ATF J2 — Kafka și mesagerie · WIP
+# ATF J2 documentation
 
-## Pe scurt
+## At a glance
 
-Ținta este un framework Kafka cu un singur modul de test și Setup PowerShell în Podman. Kafka și clientul Java de infrastructură sunt validate din VM; observerul framework-ului este probat real, iar aplicația Eventuate completă rămâne NOT RUN.
+Use source, configuration and published library pairs to understand the current system. Use original receipts to establish what a particular run proved.
 
-Documentația locală explică Eventuate, mesageria, Setup și platforma consumată.
-J0 deține Reporting, iar J1 deține scenariile web și runtime-ul browser.
-Sincronizarea comună nu face identice atlasele sau backlog-urile deployment-urilor.
-
-| Întrebare | Intrare |
-|---|---|
-| Ce aparține J2? | [Scop și catalog fără browser](ATF_J2_Scope.md), [arhitectură](ATF_Architecture.md) |
-| Ce cod citesc întâi? | [Atlas J2](ATF_Context_Atlas.md), [consumer Eventuate](../atf-test-eventuate/README.md) |
-| Cum construiesc laboratorul? | [Setup](../atf-setup/README.md), [atlas Setup](ATF_Setup_Atlas.md) |
-| Ce demonstrează testele? | [Ghid](ATF_Testing_Guide.md), [Eventuate](ATF_Eventuate_Testing.md), [verificări](ATF_J2_Verification.md) |
-| Cum adaug un test API? | [Ghid API J2](ATF_Api_Test_Guide.md), [integrare Eventuate](ATF_Eventuate_Integration.md) |
-| Cum folosesc Reporting fără sursă? | [Atlas JAR](ATF_Reporting_Library_Atlas.md), [consum binar](ATF_Reporting_Consumer.md) |
-| Cum folosesc SQL independent? | [SQL JDK-only](../atf-sql/README.md), [dovadă și limite](ATF_SQL_Live_Verification.md) |
-| Ce mai trebuie rezolvat aici? | [Feedback J2](feedback/README.md) |
-| Cum păstrez sursele live? | [Build TMP](ATF_Build_And_Execution_Safety.md), [sync](ATF_Workspace_Synchronization.md) |
-
-## Diagramă de bază
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
+~~~mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Scope["Scop J2"] -->|orientează| Atlas["Atlas"]
-    Atlas -->|identifică| Contract["Contract + cod"]
-    Contract -->|verifică| Proof["Dovadă"]
-    Proof -->|reconciliază| Feedback["Feedback J2"]
-```
+    Question["Reader question"] -->|trace ownership| Architecture["Architecture and execution"]
+    Question -->|qualify outcomes| Evidence["Testing and reporting"]
+    Question -->|inspect captured evidence| Review["LangGraph and native review"]
+~~~
 
 <details>
-<summary><strong>Legendă — traseu de lectură</strong></summary>
+<summary><strong>Legend — reading routes</strong></summary>
 
-Scopul delimitează deployment-ul. Atlasul duce la intrarea, callerul și proba
-relevante; dovada păstrează diferența MOCK/real. Feedback-ul conține numai criterii
-neînchise și referințe către ownerii externi.
+- Arrows connect a question to a guide.
+- LangGraph review checks captured MOCK evidence. JUnit and Surefire own the native outcome.
 
 </details>
 
-## Contracte comune
+<details>
+<summary><strong>References — documentation owners</strong></summary>
 
-[Cod și OOP](README_Atf_CodeBestPractices.md) · [stil documentar](README_Atf_DocumentationBestPractices.md) ·
-[adnotări Kit](ATF_Test_Infrastructure_Annotations.md) · [evidence J2](ATF_Evidence_Capture_Contract.md) ·
-[raportare](ATF_Reporting_Contract.md) · [display](ATF_Reporting_Display_Contract.md).
+- [Architecture contract](architecture/ATF_Architecture.md)
+- [Testing contracts](testing/README.md)
+- [Evidence review contract](governance/ATF_Evidence_Review.md)
 
-[Baseline-ul testChanges](ATF_Test_Changes_Baseline.md) păstrează controalele
-eligibile ale diferenței Git; nu este un backlog de funcționalități J2.
-Nu se șterg controale doar fiindcă o cerință a fost implementată.
+</details>
 
-## Owneri externi
+| Responsibility | Entry point |
+|---|---|
+| Module boundaries and application composition | [Architecture](architecture/ATF_Architecture.md) · [scope](architecture/ATF_J2_Scope.md) · [Core consumer](architecture/ATF_Core_Consumer.md) |
+| Isolated builds, configuration and laboratory ownership | [Execution](execution/README.md) · [workspace rules](execution/ATF_Workspace_Rules.md) · [setup](execution/ATF_Setup_Contract.md) |
+| Shared library mechanisms and native J2 policy | [Governance](governance/README.md) · [library adoption](governance/ATF_Governance_Library.md) |
+| Documentation, code and review conventions | [Practices](governance/practices/README.md) |
+| Evidence, reporting ports and inspection | [Reporting](reporting/ATF_Reporting_Contract.md) · [publication gate](reporting/ATF_Publication_Gate.md) |
+| Native selections and acceptance boundaries | [Strategy](ATF_TestingStrategy.md) · [testing commands](testing/ATF_Testing_Guide.md) · [Eventuate selections](testing/ATF_Eventuate_Testing.md) |
+| Open, owned improvement criteria | [Feedback](feedback/README.md) |
 
-- [J0 Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/feedback/README.md): implementare, renderer, documentele bibliotecii și regresii generice.
-- [J1 web și platformă](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/ATF_Architecture.md): Shop/AutoEx, UI și Debug UI.
-- Designul AI și extinderile browser nu fac parte din planul activ J2.
+## Choose a review path
 
-Două ținte documentare de compatibilitate rămân până la reconcilierea
-guvernanței; ele trimit către J0 și nu dublează backlog-ul producătorului.
+| I need to | Start with | Confirm with |
+|---|---|---|
+| Verify a change locally | [Testing guide](testing/ATF_Testing_Guide.md) | [Strategy and proof boundaries](ATF_TestingStrategy.md) |
+| Follow a LIVE order across services | [LIVE integration](testing/ATF_Eventuate_Integration.md) | [Native selections](testing/ATF_Eventuate_Testing.md) |
+| Audit or publish an original report | [Reporting contract](reporting/ATF_Reporting_Contract.md) | [Same-run qualification](reporting/ATF_Publication_Gate.md) |
+| Find what a past run proved | [Evidence catalog](testing/ATF_Evidence_Catalog.md) | Original receipt and scope of that run |
+| Resume a captured MOCK evidence review | [Evidence review and LangGraph](governance/ATF_Evidence_Review.md#local-langgraph-review-boundary) | [Pilot commands](../atf-tests/src/test/review/README.md) |
 
-## Core ca bibliotecă — owner și deployment
+## Branch editions
 
-This consumer has 5 source modules. Core, Reporting, Console, Mock and Test Kit are external libraries, one JAR/POM pair each directly in lib.
+The `main` branch contains the English edition. The `main_RO` branch contains the Romanian edition at the same paths. Review a change in both editions when it affects prose, diagram labels or reading order.
 
-[Contractul Core](ATF_Core_Consumer.md) separă sursa, publicarea și acceptanțele J1/J2.
-Testele native se păstrează în J0, iar acceptanța pe binar rulează în TMP.
+## Maintained locations
 
-## Library identity and release evidence
-
-The [current library provenance](../library-provenance.json) records the delivered pair and its dated acceptance. The latest Reporting verification stays beside the producer package under [evidence retention](ATF_Workspace_Synchronization.md#release-evidence-retention); project documentation retains stable contracts.
+- [Workspace rules](execution/ATF_Workspace_Rules.md) belong under execution; no root AGENTS copy is maintained.
+- [Library provenance](../lib/library-provenance.json) belongs beside the published pairs.
+- [Source-import history](../config/provenance/README.md) retains the original byte identity separately from current source ownership.
+- Package READMEs describe local responsibilities; project guides avoid duplicating class inventories or run journals.

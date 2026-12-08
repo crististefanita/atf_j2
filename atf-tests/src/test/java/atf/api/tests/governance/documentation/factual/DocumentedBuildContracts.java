@@ -12,7 +12,8 @@ import java.util.regex.Pattern;
 
 /** Deliberately narrow architecture claims, compared with direct Maven declarations rather than another inventory. */
 final class DocumentedBuildContracts {
-    private static final Pattern MODULES = Pattern.compile("Reactorul păstrează exact cele (\\d+) module existente\\.");
+    static final Pattern MODULES = Pattern.compile(
+            "(?:The reactor declares exactly |Reactorul declară exact )(\\d+)(?: local modules| module locale)\\.");
     private static final Map<String, String> CONSUMERS = Map.of(
             "Shop", AtfModuleIds.PRACTICE_SHOP, "AutoEx", AtfModuleIds.AUTOMATION_EXERCISE);
     private DocumentedBuildContracts() { }
@@ -37,7 +38,7 @@ final class DocumentedBuildContracts {
                 .anyMatch(entry -> entry.getTextContent().strip().equals(module));
         String actual = present ? dependencyScope(pom(root.resolve(source)), AtfModuleIds.TEST_KIT) : "absent";
         List<String> rows = document.lines()
-                .dropWhile(value -> !value.equals("| Consumer | `compile` | `test` |"))
+                .dropWhile(value -> !value.matches("\\| (?:Consumer|Consumator) \\| `compile` \\| `test` \\|"))
                 .skip(1).takeWhile(value -> value.startsWith("|"))
                 .filter(value -> value.startsWith("| " + label + " |")).toList();
         String declared = "missing declaration";
@@ -47,7 +48,7 @@ final class DocumentedBuildContracts {
             String[] cells = row.split("\\|", -1);
             if (cells.length == 5) {
                 boolean compile = tokens(cells[2]).contains("Test Kit"), test = tokens(cells[3]).contains("Test Kit");
-                declared = cells[2].strip().equals("absent") && cells[3].strip().equals("absent") ? "absent"
+                declared = cells[2].strip().matches("absent|lipsește") && cells[3].strip().matches("absent|lipsește") ? "absent"
                         : compile == test ? "missing or ambiguous scope" : compile ? "compile" : "test";
             }
         } else if (rows.size() > 1) declared = "duplicate declaration";
@@ -84,6 +85,6 @@ final class DocumentedBuildContracts {
     }
     private static int line(String document, int offset) { return (int) document.substring(0, offset).chars().filter(value -> value == '\n').count() + 1; }
     private static String diagnostic(int line, String claim, String declared, String actual, String source) {
-        return "DOC-FACT docs/ATF_Architecture.md:" + line + " " + claim + ": declared=" + declared + "; observed=" + actual + "; source=" + source;
+        return "DOC-FACT docs/architecture/ATF_Architecture.md:" + line + " " + claim + ": declared=" + declared + "; observed=" + actual + "; source=" + source;
     }
 }

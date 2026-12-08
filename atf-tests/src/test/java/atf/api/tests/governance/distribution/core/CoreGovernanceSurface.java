@@ -23,7 +23,7 @@ public final class CoreGovernanceSurface {
         pom = deployment.root().resolve(source() ? "atf-core/pom.xml" : "lib/atf-core-" + version + ".pom");
         jar = source() ? null : deployment.root().resolve("lib/atf-core-" + version + ".jar");
         if (!source()) {
-            var metadata = new ObjectMapper().readTree(deployment.root().resolve("library-provenance.json").toFile()).path("coreLibrary");
+            var metadata = new ObjectMapper().readTree(deployment.root().resolve("lib/library-provenance.json").toFile()).path("coreLibrary");
             require(metadata.path("coordinate").asText().equals("atf.api:atf-core:" + version), "GOV-CORE-COORDINATE");
             require(ReportingGovernanceSurface.hash(jar).equalsIgnoreCase(metadata.path("binarySha256").asText()), "GOV-CORE-HASH");
             require(ReportingGovernanceSurface.hash(pom).equalsIgnoreCase(metadata.path("publishedPomSha256").asText()), "GOV-CORE-POM-HASH");

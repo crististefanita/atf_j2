@@ -1,5 +1,7 @@
 package atf.api.tests.governance.documentation;
 
+import atf.api.tests.governance.documentation.structure.DocumentationReadmeStructureGovernanceTest;
+
 import atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest;
 
 import atf.api.tests.governance.documentation.links.MarkdownAnchorIndex;

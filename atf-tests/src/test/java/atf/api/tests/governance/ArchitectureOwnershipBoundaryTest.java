@@ -257,6 +257,10 @@ public class ArchitectureOwnershipBoundaryTest {
 
     private static boolean ownedFile(Path path) throws Exception {
         Path root = locateProjectRoot();
+        for (String artifact : List.of("console", "mock", "test-kit")) {
+            if (path.startsWith(root.resolve("atf-" + artifact)))
+                return new atf.libraries.PlatformLibrarySurface(root, artifact).owns(path);
+        }
         return path.startsWith(root.resolve(AtfModuleIds.REPORTING))
                 ? ReportingGovernanceSurface.read(root).owns(path)
                 : path.startsWith(root.resolve(AtfModuleIds.CORE)) ? CoreGovernanceSurface.read(root).owns(path) : Files.isRegularFile(path);

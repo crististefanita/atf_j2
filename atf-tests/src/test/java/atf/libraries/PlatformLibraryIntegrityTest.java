@@ -36,7 +36,7 @@ class PlatformLibraryIntegrityTest {
 
     @Test void rejectsUntrustedNativeCatalogAndEmbeddedPomEvenWhenOuterHashesAreUpdated() throws Exception {
         prepare("mock"); var surface = new PlatformLibrarySurface(root, "mock");
-        var mapper = new ObjectMapper(); Path file = root.resolve("library-provenance.json");
+        var mapper = new ObjectMapper(); Path file = root.resolve("lib/library-provenance.json");
         var metadata = mapper.readTree(file.toFile());
         var library = (com.fasterxml.jackson.databind.node.ObjectNode) metadata.path("platformLibraries").path("mock");
         ((com.fasterxml.jackson.databind.node.ObjectNode) library.path("producerInputs"))
@@ -51,7 +51,7 @@ class PlatformLibraryIntegrityTest {
 
     @Test void consumerCannotBecomeTheLibrarySourceOrFeedbackOwner() throws Exception {
         for (String field : List.of("sourceOwner", "feedbackOwner")) {
-            prepare("mock"); var mapper = new ObjectMapper(); Path file = root.resolve("library-provenance.json");
+            prepare("mock"); var mapper = new ObjectMapper(); Path file = root.resolve("lib/library-provenance.json");
             var metadata = mapper.readTree(file.toFile());
             ((com.fasterxml.jackson.databind.node.ObjectNode) metadata.path("platformLibraryOwnership")).put(field, "atf_j4");
             mapper.writeValue(file.toFile(), metadata);
@@ -70,7 +70,9 @@ class PlatformLibraryIntegrityTest {
             Files.writeString(root.resolve("lib").resolve(guide), "# Library usage\n");
         for (String extension : List.of("jar", "pom")) Files.writeString(root.resolve("lib/atf-core-fixture." + extension), "fixture");
         String pom = "<project><groupId>atf.api</groupId><artifactId>atf-" + artifact
-                + "</artifactId><version>fixture</version><properties><atf.core.version>fixture</atf.core.version></properties></project>";
+                + "</artifactId><version>fixture</version><dependencies>"
+                + (artifact.equals("test-kit") ? "" : "<dependency><groupId>atf.api</groupId><artifactId>atf-core</artifactId><version>fixture</version></dependency>")
+                + "</dependencies></project>";
         Path publishedPom = root.resolve("lib/atf-" + artifact + "-fixture.pom"); Files.writeString(publishedPom, pom); pack(artifact, pom);
         var mapper = new ObjectMapper(); var metadata = mapper.createObjectNode(); var library = metadata.putObject("platformLibraries").putObject(artifact);
         metadata.putObject("platformLibraryOwnership").put("sourceOwner", "atf_j0").put("feedbackOwner", "atf_j0")
@@ -80,7 +82,7 @@ class PlatformLibraryIntegrityTest {
         library.put("publishedPomSha256", PlatformLibrarySurface.hash(publishedPom));
         var inputs = library.putObject("producerInputs"); inputs.put("files", 1); inputs.put("sha256", "a".repeat(64));
         inputs.putArray("nativeTests").addObject().put("path", "src/test/java/NativeTest.java").put("sha256", "b".repeat(64));
-        refreshInputsDigest(library); mapper.writeValue(root.resolve("library-provenance.json").toFile(), metadata);
+        refreshInputsDigest(library); mapper.writeValue(root.resolve("lib/library-provenance.json").toFile(), metadata);
     }
     private void pack(String artifact, String pom) throws Exception {
         try (var archive = new JarOutputStream(Files.newOutputStream(root.resolve("lib/atf-" + artifact + "-fixture.jar")))) {

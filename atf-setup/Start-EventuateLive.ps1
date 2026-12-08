@@ -1,7 +1,7 @@
 #Requires -Version 7.4
 [CmdletBinding()]
 param([string]$ConfigPath="$PSScriptRoot/config/eventuate-live.json",[string]$ApplicationJarsDirectory,
-      [string]$OutputDirectory,[switch]$DatabaseOnly)
+      [string]$OutputDirectory,[switch]$DatabaseOnly,[switch]$ResumeOwnedStopped)
 Import-Module "$PSScriptRoot/scripts/support/AtfSetup.psm1" -Force
 Import-Module "$PSScriptRoot/scripts/support/EventuateLab.psm1" -Force
 $ErrorActionPreference='Stop'
@@ -19,7 +19,11 @@ try {
             '--env','MYSQL_ROOT_PASSWORD=atf-lab-admin','--env','MYSQL_DATABASE=eventuate',
             '--env','MYSQL_USER=atf_app','--env','MYSQL_PASSWORD=atf-lab-app',
             $c.databaseImage,'--innodb-buffer-pool-size=64M','--performance-schema=OFF','--max-connections=35') $output -TimeoutSeconds 120
-    } elseif(-not $container.State.Running) {throw 'Owned database is stopped; explicit operator recovery required, no automatic replacement.'}
+    } elseif(-not $container.State.Running) {
+        if(-not $ResumeOwnedStopped){throw 'Owned database is stopped; explicit operator recovery required, no automatic replacement.'}
+        $null=Invoke-AtfEventuatePodman $c @('start',$db) $output
+        $receipt.databaseRecovery='RESUMED_OWNED_STOPPED'
+    }
     Wait-AtfEventuateCommand $c @('exec',$db,'mysqladmin','--user=root','--password=atf-lab-admin','ping','--silent') $output
     $reader=Join-Path (Split-Path -Parent $ConfigPath) 'eventuate-reader.sql'
     $null=Invoke-AtfEventuatePodman $c @('cp',$reader,"${db}:/tmp/atf-reader.sql") $output
@@ -51,6 +55,7 @@ try {
             $null=Invoke-AtfEventuatePodman $c @('run','--detach','--name',$name,'--network',$c.network,
                 '--label',"io.atf.owner=$($c.owner)",'--label',"io.atf.spec=$($c.spec)",'--memory','384m','--cpus','1',
                 '--env','JAVA_OPTS=-Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m',
+                '--env','MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,metrics',
                 '--env','SPRING_PROFILES_ACTIVE=KafkaLeadership','--env',"EVENTUATELOCAL_KAFKA_BOOTSTRAP_SERVERS=$($c.bootstrap)",
                 '--env','EVENTUATE_CDC_READER_READER1_TYPE=polling',
                 '--env','EVENTUATE_CDC_READER_READER1_DATASOURCEURL=jdbc:mysql://atf-j2-eventuate-db:3306/eventuate?useSSL=false&allowPublicKeyRetrieval=true',

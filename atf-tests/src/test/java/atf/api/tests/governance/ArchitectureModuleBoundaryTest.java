@@ -70,6 +70,7 @@ public class ArchitectureModuleBoundaryTest {
         var deployment = GovernanceDeployment.read(root);
         var expected = new ArrayList<>(deployment.reportingSource() ? AtfModuleIds.REACTOR_MODULES : AtfModuleIds.REACTOR_MODULES.stream()
                         .filter(module -> !module.equals(AtfModuleIds.REPORTING))
+                        .filter(module -> !module.equals(AtfModuleIds.GOVERNANCE_KIT))
                         .filter(module -> deployment.coreSource() || !module.equals(AtfModuleIds.CORE))
                         .filter(module -> !List.of(AtfModuleIds.CONSOLE, AtfModuleIds.MOCK, AtfModuleIds.TEST_KIT).contains(module) || deployment.sourceModules().contains(module))
                         .filter(module -> !List.of(AtfModuleIds.PRACTICE_SHOP, AtfModuleIds.AUTOMATION_EXERCISE).contains(module) || deployment.sourceModules().contains(module))

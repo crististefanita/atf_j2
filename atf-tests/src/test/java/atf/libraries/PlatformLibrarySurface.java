@@ -1,6 +1,8 @@
 package atf.libraries;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import atf.governance.maven.MavenDependencyRules;
+import atf.governance.maven.MavenProject;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -16,6 +18,19 @@ import org.w3c.dom.Element;
 
 /** Consumer acceptance inspects the declared physical library; it never reconstructs its source. */
 public record PlatformLibrarySurface(Path root, String artifact) {
+    private static final Set<MavenDependencyRules.VersionSubstitution> CORE_COMPATIBILITY = Set.of(
+            new MavenDependencyRules.VersionSubstitution("atf.api:atf-console:1.0.0-c3", "atf.api:atf-core:1.0.0-c5", "atf.api:atf-core:1.0.0-c6"),
+            new MavenDependencyRules.VersionSubstitution("atf.api:atf-mock:1.0.0-m3", "atf.api:atf-core:1.0.0-c5", "atf.api:atf-core:1.0.0-c6"));
+
+    static void assertCoreVersion(String ownerPom, String selectedCore) throws Exception {
+        var owner=MavenProject.parse(ownerPom);
+        String declared=MavenDependencyRules.selectedVersion(owner,MavenProject.DependencyRegion.DIRECT,"atf.api","atf-core");
+        try {
+            require(MavenDependencyRules.acceptsVersion(owner.groupId()+':'+owner.artifactId()+':'+owner.version(),
+                    "atf.api:atf-core:"+declared,"atf.api:atf-core:"+selectedCore,CORE_COMPATIBILITY),"LIB-CORE-VERSION");
+        } catch(IllegalArgumentException invalid) {throw new IllegalStateException("LIB-CORE-VERSION",invalid);}
+    }
+
     public PlatformLibrarySurface {
         root = root.toAbsolutePath().normalize();
         require(List.of("console", "mock", "test-kit").contains(artifact), "LIB-ARTIFACT");
@@ -61,8 +76,8 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         }
         require(!Files.exists(root.resolve("atf-" + artifact)), "LIB-SOURCE-SHADOW");
         require(text(project, "version").equals(version(root, artifact)), "LIB-COORDINATE");
-        if (!artifact.equals("test-kit")) require(text(project, "atf.core.version").equals(version(root, "core")), "LIB-CORE-VERSION");
-        var ownership = new ObjectMapper().readTree(root.resolve("library-provenance.json").toFile()).path("platformLibraryOwnership");
+        if (!artifact.equals("test-kit")) assertCoreVersion(pom(),version(root,"core"));
+        var ownership = new ObjectMapper().readTree(root.resolve("lib/library-provenance.json").toFile()).path("platformLibraryOwnership");
         require(ownership.path("sourceOwner").asText().equals("atf_j0")
                 && ownership.path("feedbackOwner").asText().equals("atf_j0")
                 && ownership.path("feedbackRegistry").asText().equals("atf_j0/docs/feedback/README.md")
@@ -124,8 +139,10 @@ public record PlatformLibrarySurface(Path root, String artifact) {
 
     public static void assertFlatLayout(Path root) throws Exception {
         var expected = new java.util.HashSet<String>();
+        expected.add("library-provenance.json");
+        if(!version(root,"governance-kit").isBlank()) expected.add("README.Governance.md");
         expected.addAll(List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md"));
-        for (String artifact : List.of("core", "reporting", "console", "mock", "test-kit")) {
+        for (String artifact : List.of("core", "reporting", "console", "mock", "test-kit", "governance-kit")) {
             String version = version(root, artifact);
             if (!version.isBlank()) for (String extension : List.of("jar", "pom")) expected.add("atf-" + artifact + "-" + version + "." + extension);
         }
@@ -136,13 +153,15 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         }
     }
 
+    public static Path provenance(Path root) { return root.resolve("lib/library-provenance.json"); }
+
     public static String version(Path root, String artifact) throws Exception {
-        String value = text(xml(Files.readString(root.resolve("pom.xml"))), "atf." + (artifact.equals("test-kit") ? "testkit" : artifact) + ".version");
+        String value = text(xml(Files.readString(root.resolve("pom.xml"))), "atf." + (artifact.equals("test-kit") ? "testkit" : artifact.equals("governance-kit") ? "governancekit" : artifact) + ".version");
         require(value.isBlank() || value.matches("[A-Za-z0-9][A-Za-z0-9._-]*"), "LIB-UNSAFE-VERSION");
         return value;
     }
     private JsonNode metadata() throws Exception {
-        return new ObjectMapper().readTree(root.resolve("library-provenance.json").toFile()).path("platformLibraries").path(artifact);
+        return new ObjectMapper().readTree(root.resolve("lib/library-provenance.json").toFile()).path("platformLibraries").path(artifact);
     }
     public static String hash(Path path) throws Exception { return digest(Files.readAllBytes(path)); }
     private static String digest(byte[] bytes) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)); }

@@ -30,6 +30,12 @@ public final class EventuateEvidence {
     private final List<ConvergenceEntry> convergences = new ArrayList<>();
     private final List<SqlEntry> sql = new ArrayList<>();
     private String phase = "TEST BODY";
+    private final List<atf.eventuate.live.readiness.LiveReadiness.Snapshot> readiness = new ArrayList<>();
+    private final List<atf.eventuate.live.cleanup.CleanupSnapshot> cleanup = new ArrayList<>();
+    public void recordReadiness(atf.eventuate.live.readiness.LiveReadiness.Snapshot snapshot) { readiness.add(java.util.Objects.requireNonNull(snapshot)); }
+    public List<atf.eventuate.live.readiness.LiveReadiness.Snapshot> readiness() { return List.copyOf(readiness); }
+    public void recordCleanup(atf.eventuate.live.cleanup.CleanupSnapshot snapshot) { cleanup.add(java.util.Objects.requireNonNull(snapshot)); }
+    public List<atf.eventuate.live.cleanup.CleanupSnapshot> cleanup() { return List.copyOf(cleanup); }
     public void record(EventuateExchange exchange) { captured.add(new Entry(phase, java.util.Objects.requireNonNull(exchange))); }
     public void record(ApiExecutionResult result) { record(new EventuateExchange.Completed(result)); }
     public void recordConvergence(OrderConvergenceSnapshot snapshot) {

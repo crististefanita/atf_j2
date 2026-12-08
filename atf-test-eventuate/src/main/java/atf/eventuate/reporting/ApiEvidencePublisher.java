@@ -4,13 +4,18 @@ import atf.reporting.api.ReportModelAdapters;
 import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
 import java.util.List;
-/** Uses the library's published adapter; HTTP evidence keeps its MOCK provenance. */
+/** Projects the captured transport provenance through the library's public adapter. */
 final class ApiEvidencePublisher {
     private ApiEvidencePublisher() { }
     static void publish(AtfReportPorts.Phase phase, List<EventuateExchange> exchanges, AtfReportStatus phaseStatus) {
         for (var exchange : exchanges) {
             var input = exchange.request();
-            try (var request = phase.startRequest("Observed mock exchange", input.method(), input.path())) {
+            String label = switch (exchange.provenance()) {
+                case LIVE_HTTP -> "Observed LIVE exchange";
+                case ACCEPTANCE_MOCK -> "Observed mock exchange";
+                case UNKNOWN -> "Observed exchange · unknown provenance";
+            };
+            try (var request = phase.startRequest(label, input.method(), input.path())) {
                 switch (exchange) {
                     case EventuateExchange.Completed completed -> request.execution(ReportModelAdapters.execution(completed.result()));
                     case EventuateExchange.Terminal terminal -> {

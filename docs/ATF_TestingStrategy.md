@@ -1,24 +1,67 @@
-# Strategia de testare J2
+# J2 testing strategy
 
-## Pe scurt
+## At a glance
 
-J2 verifică adaptoarele de mesagerie, politicile de observare și efectele SQL. Această strategie stabilește ce poate demonstra fiecare selecție. [Ghidul de rulare](ATF_TestingGuide.md) leagă nivelurile de comenzi și dovezi. [Inventarul tehnic](ATF_Testing_Guide.md) păstrează detaliile selecțiilor.
+<!-- atf:test-strategy-owner -->
 
-## Niveluri și limite
+This is the single normative J2 strategy. The [execution guide](testing/ATF_Testing_Guide.md) selects commands; module/package READMEs own detailed contracts. Published platform tests remain at J0, while J2 qualifies its own adapters and oracles.
 
-| Nivel | Stare sau selecție | Ce susține dovada |
-| --- | --- | --- |
-| Unitar | Reguli locale și primitive | Rezultate deterministe pentru intrările declarate. |
-| Componentă | Trei cazuri MOCK și trei H2/JDBC | Comportamentul controlat și verificarea SQL printr-un observator independent. |
-| Integrare | Observator Kafka și citiri SQL reale | Traseul observat pe infrastructură și efectele SQL din perimetrul rulat. |
-| E2E | `NOT RUN` | Acceptarea sagăi complete cere HTTP, CDC, efecte persistente și cazurile de business executate. |
+## Choose the evidence boundary
 
-Componentele păstrează cazul reproductibil și așteptarea independentă. Rulează separat probele pe infrastructură când afirmația depinde de broker, bază de date sau procese reale.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8},"sequence":{"mirrorActors":false,"wrap":true}}}%%
+flowchart LR
+    subgraph Boundary["Evidence boundaries"]
+        direction TB
+    Scope["Question under test"] -->|deterministic behavior| Component["MOCK / H2 component"]
+    Scope -->|actual client infrastructure| Integration["Kafka / SQL integration"]
+    Scope -->|business saga and CDC| App["Prepared application E2E"]
+    Component -->|qualifies fixtures only| Audit["Owned comparisons and report"]
+    Integration -->|qualifies selected route| Audit
+    App -->|requires actual application proof| Audit
+    end
+```
 
-## Dovezi și execuție
+<details>
+<summary><strong>Legend — test level and current scope</strong></summary>
 
-- Consemnează identitatea selecției, rezultatul nativ și așteptarea comparată. Rapoartele Extent păstrează observațiile și limitele execuției.
-- Păstrează separat recepțiile componentelor, infrastructurii și sagăi. Admiterea unei probe intermediare susține numai afirmația observată.
-- Rulează în staging extern, cu pregătirea și curățarea deținute de selecția respectivă.
+- The branches choose a verification boundary; they do not upgrade one kind of evidence into another. Independent expected values remain case-owned.
+- MOCK/H2 components and governance run locally without an emulator. Actual infrastructure and application paths require explicit opt-in and prepared resources.
+- The prepared laboratory has a qualified application cohort. Complete acceptance including a clean cold start remains NOT RUN.
 
-[Scopul J2](ATF_J2_Scope.md) · [Dovezi Reporting](ATF_Reporting_Consumer.md) · [Execuție izolată](ATF_Build_And_Execution_Safety.md) · [Rapoarte de testare](testing/reports/README.md)
+</details>
+
+<details>
+<summary><strong>References — implementation and verification</strong></summary>
+
+- [Local selections](testing/ATF_Testing_Guide.md)
+- [Eventuate suites](../atf-test-eventuate/src/test/java/atf/eventuate/tests/suites)
+- [Application closure](feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01)
+
+</details>
+
+## Evidence layers
+
+| Layer | Observation and limit | Application acceptance |
+|---|---|---|
+| Unit | Pure local policy, without mandatory Extent lifecycle | No external acceptance |
+| MOCK component | Finite API/message fixtures, independent expected values and recorded assertions | Deterministic contract only |
+| Embedded SQL component | H2 with independent JDBC witness and transaction effects | Fixture schema only |
+| Infrastructure integration | Real Kafka positions and synthetic MySQL effects with separate historical receipts | Infrastructure path only |
+| Application saga | NOT RUN | Complete acceptance includes the unresolved cold-start criterion |
+| Prepared laboratory saga | Qualified | Actual HTTP, Kafka and SQL agree for three cases individually and by suite in both renderers |
+
+## Execution and ownership
+
+- Run affected classes individually and through their declared primary suite. Component/E2E artifacts retain evaluated comparisons, original failures and expandable evidence; unit tests have a distinct obligation.
+- Capture Kafka end offsets before dispatch. One POST per mutation; only bounded reads converge under the existing deadline. SQL witnesses never reuse the writer's connection or rerun SELECT for rendering.
+- Use owned data and explicit opt-in for real infrastructure. Keep foreign containers and the running engine intact; a memory refusal is not application success.
+- Inspect both Extent/fallback for the adopted consumer profile. Producer native qualification does not replace J2 acceptance or certify a complete saga.
+
+## Closure and limits
+
+[Eventuate criteria](feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01) define readiness, schema, cleanup and the approval/credit-refusal/unknown-customer proof. [SQL criteria](feedback/runtime/ATF_SQL_Feedback.md) retain raw-to-domain fidelity and adopted-driver negatives.
+
+Read the [qualified prepared cohort](reporting/ATF_Publication_Gate.md#validated-cohort) for the actual evidence and the [Eventuate criterion](feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01) for the cold-start work.
+
+[Documentation index](README.md) · [Native governance](../atf-tests/README.md)

@@ -18,7 +18,30 @@ class PlatformLibraryContractTest {
             var surface = new PlatformLibrarySurface(root, artifact);
             surface.inspect();
             surface.assertLoaded(artifact.equals("console") ? AtfConsoleReporter.class : artifact.equals("mock") ? AtfMockTransport.class : atf.testkit.assertions.RecordedAssertions.class);
-            if (Files.exists(root.resolve("library-provenance.json"))) assertFalse(surface.source(), "Every binary consumer declares both platform libraries");
+            if (Files.exists(root.resolve("lib/library-provenance.json"))) assertFalse(surface.source(), "Every binary consumer declares both platform libraries");
+        }
+    }
+
+    @Test void gitIndexRetainsEveryPublishedPairByteForByte(@TempDir Path evidence) throws Exception {
+        Path root = PlatformLibrarySurface.workspace();
+        for (String artifact : List.of("core", "reporting", "console", "mock", "test-kit", "governance-kit")) {
+            String version = PlatformLibrarySurface.version(root, artifact);
+            assertFalse(version.isBlank(), artifact);
+            for (String extension : List.of("jar", "pom")) {
+                String filename = "atf-" + artifact + "-" + version + "." + extension;
+                String library = "lib/" + filename;
+                Path blob = evidence.resolve(filename);
+                Path error = evidence.resolve(filename + ".error");
+                var process = new ProcessBuilder("git", "-C", root.toString(), "cat-file", "blob", ":" + library)
+                        .redirectOutput(blob.toFile()).redirectError(error.toFile()).start();
+                try {
+                    assertTrue(process.waitFor(20, java.util.concurrent.TimeUnit.SECONDS), "Git lookup timed out: " + library);
+                    assertEquals(0, process.exitValue(), () -> "Missing indexed library: " + library);
+                    assertEquals(-1L, Files.mismatch(root.resolve(library), blob), "Indexed bytes differ: " + library);
+                } finally {
+                    if (process.isAlive()) process.destroyForcibly();
+                }
+            }
         }
     }
 
@@ -29,6 +52,7 @@ class PlatformLibraryContractTest {
         for (String guide : List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md")) Files.writeString(lib.resolve(guide), "# Library usage\n");
         for (String artifact : List.of("console", "mock")) for (String extension : List.of("jar", "pom"))
             Files.writeString(lib.resolve("atf-" + artifact + "-fixture." + extension), "fixture");
+        Files.writeString(lib.resolve("library-provenance.json"), "{}");
         PlatformLibrarySurface.assertFlatLayout(root);
         Path old = lib.resolve("atf-console-obsolete.jar"); Files.writeString(old, "old");
         assertThrows(IllegalStateException.class, () -> PlatformLibrarySurface.assertFlatLayout(root));
@@ -45,6 +69,7 @@ class PlatformLibraryContractTest {
         assertThrows(IllegalStateException.class, () -> PlatformLibrarySurface.assertFlatLayout(root), "The usage guides are required");
         var guides = List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md");
         for (String guide : guides) Files.writeString(lib.resolve(guide), "# Usage\n");
+        Files.writeString(lib.resolve("library-provenance.json"), "{}");
         PlatformLibrarySurface.assertFlatLayout(root);
         for (String guide : guides) {
             Path file = lib.resolve(guide); Files.delete(file);

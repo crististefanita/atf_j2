@@ -25,11 +25,12 @@
         <junit.version>5.11.0</junit.version>
         <jackson.version>2.17.2</jackson.version>
         <atf.consumer.profile>eventuate</atf.consumer.profile>
-        <atf.core.version>1.0.0-c4</atf.core.version>
-        <atf.reporting.version>1.0.0-j24</atf.reporting.version>
-        <atf.console.version>1.0.0-c2</atf.console.version>
-        <atf.mock.version>1.0.0-m2</atf.mock.version>
-        <atf.testkit.version>1.0.0-k2</atf.testkit.version>
+        <atf.core.version>1.0.0-c6</atf.core.version>
+        <atf.reporting.version>1.0.0-j27</atf.reporting.version>
+        <atf.console.version>1.0.0-c3</atf.console.version>
+        <atf.mock.version>1.0.0-m3</atf.mock.version>
+        <atf.testkit.version>1.0.0-k6</atf.testkit.version>
+        <atf.governancekit.version>1.0.0-g19</atf.governancekit.version>
         <atf.test.heap.max>2g</atf.test.heap.max>
     </properties>
 
@@ -104,6 +105,16 @@
                         <configuration>
                             <file>${maven.multiModuleProjectDirectory}/lib/atf-test-kit-${atf.testkit.version}.jar</file>
                             <pomFile>${maven.multiModuleProjectDirectory}/lib/atf-test-kit-${atf.testkit.version}.pom</pomFile>
+                            <generatePom>false</generatePom>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>bootstrap-governance-library</id>
+                        <phase>validate</phase>
+                        <goals><goal>install-file</goal></goals>
+                        <configuration>
+                            <file>${maven.multiModuleProjectDirectory}/lib/atf-governance-kit-${atf.governancekit.version}.jar</file>
+                            <pomFile>${maven.multiModuleProjectDirectory}/lib/atf-governance-kit-${atf.governancekit.version}.pom</pomFile>
                             <generatePom>false</generatePom>
                         </configuration>
                     </execution>

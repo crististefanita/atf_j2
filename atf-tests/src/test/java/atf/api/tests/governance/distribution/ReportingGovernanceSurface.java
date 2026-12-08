@@ -29,7 +29,7 @@ public final class ReportingGovernanceSurface {
             Path base = deployment.root().resolve("lib");
             jar = base.resolve("atf-reporting-" + version + ".jar");
             pom = base.resolve("atf-reporting-" + version + ".pom");
-            var provenance = new ObjectMapper().readTree(deployment.root().resolve("library-provenance.json").toFile());
+            var provenance = new ObjectMapper().readTree(deployment.root().resolve("lib/library-provenance.json").toFile());
             require(provenance.path("coordinate").asText().equals("atf.api:atf-reporting:" + version), "GOV-BINARY-COORDINATE");
             require(hash(jar).equalsIgnoreCase(provenance.path("binarySha256").asText()), "GOV-BINARY-HASH");
             require(hash(pom).equalsIgnoreCase(provenance.path("publishedPomSha256").asText()), "GOV-BINARY-POM-HASH");
