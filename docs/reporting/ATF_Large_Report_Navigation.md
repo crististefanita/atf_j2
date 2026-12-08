@@ -1,20 +1,20 @@
-# Inspecting large reports
+# Inspectarea rapoartelor mari
 
-## At a glance
+## Pe scurt
 
-Inspect the original closed artifact. A native PASS, inspector result or screenshot alone cannot certify all rendered controls.
+Inspectați artefactul original închis. Un PASSnativ, rezultatul inspectorului sau capturii de ecran singur nu poate certifica toate comenzile redate.
 
-## Inspection sequence
+## Secvența de inspecție
 
-1. Match the report to native selection, scenario IDs, renderer and loaded library identity.
-2. Compare root/phase status with the native result and original failure.
-3. Open sibling and nested disclosures, then exercise Enter and Space.
-4. Reach the final assertion row and the end of bounded JSON through the inner scroll region.
-5. Follow Fails back to the same comparison or diagnostic in Tests.
-6. Check a narrow and a wide content panel; preserve columns and avoid artificial blank width.
+1. Potrivire raport la selecția nativă, scenariu IDs, rander și identitatea bibliotecii încărcate.
+2. Comparați starea rădăcinii/fazei cu rezultatul nativ și eșecul original.
+3. Frate deschis și dezvăluiri cuib, apoi exerciții Enter și Space.
+4. Atingeți rândul de afirmație finală și sfârșitul JSON delimitată prin regiunea de defilare interioară.
+5. Urmăriți Fails înapoi la aceeași comparație sau diagnostic în Teste.
+6. Verificați un panou îngust și un conținut larg; păstrați coloane și evitați lățimea artificială a golului.
 
-## Evidence
+## Dovezi
 
-Retain the original HTML, screenshots and observed inspection scope in owned TMP. Report an unverified surface explicitly rather than declaring the entire renderer correct.
+Mentineti HTMLoriginal, capturi de ecran si domeniul de aplicare de inspectie observat in TMPdetinut. Raporta o suprafata neverificata in mod explicit, mai degrabă decât declararea corect intregului rander.
 
-[Reporting contract](ATF_Reporting_Contract.md) and [display limits](ATF_Reporting_Display_Contract.md) own status and formatting requirements.
+[Contract de raportare](ATF_Reporting_Contract.md) și [Limite de afișare](ATF_Reporting_Display_Contract.md) starea și cerințele de formatare.

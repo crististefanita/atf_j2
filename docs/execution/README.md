@@ -1,16 +1,16 @@
-# Execution contracts
+# Contracte de executare
 
-## At a glance
+## Pe scurt
 
-Use these contracts to isolate builds, prepare the laboratory and synchronize reviewed changes.
+Utilizați aceste contracte pentru a izola construiește, pregăti laboratorul și sincroniza modificările revizuite.
 
-| Guide | Start here to |
+| Ghid | Începeți aici pentru |
 |---|---|
-| [ATF J2 workspace rules](ATF_Workspace_Rules.md) | Find the workspace boundaries and working rules. |
-| [Isolated build and execution](ATF_Build_And_Execution_Safety.md) | Prepare an owned TMP checkout and retain the original outputs. |
-| [Selective workspace synchronization](ATF_Workspace_Synchronization.md) | Promote reviewed files while preserving parallel changes. |
-| [Setup ownership and laboratory boundaries](ATF_Setup_Contract.md) | Choose the lab owner and its provisioning or admission boundary. |
+| [Regulile ATF J2 privind spațiul de lucru](ATF_Workspace_Rules.md) | Găsiți limitele spațiului de lucru și regulile de lucru. |
+| [Construire și execuție izolate](ATF_Build_And_Execution_Safety.md) | Pregătește o proprietate TMP checkout și să păstreze realizările originale. |
+| [Sincronizarea selectivă a spațiului de lucru](ATF_Workspace_Synchronization.md) | Promovarea fișierelor revizuite, păstrând în același timp modificările paralele. |
+| [Setarea proprietății și limitele de laborator](ATF_Setup_Contract.md) | Alegeți proprietarul laboratorului și limita de aprovizionare sau admitere. |
 
-## Navigation
+## Navigare
 
-[Documentation index](../README.md).
+[Indexul documentației](../README.md).

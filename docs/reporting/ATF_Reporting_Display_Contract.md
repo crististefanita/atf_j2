@@ -1,25 +1,25 @@
-# Reporting display and budgets
+# Afișare și bugete de raportare
 
-## At a glance
+## Pe scurt
 
-Preview limits affect presentation after full-value evaluation. The [YAML](../../config/atf.yaml) owns current configured limits; [published Reporting](../../lib/README.Reporting.md) owns rendering and redaction.
+Limitele de previzualizare afectează prezentarea după evaluarea valorii complete. [YAML](../../config/atf.yaml) deține limitele configurate curent; [Raportarea publicată](../../lib/README.Reporting.md) deține redare și rescriere.
 
-| Budget | Current J2 policy | Boundary |
+| Bugetul | Politica actuală J2 | Limite |
 |---|---|---|
-| Assertion preview | 240 characters | Full comparison precedes the preview. |
-| Generic body display | 12,000 characters | Bounded JSON observations; not an unlimited hidden payload. |
-| JDBC capture | SQL capture policy | Different from an HTML limit. |
-| Future SQL-specific display | Explicit library capability and adoption | Do not invent unavailable YAML properties. |
+| Previzualizarea aserției | Personaje 240 | Comparația completă precede previzualizarea. |
+| Afișare generică a corpului | Personaje 12,000 | Observațiile JSON cu limite; nu o sarcină utilă ascunsă nelimitată. |
+| Capturarea JDBC | Politica de captare SQL | Diferit de limita HTML . |
+| Viitorul SQL- afișare specifică | Capacitatea și adoptarea de bibliotecă explicită | Nu inventați proprietăți YAML indisponibile. |
 
-## Tables and disclosure
+## Tabele și informații
 
-- Retain semantic columns and available content width, with space allocated to actual content.
-- Preserve a visible result cell, long-value wrapping and access to the last row/column.
-- Nested disclosures retain independent state and support keyboard activation.
-- A partial capture and a display-truncated full result are different facts.
+- Mentineti coloanele semantice si latimea continutului disponibil, cu spatiu alocat continutului real.
+- Se păstrează o celulă de rezultat vizibilă, ambalaj cu valoare lungă și acces la ultimul rând/coloană.
+- Dezvăluirile netezate păstrează starea independentă și suportă activarea tastaturii.
+- O captură parțială și un rezultat complet cu efect de afișaj sunt fapte diferite.
 
-## Time
+## Timp
 
-Explicit execution timing is separate from evidence publication and final flush. Preserve unknown versus measured zero; do not infer a complete phase execution from publication timestamps.
+Sincronizarea explicit de execuție este separată de publicarea probelor și de culoare finală. Păstrați necunoscut față de zero măsurat; nu deduceți o execuție completă a fazei de la data publicării.
 
-[Inspection](ATF_Large_Report_Navigation.md) names the required original-artifact checks.
+[Inspecție](ATF_Large_Report_Navigation.md) denumeste verificările necesare original-artifact.

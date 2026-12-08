@@ -1,12 +1,12 @@
-# Published libraries — consumer handoffs
+# Biblioteci publicate
 
-## At a glance
+## Pe scurt
 
-J0 owns shared implementation and native producer tests. J2 retains its own integration evidence and application oracles.
+J0 deține teste de punere în aplicare comune și de producător nativ. J2 păstrează propriile sale dovezi de integrare și oracole de aplicare.
 
-- [Reporting adoption](ATF_Reporting_Consumer_Feedback.md): semantic SQL steps, geometry proof and same-run publication.
-- [Reporting ownership](ATF_Reporting_Feedback.md): producer routing and required evidence.
-- [Mock](ATF_Mock_Feedback.md): finite script extraction with application rules preserved.
-- [Validation](ATF_Validation_Feedback.md): stable contracts and rules for a new counterexample.
+- [Adoptarea raportării](ATF_Reporting_Consumer_Feedback.md): semantic SQL pași, dovada geometriei și aceeași publicare-run.
+- [Raportarea proprietății](ATF_Reporting_Feedback.md): rutarea producătorului și dovezile necesare.
+- [MockCity in New York USA](ATF_Mock_Feedback.md): extragere script finit cu reguli de aplicare conservate.
+- [Validare](ATF_Validation_Feedback.md): contracte stabile și reguli pentru un nou contraexemplu.
 
-[Published guides](../../../lib/README.md) · [Priority registry](../README.md)
+[Ghiduri publicate](../../../lib/README.md) · [Registrul prioritar](../README.md)

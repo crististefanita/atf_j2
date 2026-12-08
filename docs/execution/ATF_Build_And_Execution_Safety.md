@@ -1,74 +1,74 @@
-# Isolated build and execution
+# Construire și execuție izolate
 
-## At a glance
+## Pe scurt
 
-The live checkout supplies current context. An owned TMP Git staging directory supplies build/test output and a reviewable source snapshot.
+Live checkout furnizează contextul actual. Un TMP Git de înregistrare director provizii construi / test de ieșire și o instantaneu sursă reverage.
 
-| Stage | Required action | Evidence |
+| Etape | Măsuri necesare | Dovezi |
 |---|---|---|
-| Capture | Record HEAD, dirty changes and per-file hashes | Existing work is retained. |
-| Stage | Use the real Git base and copy current sources without generated output | No artificial commit is needed. |
-| Verify | Run the affected native selection and required governance | Original outcomes and failures remain available. |
-| Reconcile | Compare live hashes with the captured baseline | Drift is reviewed before any replacement. |
-| Promote | Deliver selected sources and documented moves | Readback matches the qualified source. |
+| Captură | Înregistrați HEAD, modificări murdare și hașii pe fișier | Munca existentă este păstrată. |
+| Etape | Utilizați baza reală Git și copiați sursele curente fără ieșire generată | Nu este nevoie de nici o comitere artificială. |
+| Verificare | Rulați selecția nativă afectată și guvernanța necesară | Rezultatele originale și eșecurile rămân disponibile. |
+| Reconcile | Comparați hașișurile vii cu baza de referință capturată | Drift este revizuit înainte de orice înlocuire. |
+| Promovează | Oferă surse selectate și mutări documentate | Readback se potrivește cu sursa calificată. |
 
-## Source delivery flow
+## Fluxul de livrare a sursei
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8},"sequence":{"mirrorActors":false,"wrap":true}}}%%
 flowchart LR
-    subgraph Boundary["Owned TMP delivery"]
+    subgraph Boundary["Livrare TMP deținută"]
         direction TB
-    Live["Live source snapshot"] -->|capture HEAD and hashes| Stage["Owned TMP checkout"]
-    Stage -->|run native checks| Proof["Original evidence"]
-    Proof -->|compare current hashes| Drift["Reconcile live drift"]
-    Drift -->|unchanged or reviewed merge| Promote["Selective delivery"]
-    Promote -->|verify exact bytes| Readback["Live readback"]
+    Live["Instantaneu sursă live"] -->|captură HEAD și hași| Stage["Deținută TMP checkout"]
+    Stage -->|executați controale native| Proof["Dovezi originale"]
+    Proof -->|compară hașiile curente| Drift["Reconcile derive live"]
+    Drift -->|unificare neschimbată sau revizuită| Promote["Livrare selectivă"]
+    Promote -->|verifică octeți exacti| Readback["Readback live"]
     end
 ```
 
 <details>
-<summary><strong>Legend — staging and concurrent changes</strong></summary>
+<summary><strong>Legendă — Întocmire și modificări concomitente</strong></summary>
 
-- The live checkout supplies current context. TMP receives generated output, a private build cache and original native receipts; no synthetic commit replaces a real review base.
-- A source change made in parallel is reviewed before replacement. Synchronization is a per-file reconciliation, rather than a directory mirror or Git reset.
-- The last step compares delivered source bytes. It does not publish artifacts, commit changes or certify external application acceptance.
+- TMP primește ieșire generată, un cache de construcție privată și încasări native originale; nici un angajament sintetic nu înlocuiește o bază reală de revizuire.
+- O schimbare de sursă făcută în paralel este revizuită înainte de înlocuire. Sincronizarea este o reconciliere per-file, mai degrabă decât o oglindă director sau Git resetat.
+- Ultima etapă compară octeți sursă livrate. Ea nu publică artefacte, comite modificări sau certifica acceptarea externă a aplicației.
 
 </details>
 
 <details>
-<summary><strong>References — implementation and verification</strong></summary>
+<summary><strong>Referințe — punerea în aplicare și verificarea</strong></summary>
 
-- [Synchronization protocol](ATF_Workspace_Synchronization.md)
-- [Workspace rules](ATF_Workspace_Rules.md)
-- [Native governance](../../atf-tests/README.md)
+- [Protocol de sincronizare](ATF_Workspace_Synchronization.md)
+- [Regulile spațiului de lucru](ATF_Workspace_Rules.md)
+- [Guvernanța nativă](../../atf-tests/README.md)
 
 </details>
 
-## Concurrent work and processes
+## Lucrări și procese asociate
 
-- Do not reset, clean or mirror another checkout. Preserve its index and unrelated changes.
-- Do not run competing Maven builds in one stage or reuse another process's target directory.
-- Use a private Maven repository for concurrent binary consumers; serialize bootstrap and native JVM loading when a cache is shared.
-- Do not stop a running engine, broker, emulator or foreign process to obtain resources.
-- Avoid timestamp-only incremental assumptions after a source refresh; use a fresh stage when class identity is uncertain.
+- Nu resetați, curățați sau oglindiți un alt checkout. Păstrați indexul său și modificările fără legătură.
+- Nu rulați Maven concurente construiește într-o etapă sau refolosiți directorul țintă al altui proces.
+- Utilizați un depozit privat Maven pentru consumatorii binari concomitent; seriarizați boottrap și de încărcare nativ JVM atunci când un cache este partajat.
+- Nu opriți un motor de rulare, broker, emulator sau un proces străin pentru a obține resurse.
+- Evitați ipotezele incrementale numai pe ștampilă de timp după o reîmprospătare a sursei; utilizați o nouă etapă atunci când identitatea clasei este incertă.
 
-## Configuration and output
+## Configurare și ieșire
 
-[config/atf.yaml](../../config/atf.yaml) is discovered from module directories. Its explicit workspace output base keeps report paths under the project artifacts directory after the YAML move.
+[config/atf.yaml](../../config/atf.yaml) este descoperit din directoarele modulului. Baza sa explicită de ieșire din spațiul de lucru păstrează traseele de raportare în directorul de artefacte al proiectului după mutarea YAML .
 
-| Data | Current location |
+| Date | Locația curentă |
 |---|---|
 | Runtime YAML | config/atf.yaml |
-| Published pairs and manifest | lib/ |
-| Original source-import history | config/provenance/ |
-| Agent build/cache/reports | Owned TMP stage |
+| Perechi și manifest publicate | lib/ lib/ |
+| Istoricul inițial al importului de surse | configurare/provenție/ |
+| Construcția/cache-ul/reportările agentului | Stadiul TMP deținut |
 
-## Report and document review
+## Raport și revizuire a documentelor
 
-- Preserve original HTML, native results, renderer and exact binary identity.
-- Inspect changed report surfaces in TAB MCP: ownership, disclosure, keyboard, scrolling, verdict and deep links.
-- Documentation gates check structure, language, diagrams and actual local targets; a link check does not establish business acceptance.
-- Keep execution time, evidence publication and final flush distinct; retain unknown versus measured zero.
+- Păstrați HTMLoriginal , rezultate native, rander și identitatea binară exactă.
+- Inspectați suprafețele de raport modificate în TAB MCP: proprietate, dezvăluire, tastatură, defilare, verdict și link-uri profunde.
+- Portile de documentare verifica structura, limba, diagramele si obiectivele locale reale; o verificare link nu stabileste acceptarea de afaceri.
+- Păstrați timpul de execuție, publicarea probelor și culoarea finală distincte; păstrați necunoscut față de zero măsurat.
 
-[Workspace rules](ATF_Workspace_Rules.md) and [library integration](../../lib/README.md) complete this process.
+[Regulile spațiului de lucru](ATF_Workspace_Rules.md) și [integrarea bibliotecii](../../lib/README.md) completează acest proces.

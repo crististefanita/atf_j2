@@ -1,15 +1,15 @@
-# Practices contracts
+# Contracte de practică
 
-## At a glance
+## Pe scurt
 
-Choose the practice by the change under review. Shared mechanisms come from Governance Kit, while J2 chooses its local scope and native checks.
+Alege practica prin schimbarea în curs de revizuire. Mecanismele partajate provin de la Guvernanță Kit, în timp ce J2 alege domeniul său de aplicare local și controale native.
 
-| Guide | Owner contract |
+| Ghid | Contractul proprietarului |
 |---|---|
-| [ATF documentation practices](README_Atf_DocumentationBestPractices.md) | Locate a contract, review its diagram and prove links and claims. |
-| [ATF code and testing practices](README_Atf_CodeBestPractices.md) | Trace ownership of observations, expectations, lifecycle and evidence. |
-| [ATF practice ownership](README_Atf_BestPractices.md) | Route changes between documentation, code, staging and shared governance. |
+| [Practici de documentare ATF](README_Atf_DocumentationBestPractices.md) | Localizați un contract, revizuiți diagrama sa și dovediți link-uri și creanțe. |
+| [Codul ATF și practicile de testare](README_Atf_CodeBestPractices.md) | Urmăriți proprietatea observațiilor, așteptărilor, ciclului de viață și dovezilor. |
+| [Proprietatea practică ATF](README_Atf_BestPractices.md) | Modificări ale traseului între documentație, cod, punere în funcțiune și guvernanță partajată. |
 
-## Navigation
+## Navigare
 
-[Documentation index](../../README.md) · [Workspace rules](../../execution/ATF_Workspace_Rules.md).
+[Indexul documentației](../../README.md) · [Regulile spațiului de lucru](../../execution/ATF_Workspace_Rules.md).

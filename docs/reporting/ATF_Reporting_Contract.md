@@ -1,32 +1,32 @@
-# Reporting contract for J2
+# Contractul de raportare pentru J2
 
-## At a glance
+## Pe scurt
 
-Application-owned comparisons decide the test result. Reporting receives captured facts and evaluated checks through its public ports, then publishes the original Extent or fallback artifact.
+Comparațiile deținute de aplicații decid rezultatul testului. Raportarea primește fapte capturate și evaluează verificările prin porturile sale publice, apoi publică artefactul original Extent sau Reducere.
 
-| Boundary | Required behavior |
+| Limite | Comportament necesar |
 |---|---|
-| Application | Explicit expected values and provenance |
-| Test Kit | One full-value comparison and phase reconciliation |
-| Publisher | Scenario identity, phase, cause and captured timing |
-| Renderer | Faithful presentation, redaction, disclosures and navigation |
-| Inspection | Original HTML and independently checked native outcome |
+| Aplicare | Valori și proveniență preconizate explicite |
+| Kit de încercare | O comparație cu valoarea completă și reconcilierea fazelor |
+| Editor | Identitatea scenariului, faza, cauza și calendarul captat |
+| Renderer | Prezentarea fidelă, redactarea, dezvăluirile și navigarea |
+| Inspecție | Original HTML și a verificat independent rezultatul nativ |
 
-## Interpret the verdicts
+## Interpretează verdictele
 
-| Observation | Outcome authority |
+| Observare | Autoritatea de rezultate |
 |---|---|
-| A test deliberately handles and verifies an error | Native assertions may confirm PASS. |
-| An execution error escapes the test | Native FAIL retains the cause and any earlier passing comparisons. |
-| A controlled negative probe verifies a refusal | The probe may pass while its captured invocation remains FAIL. |
-| Rendering or publication fails | Preserve the original HTTP/JDBC outcome and record the artifact failure. |
+| O încercare se ocupă în mod deliberat și verifică o eroare | Afirmările native pot confirma PASS. |
+| O eroare de execuție scapă încercării | FAIL Native păstrează cauza și orice comparație anterioară. |
+| O sondă negativă controlată verifică refuzul | Sonda poate trece în timp ce invocarea sa capturată rămâne FAIL. |
+| Retrimiterea sau publicarea nu este disponibilă | Păstrați original HTTP/JDBC rezultat și înregistrați eșecul artefact. |
 
-## J2 projections
+## Prognoze J2
 
-The [Eventuate projection guide](../../atf-test-eventuate/src/main/java/atf/eventuate/reporting/README.md#find-the-evidence-in-a-report) maps captured HTTP, convergence, Kafka and SQL to report sections. For a SQL-only case, use the [SQL module's acceptance profile](../../atf-sql/README.md#native-verification).
+Hărțile [Ghid de proiecție Eventuați](../../atf-test-eventuate/src/main/java/atf/eventuate/reporting/README.md#find-the-evidence-in-a-report) au capturat HTTP, convergența, Kafka și SQL pentru a raporta secțiunile. Pentru un caz SQL-doar, utilizați [Profilul de acceptare al modulului SQL](../../atf-sql/README.md#native-verification).
 
-## Inspection
+## Inspecție
 
-Check scenario and phase ownership, all assertion rows, independent disclosure, keyboard, scrolling and Fails navigation. Inspect both renderers after a relevant adapter or layout change.
+Verificați scenariul și proprietatea de fază, toate rândurile de aserțiuni, dezvăluirea independentă, tastatura, defilarea și navigarea Fails. Inspectați atât renders după un adaptor relevant sau schimbarea aspectului.
 
-[Display](ATF_Reporting_Display_Contract.md) and [capture](ATF_Evidence_Capture_Contract.md) define the remaining boundaries.
+[Afișează](ATF_Reporting_Display_Contract.md) și [captură](ATF_Evidence_Capture_Contract.md) definesc limitele rămase.

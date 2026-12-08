@@ -1,18 +1,18 @@
-# Reporting contracts
+# Contracte de raportare
 
-## At a glance
+## Pe scurt
 
-Choose the contract for capture, rendering, inspection or publication.
+Alege contractul de capturare, redare, inspecție sau publicare.
 
-| Guide | Start here to |
+| Ghid | Începeți aici pentru |
 |---|---|
-| [Reporting contract for J2](ATF_Reporting_Contract.md) | Identify who captures facts, decides outcomes and renders the report. |
-| [Reporting display and budgets](ATF_Reporting_Display_Contract.md) | Check disclosures, comparison rows and display budgets. |
-| [Evidence capture](ATF_Evidence_Capture_Contract.md) | Find the HTTP, SQL and failure capture responsibilities. |
-| [Reporting library consumption](ATF_Reporting_Consumer.md) | Resolve the selected JAR, public ports and producer ownership. |
-| [Inspecting large reports](ATF_Large_Report_Navigation.md) | Review filtering, failure navigation and keyboard behavior. |
-| [Publication gate](ATF_Publication_Gate.md) | Original native results, same-run identity and whitelisted delivery |
+| [Contractul de raportare pentru J2](ATF_Reporting_Contract.md) | Identifică cine captează fapte, decide rezultatele și face raportul. |
+| [Afișare și bugete de raportare](ATF_Reporting_Display_Contract.md) | Verificați dezvăluirile, rândurile de comparație și bugetele de afișare. |
+| [Captarea probelor](ATF_Evidence_Capture_Contract.md) | Găsiți HTTP, SQL și eșec captura responsabilități. |
+| [Consumul bibliotecii raportoare](ATF_Reporting_Consumer.md) | Rezolvați JAR-ul selectat, porturile publice și proprietatea producătorilor. |
+| [Inspectarea rapoartelor mari](ATF_Large_Report_Navigation.md) | Revizuire filtrare, navigare defectuos și comportament tastatură. |
+| [Poarta de publicare](ATF_Publication_Gate.md) | Rezultate native originale, identitate similară și livrare pe lista albă |
 
-## Navigation
+## Navigare
 
-[Documentation index](../README.md) · [Workspace rules](../execution/ATF_Workspace_Rules.md).
+[Indexul documentației](../README.md) · [Regulile spațiului de lucru](../execution/ATF_Workspace_Rules.md).

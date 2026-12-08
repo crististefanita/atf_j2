@@ -1,103 +1,103 @@
-# SQL — bounded JDBC observations
+# SQL — observații JDBC cu limite explicite
 
-## At a glance
+## Pe scurt
 
-SQL is one of J2's five local modules. Main code uses only JDK 21. The consumer owns the driver, connection factory, schema, expected values and verdict; Reporting and H2 are test dependencies.
+SQL este unul dintre cele cinci module locale J2, cu cod principal bazat exclusiv pe JDK 21. Consumatorul răspunde de driver, fabrica de conexiuni, schemă, așteptări și verdict. Reporting și H2 sunt dependențe de test.
 
-| Entry | Responsibility |
+| Punct de intrare | Responsabilitate |
 |---|---|
-| [SqlQuery](src/main/java/atf/sql/query/SqlQuery.java) | SQL template and ordered typed binds, with no interpolation |
-| [SqlExecutor](src/main/java/atf/sql/execution/SqlExecutor.java) | New connection, one monotonic budget and one execution |
-| [SqlSnapshot](src/main/java/atf/sql/result/SqlSnapshot.java) | Immutable identity, metadata, rows, timing and outcome |
-| [SqlExecutionFailure](src/main/java/atf/sql/execution/SqlExecutionFailure.java) | Original Throwable and distinct execution/publication origins |
-| [SqlValues](src/main/java/atf/sql/value/SqlValues.java) | Defensive values and shared capture accounting |
+| [SqlQuery](src/main/java/atf/sql/query/SqlQuery.java) | Șablon SQL și parametri tipizați, în ordine, fără interpolare |
+| [SqlExecutor](src/main/java/atf/sql/execution/SqlExecutor.java) | Conexiune nouă, un singur buget monotonic și o singură execuție |
+| [SqlSnapshot](src/main/java/atf/sql/result/SqlSnapshot.java) | Identitate, metadate, rânduri, durată și rezultat imuabile |
+| [SqlExecutionFailure](src/main/java/atf/sql/execution/SqlExecutionFailure.java) | Excepția Throwable originală și originea distinctă a eșecurilor de execuție sau publicare |
+| [SqlValues](src/main/java/atf/sql/value/SqlValues.java) | Copii defensive ale valorilor și calcul comun al limitei de captură |
 
-## Execute once, publish captured facts
+## O singură execuție și publicarea faptelor capturate
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8},"sequence":{"mirrorActors":false,"wrap":true}}}%%
 flowchart LR
-    subgraph Boundary["JDBC snapshot outcome"]
+    subgraph Boundary["Rezultatul capturii JDBC"]
         direction TB
-    Query["SQL template and binds"] -->|check input budget| JDBC["One JDBC execution"]
-    JDBC -->|all captured and closed| Complete["COMPLETE snapshot"]
-    JDBC -->|row or cell prefix retained| Incomplete["INCOMPLETE snapshot"]
-    JDBC -->|execution fails| Failed["FAILED snapshot"]
-    Complete -->|publish once| Sink["Consumer evidence sink"]
-    Incomplete -->|publish explicit limit| Sink
-    Failed -->|retain original cause| Sink
+    Query["Șablon SQL și parametri"] -->|verifică bugetul intrării| JDBC["O singură execuție JDBC"]
+    JDBC -->|captură și închidere complete| Complete["Captură COMPLETE"]
+    JDBC -->|păstrează un prefix de rând sau celulă| Incomplete["Captură INCOMPLETE"]
+    JDBC -->|execuția eșuează| Failed["Captură FAILED"]
+    Complete -->|publică o singură dată| Sink["Portul de dovezi al consumatorului"]
+    Incomplete -->|publică limita explicită| Sink
+    Failed -->|păstrează cauza originală| Sink
     end
 ```
 
 <details>
-<summary><strong>Legend — capture outcome and test verdict</strong></summary>
+<summary><strong>Legendă — rezultatul capturii și verdictul testului</strong></summary>
 
-- A capture outcome is a JDBC observation, rather than a test verdict. An expected failure can satisfy the case while the SQL snapshot remains FAILED.
-- COMPLETE requires complete rows and cells and confirmed closure. INCOMPLETE discloses a retained row or cell prefix.
-- FAILED retains complete preceding rows and the original cause.
-- If only the sink fails after a complete SELECT, the snapshot stays COMPLETE and the failure origin is PUBLICATION. Neither the sink nor Reporting reruns SQL.
+- Rezultatul capturii înregistrează o observație JDBC. Un eșec așteptat poate satisface cazul, în timp ce captura SQL rămâne FAILED.
+- COMPLETE cere rânduri și celule complete, cu închiderea confirmată. INCOMPLETE indică prefixul păstrat dintr-un rând sau dintr-o celulă.
+- FAILED păstrează rândurile complete anterioare și cauza originală.
+- Dacă doar publicarea eșuează după un SELECT complet, captura rămâne COMPLETE, iar originea eșecului este PUBLICATION. Portul și Reporting folosesc aceeași captură, fără relansarea SQL.
 
 </details>
 
 <details>
-<summary><strong>References — implementation and verification</strong></summary>
+<summary><strong>Referințe — implementare și verificare</strong></summary>
 
 - [Executor](src/main/java/atf/sql/execution/SqlExecutor.java)
-- [Snapshot contract](src/main/java/atf/sql/result/SqlSnapshot.java)
-- [Failure attachment](src/main/java/atf/sql/execution/SqlExecutionFailure.java)
-- [Native cases](src/test/java/atf/sql/tests/component)
+- [Contractul capturii](src/main/java/atf/sql/result/SqlSnapshot.java)
+- [Atașarea eșecului](src/main/java/atf/sql/execution/SqlExecutionFailure.java)
+- [Cazuri native](src/test/java/atf/sql/tests/component)
 
 </details>
 
-## Interpret the snapshot
+## Interpretarea capturii
 
-| Observed boundary | Consumer action |
+| Limită observată | Acțiunea consumatorului |
 |---|---|
-| COMPLETE | Use the ordered rows and metadata. Closure was confirmed. |
-| INCOMPLETE | Inspect the retained prefix and explicit capture limit. requireComplete rejects it. |
-| FAILED | Inspect the complete preceding rows and original cause. Column or aggregate budget exhaustion after execution begins can produce FAILED. |
-| Closure unconfirmed | Retain uncertainty about resource state. Client expiry alone cannot qualify server cancellation. |
-| Sink fails after successful SELECT | Keep the same COMPLETE snapshot and classify the failure as PUBLICATION. |
+| COMPLETE | Folosiți rândurile în ordine și metadatele. Închiderea a fost confirmată. |
+| INCOMPLETE | Inspectați prefixul păstrat și limita explicită de captură. requireComplete refuză acest rezultat. |
+| FAILED | Inspectați rândurile anterioare complete și cauza originală. Epuizarea bugetului pe coloane sau total după începerea execuției poate produce FAILED. |
+| Închidere neconfirmată | Păstrați incertitudinea privind starea resurselor. Anularea pe server cere confirmare distinctă de expirarea clientului. |
+| Publicare eșuată după SELECT reușit | Păstrați aceeași captură COMPLETE și clasificați eșecul drept PUBLICATION. |
 
-- Metadata and rows preserve order, including duplicate labels. SQL NULL, text null, empty text and DECIMAL remain distinct.
-- Capture copies binary values and uses java.time for temporal values. Unsupported types fail explicitly.
+- Metadatele și rândurile păstrează ordinea, inclusiv etichetele duplicate. SQL NULL, textul null, textul gol și DECIMAL rămân distincte.
+- Captura copiază valorile binare și folosește java.time pentru valori temporale. Tipurile neacceptate eșuează explicit.
 
-## Limits and connection policy
+## Limite și politica de conexiune
 
-| Default capture limit | Value |
+| Limită implicită de captură | Valoare |
 |---|---:|
-| Rows | 1,000 |
-| Columns | 128 |
-| Text per cell | 16,384 UTF-16 characters |
-| Binary per cell | 16,384 bytes |
-| Aggregate payload | 4,194,304 conservative units, including SQL, binds, metadata and NULL cells |
+| Rânduri | 1,000 |
+| Coloane | 128 |
+| Text per celulă | 16,384 caractere UTF-16 |
+| Binar per celulă | 16,384 octeți |
+| Volum total | 4,194,304 unități de calcul conservatoare, inclusiv SQL, parametri, metadate și celule NULL |
 
-- SqlCaptureLimits bounds retained ATF query/result evidence. The executor refuses a template and binds exceeding the aggregate limit before dispatch.
-- Fetch size is a driver hint. Throwable descriptions need their own [bounded projection](../docs/feedback/runtime/ATF_SQL_Feedback.md#sql-diagnostic-capture-120).
+- SqlCaptureLimits limitează dovezile păstrate pentru interogarea și rezultatul ATF. Executorul refuză șablonul și parametrii care depășesc limita totală înainte de trimitere.
+- Dimensiunea lotului de citire este un indiciu pentru driver. Descrierile Throwable folosesc propria [proiecție cu limite](../docs/feedback/runtime/ATF_SQL_Feedback.md#sql-diagnostic-capture-120).
 
 | Control | Contract |
 |---|---|
-| Time budget | The factory receives remaining time for driver deadlines. The outer budget covers connection and reading, including JDBC's second-granularity query timeout. |
-| Expiry and release | Expiry attempts cancellation/abort and invalidates the executor. Close waits at most one second for the worker and records unconfirmed release if needed. |
-| Privileges | Use a SELECT-only principal. Read-only mode is a driver policy. |
-| Driver acknowledgement | LIVE uses REQUIRED. H2 fixtures use REQUESTED because H2 ignores the flag. |
-| Publication | Sensitive binds are marked for display. Keep raw snapshot values private. |
+| Buget de timp | Fabrica primește timpul rămas pentru limitele driverului. Bugetul general acoperă conectarea și citirea, inclusiv timeout-ul JDBC pentru interogări, exprimat în secunde. |
+| Expirare și eliberare | La expirare, executorul încearcă anularea sau întreruperea și devine invalid. Închiderea așteaptă cel mult o secundă după firul de lucru și consemnează eliberarea neconfirmată dacă este cazul. |
+| Privilegii | Folosiți un cont cu drepturi strict de SELECT. Modul numai în citire este o politică a driverului. |
+| Confirmarea driverului | LIVE folosește REQUIRED. Datele de test H2 folosesc REQUESTED, deoarece H2 ignoră indicatorul. |
+| Publicare | Parametrii sensibili sunt marcați pentru afișare. Păstrați private valorile brute din captură. |
 
 <a id="native-verification"></a>
 
-## Native verification
+## Verificare nativă
 
-Run in an owned TMP checkout:
+Rulați într-un checkout TMP dedicat.
 
 ~~~powershell
 mvn -B -ntp -pl atf-sql -am "-Dtest=SqlComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ~~~
 
-| Proof | Native owner |
+| Dovadă | Responsabil nativ |
 |---|---|
-| Typed rows, duplicate labels, exact DECIMAL and payload limits | [Result component](src/test/java/atf/sql/tests/component/SqlResultComponentTest.java) |
-| Independent visibility of committed effects | [Transaction component](src/test/java/atf/sql/tests/component/SqlTransactionComponentTest.java) |
-| Timeout, original cause and resource closure | [Failure component](src/test/java/atf/sql/tests/component/SqlCaptureFailureComponentTest.java) |
-| Extent/fallback projection and independent method profiles | [Report acceptance](src/test/java/atf/sql/tests/support/acceptance/SqlReportAcceptance.java) |
+| Rânduri tipizate, etichete duplicate, DECIMAL exact și limite de volum | [Componenta de rezultat](src/test/java/atf/sql/tests/component/SqlResultComponentTest.java) |
+| Vizibilitate independentă a efectelor confirmate | [Componenta de tranzacții](src/test/java/atf/sql/tests/component/SqlTransactionComponentTest.java) |
+| Timeout, cauză originală și închiderea resurselor | [Componenta de eșec](src/test/java/atf/sql/tests/component/SqlCaptureFailureComponentTest.java) |
+| Proiecția Extent sau alternativă și profiluri independente pe metode | [Acceptarea raportului](src/test/java/atf/sql/tests/support/acceptance/SqlReportAcceptance.java) |
 
-The test extension projects captured facts through the public Reporting APIs. SQL-specific query/result steps remain a [J0 adoption request](../docs/feedback/libraries/ATF_Reporting_Consumer_Feedback.md). Assertions use the 240-character preview.
+Extensia de test transmite faptele capturate prin API-urile publice Reporting. Pașii specifici interogărilor și rezultatelor SQL rămân o [cerere de adoptare în J0](../docs/feedback/libraries/ATF_Reporting_Consumer_Feedback.md). Aserțiunile folosesc previzualizarea de 240 de caractere.

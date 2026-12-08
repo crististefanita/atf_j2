@@ -1,64 +1,64 @@
-# Eventuate report projection
+# Proiecție de raport de eveniment
 
-## At a glance
+## Pe scurt
 
-This package projects captured invocation evidence into the selected Reporting renderer. The JUnit adapter supplies phase outcomes and Test Kit comparisons. J0 supplies the renderer through the published binary.
+Acest pachet de proiecte captate dovezi de invocare în render-ul de raportare selectate. Adaptorul JUnit furnizează rezultate de fază și comparații Test Kit. J0 furnizează randorul prin binarul publicat.
 
-| Investigating | Read first | Starting proof |
+| Investigarea | Citiți mai întâi | Dovada de pornire |
 |---|---|---|
-| Report ownership, closure or path | [ComponentReportRun](ComponentReportRun.java) and the [JUnit adapter](../../../../../test/java/atf/eventuate/tests/support/EventuateComponentExtension.java) | [Eventuate report acceptance](../../../../../test/java/atf/eventuate/tests/support/acceptance/EventuateReportAcceptance.java) |
-| Missing HTTP response or convergence history | [API publisher](ApiEvidencePublisher.java) and [convergence publisher](ConvergenceEvidencePublisher.java) | [Terminal evidence acceptance](../../../../../test/java/atf/eventuate/tests/support/acceptance/TerminalEvidenceReportAcceptance.java) and [convergence acceptance](../../../../../test/java/atf/eventuate/tests/support/acceptance/ConvergenceEvidenceReportAcceptance.java) |
-| Embedded SQL or LIVE witness omitted | [Embedded publisher](SqlEvidencePublisher.java) and [LIVE publisher](LiveEvidencePublisher.java) | [SQL evidence acceptance](../../../../../test/java/atf/eventuate/tests/support/acceptance/sql/SqlEvidenceReportAcceptance.java) and [LIVE artifact profiles](../../../../../test/java/atf/eventuate/tests/support/publication/LiveExpectedProfiles.java) |
-| HTML exists but the same-run gate refused it | [RunAudit](../publication/RunAudit.java) and the [publication package](../publication/README.md) | [Publication gate contracts](../../../../../test/java/atf/eventuate/tests/unit/publication/PublicationGateContractTest.java) |
+| Raportează proprietatea, închiderea sau calea | [ComponentReportRun](ComponentReportRun.java) și [Adaptor JUnit](../../../../../test/java/atf/eventuate/tests/support/EventuateComponentExtension.java) | [Acceptarea raportului de eveniment](../../../../../test/java/atf/eventuate/tests/support/acceptance/EventuateReportAcceptance.java) |
+| Răspunsul sau istoricul convergenței HTTP lipsă | [Editor API](ApiEvidencePublisher.java) și [editor de convergență](ConvergenceEvidencePublisher.java) | [Acceptarea dovezilor finale](../../../../../test/java/atf/eventuate/tests/support/acceptance/TerminalEvidenceReportAcceptance.java) și [acceptarea convergenței](../../../../../test/java/atf/eventuate/tests/support/acceptance/ConvergenceEvidenceReportAcceptance.java) |
+| Martor SQL sau LIVE omis | [Editor încorporat](SqlEvidencePublisher.java) și [Editor LIVE](LiveEvidencePublisher.java) | [Acceptarea dovezilor SQL](../../../../../test/java/atf/eventuate/tests/support/acceptance/sql/SqlEvidenceReportAcceptance.java) și [Profilele artefactului LIVE](../../../../../test/java/atf/eventuate/tests/support/publication/LiveExpectedProfiles.java) |
+| HTML există, dar aceeași poartă a refuzat-o. | [RunAudit](../publication/RunAudit.java) și [pachet de publicare](../publication/README.md) | [Contracte de publicare a porților](../../../../../test/java/atf/eventuate/tests/unit/publication/PublicationGateContractTest.java) |
 
 <a id="run-and-invocation-lifecycle"></a>
 
-## Run and invocation lifecycle
+## Rularea și ciclul de viață de invocare
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":8}}}%%
 flowchart LR
-    subgraph Owner["One class or suite owner"]
+    subgraph Owner["O singură clasă sau proprietar de suită"]
         direction TB
-        Result["Phase facts and comparisons"] -->|project each invocation| Session["Serial report session"]
-        Session -->|flush on owner close| HTML["Original HTML"]
-        HTML -->|hash closed file| Receipt["Private run receipt"]
+        Result["Fapte și comparații de fază"] -->|proiectează fiecare invocare| Session["Sesiunea de raport serial"]
+        Session -->|scrie la închiderea sesiunii| HTML["Original HTML"]
+        HTML -->|fișier închis hash| Receipt["Chitanță pentru rulare privată"]
     end
 ```
 
 <details>
-<summary><strong>Legend — captured evidence and report closure</strong></summary>
+<summary><strong>Legendă — dovezi capturate și închiderea raportului</strong></summary>
 
-- The test adapter supplies fresh setup, body and teardown results for each invocation. The selected owner keeps one serial report session.
-- The package records captured facts and renders the evaluated comparisons. JUnit owns the invocation outcome, and report closure is checked separately.
-- Session close precedes file validation and the private sidecar. The qualification gate later checks the original artifacts against independent expectations.
+- Adaptorul de test furnizează rezultate proaspete de configurare, corp și de rupere pentru fiecare invocare. Proprietarul selectat păstrează o sesiune de raport serial.
+- Pachetul înregistrează datele capturate și face comparații evaluate. JUnit deține rezultatul invocării, iar închiderea raportului este verificată separat.
+- Sesiunea de închidere precede validarea fișierelor și ataș privat. Poarta de calificare verifică ulterior artefactele originale împotriva așteptărilor independente.
 
 </details>
 
 <details>
-<summary><strong>References — lifecycle and ownership</strong></summary>
+<summary><strong>Referințe — ciclul de viață și proprietatea</strong></summary>
 
-- [Consumer renderer ports and display contract](../../../../../../../docs/reporting/ATF_Reporting_Consumer.md)
-- [Same-run qualification](../../../../../../../docs/reporting/ATF_Publication_Gate.md)
-- [Native selectors](../../../../../../../docs/testing/ATF_Eventuate_Testing.md)
+- [Porturi de producție și contract de afișare](../../../../../../../docs/reporting/ATF_Reporting_Consumer.md)
+- [Calificarea în același regim](../../../../../../../docs/reporting/ATF_Publication_Gate.md)
+- [Selectoare native](../../../../../../../docs/testing/ATF_Eventuate_Testing.md)
 
 </details>
 
 <a id="find-the-evidence-in-a-report"></a>
 
-## Find the evidence in a report
+## Găsiți dovezile într-un raport
 
-| Evidence | Projection |
+| Dovezi | Proiecție |
 |---|---|
-| HTTP | Completed or terminal exchange, actual response availability and provenance |
-| Order convergence | Declared order and state, ordered history, terminal reason and available timing |
-| SQL and Kafka | Embedded or LIVE observations retain their provenance. Dedicated SQL query/result sections remain a [J0 adoption criterion](../../../../../../../docs/feedback/libraries/ATF_Reporting_Consumer_Feedback.md#report-sql-steps-116). |
-| Comparisons and failure | Standard collapsible assertions, a phase outcome and an execution diagnostic for a failure outside recorded comparisons |
+| HTTP | Schimb de informații încheiat sau terminal, disponibilitate și proveniență reale de răspuns |
+| Convergență ordine | Ordine și stare declarată, istorie ordonată, motiv terminal și calendarul disponibil |
+| SQL și Kafka | Încorporat sau LIVE Observațiile păstrează proveniența lor. SQL secțiunile interogării/rezultatelor rămân a [Criteriul de adoptare J0](../../../../../../../docs/feedback/libraries/ATF_Reporting_Consumer_Feedback.md#report-sql-steps-116). |
+| Comparații și eșecuri | Afirme standard de colaps, un rezultat de fază și un diagnostic de execuție pentru o eroare în afara comparațiilor înregistrate |
 
-Inspect exact populations, disclosures, table columns, final rows, keyboard and Fails navigation in both renderers after changes to this projection. [Display and inspection](../../../../../../../docs/reporting/ATF_Reporting_Display_Contract.md) owns the shared budgets and review criteria.
+Inspectați populațiile exacte, dezvăluirile, coloanele de tabel, rândurile finale, tastatura și navigarea Fails în ambele renders după modificări la această proiecție. [Afișare și inspecție](../../../../../../../docs/reporting/ATF_Reporting_Display_Contract.md) deține bugetele comune și criteriile de revizuire.
 
 <a id="console-path"></a>
 
-## Console path
+## Calea de consolare
 
-The JUnit owner emits the absolute ATF_REPORT_PATH after report close when its selected annotation policy enables it. [Console integration feedback](../../../../../../../docs/feedback/runtime/ATF_Eventuate_Feedback.md#evt-console-path-79) tracks the caller's separate global-disable gap.
+Proprietarul JUnit emite ATF_REPORT_PATH absolut după ce a raportat închiderea atunci când politica sa de adnotare selectată o permite. [Reacții de integrare în consolă](../../../../../../../docs/feedback/runtime/ATF_Eventuate_Feedback.md#evt-console-path-79) urmărește decalajul de disabilitate globală separat al apelantului.

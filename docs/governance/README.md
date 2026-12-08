@@ -1,18 +1,18 @@
-# Governance contracts
+# Contracte de guvernanță
 
-## At a glance
+## Pe scurt
 
-Use these guides to locate the shared checks, review evidence and apply J2 policy.
+Utilizați aceste ghiduri pentru a localiza verificările comune, a revizui dovezile și a aplica politica J2.
 
-| Guide | Start here to |
+| Ghid | Începeți aici pentru |
 |---|---|
-| [Governance library and J2 policy](ATF_Governance_Library.md) | Find shared checks, J2 policy and the evidence each owns. |
-| [Verified test-change controls](ATF_Test_Changes_Baseline.md) | Review the baseline and controls for executable test changes. |
+| [Biblioteca de guvernanță și politica J2](ATF_Governance_Library.md) | Găsiți verificări comune, politica J2 și dovezile proprii fiecare. |
+| [Controalele verificate privind schimbarea de încercare](ATF_Test_Changes_Baseline.md) | Se analizează valorile de referință și controalele pentru modificările executabile ale testului. |
 
-## Navigation
+## Navigare
 
-[Documentation index](../README.md) · [Workspace rules](../execution/ATF_Workspace_Rules.md).
+[Indexul documentației](../README.md) · [Regulile spațiului de lucru](../execution/ATF_Workspace_Rules.md).
 
-[Practices](practices/README.md) owns code, review and documentation conventions.
+[Practici](practices/README.md) deține convenții de cod, revizuire și documentare.
 
-[Evidence review and LangGraph](ATF_Evidence_Review.md) explains original native evidence, report acceptance and the local checkpoint pilot.
+[Revizuirea dovezilor și LangGraph](ATF_Evidence_Review.md) explică dovezile native originale, acceptarea raportului și pilotul local de control.

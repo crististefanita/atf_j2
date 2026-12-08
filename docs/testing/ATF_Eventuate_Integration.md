@@ -1,60 +1,60 @@
-# Eventuate integration boundary
+# Limitele integrării Eventuate
 
-## At a glance
+## Pe scurt
 
-J2 exercises Eventuate through real HTTP, Kafka and SQL in the prepared laboratory. The [qualified cohort](../reporting/ATF_Publication_Gate.md#validated-cohort) covers the three order outcomes.
+J2 testează Eventuate prin HTTP, Kafka și SQL reale, într-un laborator pregătit. [Cohorta calificată](../reporting/ATF_Publication_Gate.md#validated-cohort) acoperă cele trei rezultate posibile ale comenzii.
 
-## How a LIVE order gains independent witnesses
+## Cum se verifică independent o comandă LIVE
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    IDs["Owned order and customer"] -->|poll by order| Http["HTTP state"]
-    IDs -->|match terminal events| Kafka["Kafka events"]
-    IDs -->|read committed rows| Sql["SQL witness"]
-    Http -->|compare state| Checks["Independent assertions"]
-    Kafka -->|compare identities| Checks
-    Sql -->|compare effects| Checks
+    IDs["Comanda și clientul cazului"] -->|interoghează comanda| Http["Stare HTTP"]
+    IDs -->|corelează evenimentele finale| Kafka["Evenimente Kafka"]
+    IDs -->|citește rândurile confirmate| Sql["Observație SQL"]
+    Http -->|compară starea| Checks["Aserțiuni independente"]
+    Kafka -->|compară identitățile| Checks
+    Sql -->|compară efectele| Checks
 ```
 
 <details>
-<summary><strong>Legend — admission and witness order</strong></summary>
+<summary><strong>Legendă — admiterea și ordinea observațiilor</strong></summary>
 
-- The arrows show which facts contribute to the assertions. The scenario reads HTTP, then Kafka, then SQL under the original run deadline.
-- After successful admission, record Kafka end offsets and dispatch each POST once. The unknown-customer case dispatches only the order POST.
-- Test expectations define the outcome. HTTP, Kafka and SQL contribute separate observations to the assertions.
+- Săgețile arată cum ajung faptele în aserțiuni. Scenariul citește HTTP, apoi Kafka, apoi SQL, în limita de timp stabilită la pornire.
+- După admitere se înregistrează offseturile de la capătul partițiilor Kafka și se trimite fiecare POST o singură dată. Cazul clientului necunoscut trimite doar POST-ul pentru comandă.
+- Așteptările testului definesc rezultatul. HTTP, Kafka și SQL furnizează observații distincte pentru aserțiuni.
 
 </details>
 
 <details>
-<summary><strong>References — composition and witnesses</strong></summary>
+<summary><strong>Referințe — compoziție și observații</strong></summary>
 
-- [Scenario orchestration](../../atf-test-eventuate/src/main/java/atf/eventuate/live/LiveOrderScenario.java)
-- [Terminal Kafka correlation](../../atf-test-eventuate/src/main/java/atf/eventuate/live/kafka/KafkaCorrelation.java)
-- [Independent JDBC witness](../../atf-test-eventuate/src/main/java/atf/eventuate/live/sql/LiveSqlWitness.java)
-- [Expected comparison ownership](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/e2e/support/LiveOrderChecks.java)
+- [Orchestrarea scenariului](../../atf-test-eventuate/src/main/java/atf/eventuate/live/LiveOrderScenario.java)
+- [Corelarea evenimentelor finale Kafka](../../atf-test-eventuate/src/main/java/atf/eventuate/live/kafka/KafkaCorrelation.java)
+- [Observația independentă prin JDBC](../../atf-test-eventuate/src/main/java/atf/eventuate/live/sql/LiveSqlWitness.java)
+- [Definirea comparațiilor așteptate](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/e2e/support/LiveOrderChecks.java)
 
 </details>
 
-## What survives a failure
+## Ce se păstrează la eșec
 
-| Boundary | Evidence and cleanup |
+| Situație | Dovezi și curățare |
 |---|---|
-| Readiness refused | Persist the readiness failure and zero business dispatches. |
-| A mutation was attempted | Track only the owned order and customer. Cleanup records uncertainty when terminal ownership cannot be proven. |
-| A witness or assertion fails | Retain captured evidence and the original cause. Secondary finalizer failures remain attached to that cause. |
-| The path completes | Commit verified owned-data cleanup before a successful invocation qualifies for publication. |
+| Verificarea de disponibilitate refuză execuția | Păstrați cauza refuzului și dovada celor zero cereri de business trimise. |
+| S-a încercat modificarea datelor | Urmăriți doar comanda și clientul acelui caz. Curățarea consemnează incertitudinea dacă apartenența datelor după efectele finale rămâne neconfirmată. |
+| Eșuează o observație sau o aserțiune | Păstrați dovezile capturate și cauza originală. Eșecurile secundare de finalizare rămân atașate acelei cauze. |
+| Scenariul se încheie | Confirmați prin commit curățarea verificată a datelor cazului înainte de calificarea invocării reușite pentru publicare. |
 
-[LIVE runtime and cleanup](../../atf-test-eventuate/src/main/java/atf/eventuate/live/README.md) defines the cleanup boundaries. [Report qualification](../reporting/ATF_Publication_Gate.md) checks the original artifacts.
+[Runtime-ul LIVE și curățarea](../../atf-test-eventuate/src/main/java/atf/eventuate/live/README.md) definesc limitele curățării. [Calificarea raportului](../reporting/ATF_Publication_Gate.md) verifică artefactele originale.
 
-## Current boundaries
+## Unde se investighează
 
-| Investigating | Owning guide |
+| Situație investigată | Ghid |
 |---|---|
-| An invocation stopped before POST | [Readiness checks](../../atf-test-eventuate/src/main/java/atf/eventuate/live/readiness/README.md) |
-| Order and customer events did not correlate | [Kafka observation](../../atf-test-eventuate/src/main/java/atf/eventuate/live/kafka/README.md) |
-| A JDBC read or domain comparison failed | [Eventuate SQL witnesses](../../atf-test-eventuate/src/main/java/atf/eventuate/sql/README.md) and [generic SQL capture](../../atf-sql/README.md) |
-| A dispatched operation has an uncertain outcome | [Owned-data cleanup](../../atf-test-eventuate/src/main/java/atf/eventuate/live/cleanup/README.md) |
-| The laboratory needs to be prepared | [Setup recipe](../../atf-setup/README_Eventuate.md) |
+| Invocarea s-a oprit înainte de POST | [Verificările de disponibilitate](../../atf-test-eventuate/src/main/java/atf/eventuate/live/readiness/README.md) |
+| Evenimentele comenzii și clientului nu s-au corelat | [Observația Kafka](../../atf-test-eventuate/src/main/java/atf/eventuate/live/kafka/README.md) |
+| O citire JDBC sau o comparație de domeniu a eșuat | [Observațiile SQL pentru Eventuate](../../atf-test-eventuate/src/main/java/atf/eventuate/sql/README.md) și [captura SQL generică](../../atf-sql/README.md) |
+| O operațiune trimisă are un rezultat incert | [Curățarea datelor cazului](../../atf-test-eventuate/src/main/java/atf/eventuate/live/cleanup/README.md) |
+| Laboratorul trebuie pregătit | [Rețeta de configurare](../../atf-setup/README_Eventuate.md) |
 
-The cohort verified CDC readiness and the pinned application schema. [Feedback](../feedback/runtime/ATF_Eventuate_Feedback.md) retains cold-start readiness, duplicate delivery and CQRS criteria.
+Cohorta a verificat disponibilitatea CDC și schema fixată a aplicației. [Feedbackul](../feedback/runtime/ATF_Eventuate_Feedback.md) urmărește criteriile de pornire la rece, livrare duplicată și CQRS.

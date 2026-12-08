@@ -1,88 +1,88 @@
-# Eventuate evidence publication gate
+# Calificarea dovezilor Eventuate pentru publicare
 
-## At a glance
+## Pe scurt
 
-A qualified run binds original Surefire XML, captured facts and Extent/fallback HTML to one pre-dispatch identity. The gate is a J2 consumer; it does not change the selected Reporting library or reevaluate a business operation.
+O execuție calificată leagă XML-ul original Surefire, faptele capturate și HTML-ul Extent sau alternativ de o singură identitate stabilită înainte de lansare. Controlul aparține consumatorului J2 și inspectează rezultatele deja produse de aplicație și de biblioteca Reporting selectată.
 
-## Evidence authority
+## Sursele dovezilor
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8}}}%%
 flowchart LR
-    subgraph Boundary["One native selection"]
+    subgraph Boundary["O singură selecție nativă"]
         direction TB
-        Identity["UUID, source and profile"] -->|fixed before launch| Native["Original Surefire XML"]
-        Identity -->|same invocation identity| Facts["Private captured facts"]
-        Facts -->|project then close| HTML["Original Extent or fallback"]
-        Native -->|exact cases and outcomes| Gate["Read-only qualification"]
-        HTML -->|independent artifact profile| Gate
-        Facts -->|independent application correlation| Gate
-        Gate -->|READY only| Public["Whitelisted copy and readback"]
+        Identity["UUID, sursă și profil"] -->|stabilește identitatea înainte de lansare| Native["XML original Surefire"]
+        Identity -->|leagă aceeași invocare| Facts["Fapte capturate, păstrate privat"]
+        Facts -->|generează și închide| HTML["HTML original Extent sau alternativ"]
+        Native -->|furnizează cazurile și rezultatele exacte| Gate["Calificare numai în citire"]
+        HTML -->|se verifică după profilul independent| Gate
+        Facts -->|confirmă corelarea independentă în aplicație| Gate
+        Gate -->|acceptă numai READY| Public["Copiere permisă și verificarea copiei"]
     end
 ```
 
 <details>
-<summary><strong>Legend — identity and publication</strong></summary>
+<summary><strong>Legendă — identitate și publicare</strong></summary>
 
-- Identity includes the actual Git revision, authored-byte seal, exact selection, renderer and runtime profile. A revision alone does not identify dirty source.
-- Native outcome, report audit, application acceptance and publication are distinct verdicts. A controlled failure cannot become a passing application case.
-- Public delivery rechecks qualified hashes before copying and verifies the copy afterward. This is a local publication boundary, not a claim that GitHub has received the files.
+- Identitatea include revizia Git reală, amprenta octeților sursă, selecția exactă, motorul de randare și profilul de execuție. Amprenta include modificările locale pe care revizia singură nu le identifică.
+- Rezultatul nativ, auditul raportului, acceptarea aplicației și publicarea au verdicte separate. Un eșec controlat își păstrează verdictul nativ și la acceptarea aplicației.
+- Livrarea verifică amprentele înainte de copiere și verifică exemplarul rezultat. Acest control califică publicarea locală, iar încărcarea în GitHub se urmărește separat.
 
 </details>
 
 <details>
-<summary><strong>References — implementation and contracts</strong></summary>
+<summary><strong>Referințe — implementare și contracte</strong></summary>
 
-- [Consumer gate](../../atf-test-eventuate/src/main/java/atf/eventuate/publication/README.md)
-- [Native command and independent expectations](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/support/publication/EventuatePublicationCommand.java)
-- [Component contracts](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/unit/publication/PublicationGateContractTest.java)
-- [Reporting ownership](ATF_Reporting_Consumer.md)
+- [Controlul consumatorului](../../atf-test-eventuate/src/main/java/atf/eventuate/publication/README.md)
+- [Comanda nativă și așteptările independente](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/support/publication/EventuatePublicationCommand.java)
+- [Contracte de componentă](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/unit/publication/PublicationGateContractTest.java)
+- [Responsabilitățile Reporting](ATF_Reporting_Consumer.md)
 
 </details>
 
-## Private run inputs
+## Intrările private ale execuției
 
-| File | Meaning |
+| Fișier | Semnificație |
 |---|---|
-| run.json | Identity fixed before native dispatch |
-| source-inputs.json and profile.json | Byte-bound source inventory and nonsecret selected profile |
-| execution.json and maven.log | Actual process outcome, source-stability result and original log hash |
-| native/TEST-*.xml | Exact original selected cases; no reconstructed XML |
-| reports/*.html | Original renderer output carrying the public run tag |
-| reports/*.html.run.json | Private invocation facts and original HTML hash after flush |
-| publication-gate.json | Separate native, report, application and publication decisions |
+| run.json | Identitatea fixată înainte de lansarea selecției native |
+| source-inputs.json și profile.json | Inventarul sursei legat prin hash de octeți și profilul selectat fără secrete |
+| execution.json și maven.log | Rezultatul real al procesului, confirmarea stabilității sursei și hash-ul jurnalului original |
+| native/TEST-*.xml | Cazurile exacte selectate, în XML-ul original |
+| reports/*.html | Ieșirea originală a motorului de randare, cu eticheta publică a execuției |
+| reports/*.html.run.json | Faptele private ale invocării și hash-ul HTML-ului original după scriere |
+| publication-gate.json | Verdicte distincte pentru execuția nativă, raport, aplicație și publicare |
 
-Qualified wrappers require a fresh external output directory and an owned TMP checkout. The remote wrapper executes Surefire on the reviewed application network using a sealed compiled runtime; it never starts or stops the engine.
+Scripturile de calificare cer un director extern de ieșire nou și un checkout dedicat în TMP. Scriptul la distanță rulează Surefire în rețeaua verificată a aplicației, pe un runtime compilat și sigilat. Motorul laboratorului se administrează separat.
 
-[Review-EventuateSelection](../../atf-setup/Review-EventuateSelection.ps1) reads a completed remote selection. Supply its Selection, RuntimeDirectory and OriginalRunDirectory. Omit PublicDirectory for qualification only or supply a fresh destination for a qualified copy.
+[Review-EventuateSelection](../../atf-setup/Review-EventuateSelection.ps1) citește o selecție la distanță deja încheiată. Furnizați Selection, RuntimeDirectory și OriginalRunDirectory. Omiteți PublicDirectory pentru calificare fără copiere sau indicați o destinație nouă pentru o copie calificată.
 
-## Read the gate's decisions
+## Interpretarea verdictelor
 
-| Decision | What qualifies | When the gate refuses |
+| Decizie | Condiții de acceptare | Condiții de refuz |
 |---|---|---|
-| Native outcome | Original XML, exact selected cases and successful process | Missing or duplicated XML/cases, skips, contradictory totals, failed exit or mismatched run |
-| Report audit | Original HTML passes the independent artifact profile, which supplies the expected comparisons. | Missing HTML or absent required comparisons |
-| Application | Ready LIVE profile, real HTTP dispatch counts, correlated Kafka, independent SQL and committed owned-data cleanup | Synthetic evidence, a failed execution or missing witnesses. An unready run with zero POSTs is NOT_RUN. |
-| Publication | Required decisions pass. HTML, sidecar and native evidence carry the same run identity and match their hashes. | Failed proof, wrong run tag, missing sidecar, changed bytes or public HTML with private paths, addresses or credentials |
+| Rezultat nativ | XML original, cazurile exacte selectate și proces terminat cu succes | XML sau cazuri lipsă ori duplicate, cazuri omise, totaluri contradictorii, proces eșuat sau identitate de execuție diferită |
+| Auditul raportului | HTML-ul original trece verificarea față de profilul independent care definește comparațiile așteptate. | HTML lipsă sau comparații obligatorii absente |
+| Aplicație | Profil LIVE pregătit, număr real de cereri HTTP trimise, evenimente Kafka corelate, SQL independent și curățarea datelor proprii confirmată după commit | Dovezi sintetice, execuție eșuată ori observații lipsă. O execuție nepregătită cu zero cereri POST primește NOT_RUN. |
+| Publicare | Deciziile obligatorii trec. HTML-ul, fișierul însoțitor și rezultatele native au aceeași identitate și corespund hash-urilor. | Dovadă eșuată, etichetă greșită, fișier însoțitor lipsă, octeți modificați sau HTML public cu căi, adrese ori credențiale private |
 
-A conformant failure report can pass artifact inspection while its native result stays FAIL and publication stays BLOCKED. Keep the originals in the private dossier when publication is refused.
+Un raport de eșec conform poate trece inspecția artefactelor, cu rezultatul nativ FAIL și publicarea BLOCKED. La refuzul publicării, păstrați originalele în dosarul privat.
 
-## Public dossier and visual review
+## Dosarul public și inspecția vizuală
 
-[PublicDossier](../../atf-test-eventuate/src/main/java/atf/eventuate/publication/PublicDossier.java) copies only report.html and receipt.json. The receipt exposes scoped identities, counters, verdicts and native/HTML hashes; it excludes full Surefire properties and JVM/environment paths.
+[PublicDossier](../../atf-test-eventuate/src/main/java/atf/eventuate/publication/PublicDossier.java) copiază doar report.html și receipt.json. Fișa publică expune identitățile necesare, contoarele, verdictele și hash-urile rezultatelor native și ale HTML-ului. Proprietățile complete Surefire și căile JVM sau de mediu rămân private.
 
-- Inspect disclosures, columns, final rows, scrolling, keyboard and case navigation in both renderers.
-- Record the qualified cohort and review scope in the [evidence catalog](../testing/ATF_Evidence_Catalog.md). Retain the original execution dossier externally.
+- Inspectați secțiunile pliabile, coloanele, ultimele rânduri, derularea, tastatura și navigarea între cazuri în ambele motoare de randare.
+- Consemnați cohorta calificată și domeniul inspecției în [catalogul dovezilor](../testing/ATF_Evidence_Catalog.md). Păstrați dosarul original al execuției în spațiul extern.
 
 <a id="validated-cohort"></a>
 
-## Validated cohort
+## Cohorta validată
 
-The prepared Eventuate cohort dated 2026-12-07 qualified eight original HTML and receipt pairs. Each of the three application scenarios passed individually and in the suite for both renderers.
+Cohorta Eventuate rulată pe laboratorul pregătit la 2026-12-07 a calificat opt perechi de HTML original și fișă. Fiecare dintre cele trei scenarii ale aplicației a trecut separat și în suită, cu ambele motoare de randare.
 
-- Both suite reports exposed all 96 comparisons at 840 and 1440 pixels. The final rows were reachable and Enter toggled a focused assertion disclosure.
-- Independent refusal probes covered missing or inconsistent native results, another run's HTML, absent comparisons, private metadata and synthetic application claims.
-- The original timeout and controlled failures retain their native FAIL and private evidence. The [runtime feedback](../feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01) tracks cold readiness.
-- The unavailable-order endpoint produced zero business POSTs in all six suite invocations. Six deliberate failures after terminal SQL and Kafka capture preserved the original exception and confirmed committed cleanup.
+- Ambele rapoarte ale suitei au afișat toate cele 96 de comparații la 840 și 1440 de pixeli. Ultimele rânduri au fost accesibile, iar Enter a comutat detaliile aserțiunii focalizate.
+- Probele independente de refuz au acoperit rezultate native lipsă sau neconcordante, HTML provenit din altă execuție, comparații absente, metadate private și aserțiuni despre aplicație bazate pe date sintetice.
+- Timeout-ul original și eșecurile controlate păstrează rezultatul nativ FAIL și dovezile private. [Feedbackul pentru runtime](../feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01) urmărește pornirea la rece.
+- Endpointul Orders indisponibil a produs zero cereri POST de business în toate cele șase invocări ale suitei. Șase eșecuri deliberate după capturarea efectelor finale din SQL și Kafka au păstrat excepția originală și au confirmat curățarea după commit.
 
-The [evidence catalog](../testing/ATF_Evidence_Catalog.md) describes the external cohort index and retention rules. Its source seal identifies the actual execution input; the corrected review profile was applied to the same original artifacts without redispatch.
+[Catalogul dovezilor](../testing/ATF_Evidence_Catalog.md) descrie indexul extern al cohortei și regulile de păstrare. Amprenta sursei identifică intrarea executată. Profilul de verificare corectat a inspectat aceleași artefacte originale, fără reluarea execuției.

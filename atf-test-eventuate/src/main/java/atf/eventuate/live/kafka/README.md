@@ -1,55 +1,55 @@
-# Eventuate Kafka observation
+# Evenimentează observarea Kafka
 
-## At a glance
+## Pe scurt
 
-This package reads application topics from a baseline captured before POST. It returns broker coordinates and decoded Eventuate events. The LIVE scenario owns dispatch, expected outcomes and the remaining deadline.
+Acest pachet citește subiecte de aplicare de la o bază capturat înainte de POST. Acesta returnează coordonatele broker și decodat evenimente Eventuate. Scenariul LIVE deține expediere, rezultatele așteptate și termenul limită rămas.
 
-| Investigating | Read first | Starting proof |
+| Investigarea | Citiți mai întâi | Dovada de pornire |
 |---|---|---|
-| A missing topic, wrong offset or exhausted budget | [KafkaObserver](KafkaObserver.java) and [KafkaClientSettings](KafkaClientSettings.java) | [Observer contract](../../../../../../test/java/atf/eventuate/tests/unit/live/KafkaObserverContractTest.java) |
-| A malformed envelope or lost broker identity | [EventuateKafkaDecoder](EventuateKafkaDecoder.java) and [KafkaEvidence](KafkaEvidence.java) | [Observer contract](../../../../../../test/java/atf/eventuate/tests/unit/live/KafkaObserverContractTest.java) |
-| An order with no matching customer reply | [KafkaCorrelation](KafkaCorrelation.java) | [Correlation contract](../../../../../../test/java/atf/eventuate/tests/unit/live/kafka/KafkaCorrelationContractTest.java) |
+| Un subiect lipsă, buget compensat sau epuizat greșit | [KafkaObserver](KafkaObserver.java) și [KafkaClientSettings](KafkaClientSettings.java) | [Contractul de observare](../../../../../../test/java/atf/eventuate/tests/unit/live/KafkaObserverContractTest.java) |
+| Un plic malformat sau o identitate pierdută a brokerului | [EventuateKafkaDecoder](EventuateKafkaDecoder.java) și [KafkaEvidence](KafkaEvidence.java) | [Contractul de observare](../../../../../../test/java/atf/eventuate/tests/unit/live/KafkaObserverContractTest.java) |
+| O comandă fără răspuns de client de potrivire | [KafkaCorrelation](KafkaCorrelation.java) | [Contractul de corespondență](../../../../../../test/java/atf/eventuate/tests/unit/live/kafka/KafkaCorrelationContractTest.java) |
 
-## What completes observation
+## Ce completează observarea
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    subgraph Scope["Observer scope"]
+    subgraph Scope["Domeniul de aplicare al observatorului"]
         direction TB
-        Baseline["Pre-POST end offsets"] -->|set starting position| Poll["Bounded polling"]
-        Poll -->|decode and retain| Events["Captured events"]
-        Events -->|supply facts| Correlation["Correlation"]
-        Case["Expected order and customer"] -->|supply identity and types| Correlation
-        Correlation -->|all three match| Witness["Terminal Kafka witness"]
+        Baseline["Offset-uri finale pre-POST"] -->|Setează poziția de pornire| Poll["Sondaj limitat"]
+        Poll -->|decodează și păstrează| Events["Evenimente capturate"]
+        Events -->|fapte privind furnizarea de date| Correlation["Corelație"]
+        Case["Ordinea preconizată și clientul"] -->|identitatea și tipurile de furnizare| Correlation
+        Correlation -->|toate cele trei meciuri| Witness["Martor Kafka în terminal"]
     end
 ```
 
 <details>
-<summary><strong>Legend — offsets and correlation</strong></summary>
+<summary><strong>Legendă — compensare și corelare</strong></summary>
 
-- The observer assigns existing partitions explicitly and starts at recorded end offsets. Auto-commit and topic auto-creation are disabled.
-- A match needs OrderCreatedEvent and the expected terminal order event. It also needs the expected customer event with a matching integral orderId in the payload.
-- The graph shows data dependencies. Polling consumes the original remaining deadline, and the scenario retains the accepted prefix when observation fails.
+- Observatorul atribuie partiții existente explicit și începe la offset-uri de final înregistrate. Auto-commit și topic de auto-creare sunt dezactivate.
+- Un meci are nevoie de OrderCreatedEvent și evenimentul de comandă terminal așteptat. De asemenea, are nevoie de evenimentul clientului așteptat cu o componentă de potrivire orderId în sarcina utilă.
+- Graficul arată dependențe de date. Polling consumă termenul rămas inițial, iar scenariul păstrează prefixul acceptat atunci când observarea nu reușește.
 
 </details>
 
 <details>
-<summary><strong>References — configuration and proof</strong></summary>
+<summary><strong>Referințe — configurare și dovadă</strong></summary>
 
-- [Scenario orchestration](../LiveOrderScenario.java)
-- [Terminal correlation](KafkaCorrelation.java)
-- [Prepared application evidence](../../../../../../../../docs/reporting/ATF_Publication_Gate.md#validated-cohort)
+- [Orchestrarea scenariilor](../LiveOrderScenario.java)
+- [Corelația terminalului](KafkaCorrelation.java)
+- [Dovezile de cerere pregătite](../../../../../../../../docs/reporting/ATF_Publication_Gate.md#validated-cohort)
 
 </details>
 
-## Evidence limits
+## Limitele probelor
 
-| Surface | Meaning |
+| Suprafață | Semnificație |
 |---|---|
-| Topic, partition and offset | Observed broker position. MOCK_EVENT_FEED uses fixture ordinals. |
-| Count and value length | The observer refuses a record beyond 1,000 retained events. The decoder refuses null values and envelopes above 65,536 characters. |
-| Key and aggregate retention | [Open capture criterion](../../../../../../../../docs/feedback/runtime/ATF_Eventuate_Feedback.md#evt-kafka-capture-121) covers remaining byte and field limits. |
-| Application consumption | The observer's manual assignment says nothing about the application consumer group's readiness or duplicate handling. |
+| Subiect, partiție și compensare | Poziția de broker observat. MOCK_EVENT_FEED utilizează opțiuni de fixare. |
+| Lungime număr și valoare | Observatorul refuză un record dincolo de 1,000 evenimente reținute. Decodorul refuză valori și plicuri nule deasupra caracterelor 65,536 . |
+| Reținerea cheii și a agregatelor | [Criteriul de captură deschisă](../../../../../../../../docs/feedback/runtime/ATF_Eventuate_Feedback.md#evt-kafka-capture-121) acoperă restul limitelor de octet și câmp. |
+| Consumul de aplicație | Atribuirea manuală a observatorului nu spune nimic despre disponibilitatea grupului de consumatori de aplicații sau manipularea duplicatelor. |
 
-Continue with [LIVE composition](../README.md) for admission, independent SQL and cleanup.
+Continuați cu [Compoziția LIVE](../README.md) pentru admitere, SQL independent și curățare.

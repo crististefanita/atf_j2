@@ -1,16 +1,16 @@
-# ATF J2 workspace rules
+# Regulile spațiului de lucru ATF J2
 
-## At a glance
+## Pe scurt
 
-J2 owns messaging and SQL consumer code. J0 owns the published platform mechanisms; compare J1/J8 practices selectively while preserving the explicit J2 deployment.
+J2 răspunde de codul consumator pentru mesagerie și SQL. J0 întreține mecanismele publicate ale platformei. Comparați practicile din J1 și J8 acolo unde sunt relevante, păstrând configurația explicită a J2.
 
-- Read the [synchronization protocol](ATF_Workspace_Synchronization.md) and [build process](ATF_Build_And_Execution_Safety.md) before delivery.
-- Build and test in a fresh owned TMP Git staging directory. Retain generated output, Maven cache and receipts there.
-- Compare source hashes before promotion and after readback. Reconcile concurrent edits instead of resetting or mirroring a checkout.
-- Preserve existing processes and foreign resources. LIVE activity requires the explicit laboratory profile and ownership checks.
-- Keep published JAR/POM pairs and current provenance in lib; keep configuration in config.
-- Maintain package and module READMEs as current contracts. Original run evidence belongs in TMP and provenance.
-- Keep source and native implementation regressions for shared libraries at J0. Consumer policy, adapters and native acceptance remain local.
-- Component/E2E comparisons use the standard collapsible audit format; unit tests do not acquire that reporting obligation.
+- Consultați [protocolul de sincronizare](ATF_Workspace_Synchronization.md) și [procesul de compilare](ATF_Build_And_Execution_Safety.md) înainte de livrare.
+- Compilați și testați într-un checkout Git temporar nou, dedicat acestei lucrări, în TMP. Păstrați acolo rezultatele generate, cache-ul Maven și fișele de execuție.
+- Comparați hash-urile sursei înainte de promovare și după recitire. Reconciliați editările concurente și promovați selectiv fișierele verificate.
+- Păstrați procesele existente și resursele care aparțin altor lucrări. Activitățile LIVE cer profilul explicit de laborator și verificarea dreptului de a opera resursele.
+- Păstrați perechile JAR/POM publicate și proveniența curentă în lib. Configurația se păstrează în config.
+- Întrețineți README-urile pachetelor și modulelor ca descrieri ale contractelor curente. Dovezile originale ale execuțiilor se păstrează în TMP și în evidența de proveniență.
+- Păstrați sursele și regresiile native ale bibliotecilor comune în J0. Politica de consum, adaptoarele și acceptarea nativă rămân în J2.
+- Comparațiile de componentă și E2E folosesc formatul standard de audit cu secțiuni pliabile. Testele unitare urmează propriile cerințe de raportare.
 
-The root intentionally has no AGENTS.md. These project rules are linked from [the documentation index](../README.md).
+Regulile proiectului se păstrează aici și sunt accesibile din [indexul documentației](../README.md). Această locație înlocuiește fișierul AGENTS.md de la rădăcină.

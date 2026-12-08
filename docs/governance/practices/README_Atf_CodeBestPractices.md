@@ -1,33 +1,33 @@
-# ATF code and testing practices
+# Codul ATF și practicile de testare
 
-## At a glance
+## Pe scurt
 
-Keep observations, expectations and rendering as separate responsibilities. Reuse an existing platform mechanism before adding a consumer-specific implementation.
+Păstrați observațiile, așteptările și responsabilitățile separate. Reutilizați un mecanism de platformă existent înainte de a adăuga o implementare specifică consumatorului.
 
-## Ownership
+## Proprietate
 
-- Main code owns reusable behavior, typed values and application adapters; test scope owns JUnit, fixture writers and native acceptance.
-- SQL owns generic JDBC capture; Eventuate owns schema mapping and business expectations.
-- Library algorithms and native producer regressions remain at J0; J2 retains its explicit policy and consumer tests.
-- Keep packages cohesive within the enforced budget of eight classes; split by responsibility rather than increasing the limit.
+- Codul principal detine comportament reutilizabil, valori tastate si adaptoare de aplicatie; domeniul de aplicare de test detine JUnit, scriitori de fixare si acceptare nativ.
+- SQL deține capturi generice JDBC ; Evenimentul deține cartografiere schema și așteptări de afaceri.
+- Algoritmele bibliotecii și regresiile producătorilor nativi rămân la J0; J2 își păstrează politica explicită și testele de consum.
+- Păstrați pachetele coezive în cadrul bugetului aplicat de opt clase; împărțite pe responsabilitate mai degrabă decât creșterea limitei.
 
-## Execution and failures
+## Execuție și eșecuri
 
-- Use a single remaining deadline across bounded reads. Do not renew it at each retry.
-- Do not replay mutations to produce a report or recover evidence.
-- Preserve the original exception; cleanup and publication failures are secondary when execution already failed.
-- Keep complete, incomplete, failed and unavailable evidence distinct. Measured zero is different from unknown time.
-- Immutable observations must not retain Connection, Statement, ResultSet or caller-owned mutable data.
+- Utilizați un singur termen de mai mult de o singură citire delimitată. Nu îl reînnoiți la fiecare rejudecare.
+- Nu reluați mutațiile pentru a produce un raport sau pentru a recupera dovezi.
+- Păstrați excepția originală; eșecurile de curățare și publicare sunt secundare atunci când execuția a eșuat deja.
+- Păstrați dovezi complete, incomplete, eșuate și indisponibile distincte.
+- Observațiile nemutabile nu trebuie să păstreze Conexiunea, Declarația; ResultSet sau datele de bază ale persoanei care a sunat.
 
-## Assertions
+## Aserții
 
-- Compare full values once before redaction or preview formatting.
-- Component and E2E checks publish standard collapsible expected/actual comparisons.
-- Unit tests qualify a small contract and do not automatically publish Extent.
-- An expected transport/SQL error can belong to a passing test; an unconsumed error remains failure.
+- Comparați valorile complete o dată înainte de redactare sau formatare previzualizare.
+- Controalele componentelor și E2E publică comparațiile standard preconizate/actuale.
+- Testele unitare se califică pentru un contract mic și nu publică automat Extent.
+- O eroare de transport/SQL poate aparține unei încercări de trecere; o eroare neconsumată rămâne defectă.
 
-## Verification and maintenance
+## Verificarea și întreținerea
 
-Use the smallest native selection that demonstrates the change, then the required affected suite. Keep negative and repaired cases; never manufacture green by dropping a check or refreshing a historical hash.
+Utilizați cea mai mică selecție nativă care demonstrează schimbarea, apoi suita afectată necesare. Păstrați cazuri negative și reparate; nu produce verde prin renunțarea la un cec sau revigora un hash istoric.
 
-Configuration and path changes require real readers and fixtures to move together. Follow the [build process](../../execution/ATF_Build_And_Execution_Safety.md) and [governance boundary](../ATF_Governance_Library.md).
+Configurarea și modificările traseului necesită cititori reali și elemente de fixare pentru a muta împreună. Urmați [proces de construire](../../execution/ATF_Build_And_Execution_Safety.md) și [limita de guvernanță](../ATF_Governance_Library.md).

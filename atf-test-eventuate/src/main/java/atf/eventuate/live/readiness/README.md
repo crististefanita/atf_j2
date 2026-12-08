@@ -1,25 +1,25 @@
-# Eventuate LIVE readiness
+# disponibilitatea LIVE pentru evenimente
 
-## At a glance
+## Pe scurt
 
-Readiness admits a prepared application invocation before any business POST. [LiveReadiness](LiveReadiness.java) owns the required checks and their ordered evidence. [LiveLabSession](../LiveLabSession.java) supplies the real probes.
+Readiness admite o cerere pregătită de invocare înainte de orice afacere POST. [LiveReadiness](LiveReadiness.java) deține verificările necesare și dovezile comandate. [LiveLabSession](../LiveLabSession.java) furnizează sonde reale.
 
-| Admission order | Required observation |
+| Ordinea de admitere | Observare necesară |
 |---|---|
-| 1. KAFKA | Existing order/customer topics and a seekable end offset for every assigned partition |
-| 2–3. ORDERS_HTTP and CUSTOMERS_HTTP | Both service health endpoints respond successfully |
-| 4. CDC_HTTP | CDC readiness, including its leader check |
-| 5–6. SQL_SCHEMA and SQL_READER | Compatible empty projections and verified SELECT-only witness authority |
-| 7. UNKNOWN_CUSTOMER_ABSENT | The pinned unknown-customer reference does not exist |
-| 8. CLEANUP_AUTHORITY | Separate account with the scoped authority required for owned cleanup |
+| 1. KAFKA | Subiecte existente de comandă/client și un compensat final care poate fi căutat pentru fiecare partiție atribuită |
+| 2–3. ORDERS_HTTP și CUSTOMERS_HTTP | Ambele criterii de evaluare a stării de sănătate a serviciilor răspund cu succes |
+| 4. CDC_HTTP | disponibilitatea CDC , inclusiv verificarea sa de lider |
+| 5–6. SQL_SCHEMA și SQL_READER | Proiecții compatibile goale și autoritatea de martor numai SELECTverificată |
+| 7. UNKNOWN_CUSTOMER_ABSENT | Nu există referința anonimă fixă a clientului |
+| 8. CLEANUP_AUTHORITY | Cont separat cu autoritatea cu domeniu de aplicare necesară pentru curățarea de proprietate |
 
-## Interpret a snapshot
+## Interpretează o fotografie
 
-| Observation | Evidence and consequence |
+| Observare | Dovezi și consecințe |
 |---|---|
-| Every required check appears once and passes | The scenario may proceed to its planned dispatch. |
-| A probe or deadline fails | The snapshot retains the successful prefix and the failed check. Later checks did not run. |
-| Snapshot publication also fails | The original readiness failure stays primary, with the capture error suppressed. |
-| A real invocation is refused before any business POST | The publication gate can record application NOT_RUN when the invocation identity is verified. |
+| Fiecare verificare necesară apare o dată și trece | Scenariul poate fi efectuat în urma trimiterii sale planificate. |
+| O sondă sau un termen limită nu reușește | Instantaneu păstrează prefixul de succes și cecul eșuat. Mai târziu, controalele nu au rulat. |
+| De asemenea, publicația de fotografiere nu a reușit | Eșecul inițial al pregătirii rămâne principal, cu eroarea de capturare suprimată. |
+| O invocare reală este refuzată înaintea oricărei afaceri POST | Poarta de publicare poate înregistra aplicația NOT_RUN atunci când este verificată identitatea de invocare. |
 
-[Readiness contract](../../../../../../test/java/atf/eventuate/tests/unit/live/readiness/LiveReadinessContractTest.java) qualifies the ordered gate and zero-dispatch paths with controlled inputs. [Prepared cohort](../../../../../../../../docs/reporting/ATF_Publication_Gate.md#validated-cohort) records the real closed-endpoint refusal. The [cold-start criterion](../../../../../../../../docs/feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01) requires proof of initial business-response latency and the application consumer's assignment.
+[Contract de pregătire](../../../../../../test/java/atf/eventuate/tests/unit/live/readiness/LiveReadinessContractTest.java) califică porțile comandate și căile de expediere zero cu intrări controlate. [Cohortă preparată](../../../../../../../../docs/reporting/ATF_Publication_Gate.md#validated-cohort) înregistrează adevăratul refuz cu punct închis. [Criteriul de pornire la rece](../../../../../../../../docs/feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01) necesită dovada latentității inițiale a întreprinderilor-răspuns și a misiunii consumatorului de a solicita cererea.

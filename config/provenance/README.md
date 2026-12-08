@@ -1,22 +1,22 @@
-# Source-import provenance
+# Proveniența importurilor de sursă
 
-## At a glance
+## Pe scurt
 
-[platform-provenance.json](platform-provenance.json) retains the original source-import record, byte-for-byte. Its recorded paths remain relative to the project root, even though the record is stored here.
+[platform-provenance.json](platform-provenance.json) păstrează înregistrarea originală a importului sursă, byte-for-byte. Căile sale înregistrate rămân relative la rădăcina proiectului, chiar dacă înregistrarea este stocată aici.
 
-## Meaning and verification
+## Semnificație și verificare
 
-- The base commit and old per-file hashes identify the imported snapshot.
-- Several old source modules have since become published libraries; missing old paths do not define today's reactor or an accepted current source set.
-- [Library provenance](../../lib/library-provenance.json) binds this historical file by SHA-256 and separately identifies the current physical pairs.
-- Native governance checks the current POM, actual library identity, local ownership and the preserved archive hash.
+- Complicația bazei și vechile hașișuri per fișier identifică instantaneul importat.
+- Mai multe module vechi au devenit biblioteci publicate; căi vechi lipsă nu definesc reactorul de astăzi sau un set de surse curente acceptat.
+- [De proveniență bibliotecă](../../lib/library-provenance.json) leagă acest fișier istoric de SHA-256 și identifică separat perechile fizice curente.
+- Guvernanța nativă verifică POM-ul actual, identitatea reală a bibliotecii, proprietatea locală și hash-ul arhivă conservat.
 
-## Maintenance
+## Întreținere
 
-Do not refresh historical hashes to make current source changes pass. Evolve authored code through current policy and keep old import facts as history; move or retire the record only with explicit provenance and reader changes.
+Nu reîmprospăta hașișurile istorice pentru a face schimbarile de sursa curent trece. Evolua cod de autor prin politica actuală și să păstreze fapte vechi de import ca istorie; muta sau retrage recordul numai cu proveniență explicită și modificări cititor.
 
-## Historical test-change controls
+## Controale istorice privind schimbarea de probe
 
-[Original YAML controls](test-change-controls.yaml) retain their original IDs, bases, reasons and expiry. They are historical records, rather than eligible authorization for the current review base. The manifest retains their archive hash and the original Markdown hash.
+[Comenzile originale YAML](test-change-controls.yaml) păstrează IDsoriginal, baze, motive și expirare. Acestea sunt înregistrări istorice, mai degrabă decât o autorizație eligibilă pentru baza de revizuire curentă. Manifestul păstrează hash arhiva lor și hash Markdown original.
 
-The [current registry](../../docs/governance/ATF_Test_Changes_Baseline.md) and owner feedback hold present controls. [Historical source recovery](../../docs/feedback/quality/ATF_Documentation_Feedback.md#j2-gov-provenance) remains open for two original source objects; an archive checksum alone does not close it.
+[registru curent](../../docs/governance/ATF_Test_Changes_Baseline.md) și feedback-ul proprietarului dețin controale prezente. [Recuperarea istorică a sursei](../../docs/feedback/quality/ATF_Documentation_Feedback.md#j2-gov-provenance) rămâne deschis pentru două obiecte sursă originale; un control arhivă numai nu-l închide.

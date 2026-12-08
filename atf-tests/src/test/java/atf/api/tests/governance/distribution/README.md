@@ -1,20 +1,20 @@
-# Distribution governance adapters
+# Adaptoare pentru guvernanța distribuției
 
-## At a glance
+## Pe scurt
 
-These native policies resolve a consumer's source or binary deployment before checking ownership and documentation targets. A binary consumer uses the physical published pair and provenance; missing source is not an implicit success.
+Aceste politici native rezolvă sursa sau implementarea binară a unui consumator înainte de verificarea obiectivelor privind proprietatea și documentația. Un consumator binar utilizează perechea și proveniența publicate fizic; lipsa sursei nu este un succes implicit.
 
-## Inspect the deployment
+## Inspectează desfășurarea
 
-| Responsibility | Owner | Native proof |
+| Responsabilitate | Responsabil | Dovadă nativă |
 |---|---|---|
-| Classify local source or binary deployment | [GovernanceDeployment](GovernanceDeployment.java) | [Deployment mutations](GovernanceDeploymentTest.java) |
-| Resolve Reporting's consumer contract | [ReportingGovernanceSurface](ReportingGovernanceSurface.java) | [Reporting surface tests](ReportingGovernanceSurfaceTest.java) |
-| Resolve Core's consumer contract | [CoreGovernanceSurface](core/CoreGovernanceSurface.java) | [Core surface tests](core/CoreGovernanceSurfaceTest.java) |
+| Clasifică implementarea sursei locale sau binară | [GovernanceDeployment](GovernanceDeployment.java) | [Mutații de implementare](GovernanceDeploymentTest.java) |
+| Rezolvarea contractului de consum al raportării | [ReportingGovernanceSurface](ReportingGovernanceSurface.java) | [Testele de suprafață cu raportare](ReportingGovernanceSurfaceTest.java) |
+| Rezolvarea contractului de consum al Core | [CoreGovernanceSurface](core/CoreGovernanceSurface.java) | [Încercări la suprafața centrală](core/CoreGovernanceSurfaceTest.java) |
 
-- Admit binaries using root POM facts, current provenance and the physical JAR/POM pair. Metadata and byte mutations exercise the refusal paths.
-- Keep retired producer-path mappings explicit and link to current guides. Shared library algorithms belong to J0.
+- Admite binare folosind root POM fapte, proveniența curentă și fizic JAR/POM pereche. Metadate și mutații octet exercita căile de refuz.
+- Păstrați cartografiile de cale producător pensionat explicit și link-ul la ghidurile actuale. Algoritmele bibliotecii partajate aparțin J0.
 
-## Verification
+## Verificare
 
-Select the three tests above in an owned TMP checkout, then run the [whole gate](../../../../../../../../README.md#choose-the-gate-by-change). Resolve binary deployments from the published pair.
+Selectați cele trei teste de mai sus într-un TMP proprietate checkout, apoi executați [întreaga poartă](../../../../../../../../README.md#choose-the-gate-by-change). Rezolvați desfasurari binare de la perechea publicată.

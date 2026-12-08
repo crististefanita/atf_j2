@@ -1,11 +1,11 @@
-# Runtime improvement owners
+# Proprietarii de îmbunătățiri în timp de execuție
 
-## At a glance
+## Pe scurt
 
-Keep real application acceptance, generic SQL and host provisioning as distinct responsibilities.
+Mentineti acceptarea aplicatiilor reale, SQL generic si furnizarea gazdelor ca responsabilitati distincte.
 
-- [Eventuate](ATF_Eventuate_Feedback.md): application readiness, idempotency, bounded observations and caller diagnostics.
-- [SQL](ATF_SQL_Feedback.md): independent witness fidelity, adopted drivers and retained diagnostics.
-- [Setup](ATF_Setup_Feedback.md): reusable host recipes, original failures and orchestration.
+- [Eventuate](ATF_Eventuate_Feedback.md): disponibilitatea aplicației, idepotență, observații delimitate și diagnostice ale apelantului.
+- [SQL](ATF_SQL_Feedback.md): fidelitatea independenta a martorilor, soferii adoptati si diagnosticele mentinute.
+- [Configurare](ATF_Setup_Feedback.md): Reutilizabile rețete gazdă, eșecuri originale și orchestrare.
 
-[Priority registry](../README.md) · [Project contracts](../../README.md)
+[Registrul prioritar](../README.md) · [Contracte de proiecte](../../README.md)

@@ -1,56 +1,56 @@
-# Owned Eventuate data cleanup
+# Curățarea datelor cazului Eventuate
 
-## At a glance
+## Pe scurt
 
-Cleanup is a bounded operation over exact invocation-owned identities. It cannot replay POST, delete a customer-wide population or change the original test verdict.
+Curățarea este o operație delimitată peste identități exacte deținute de invocare. Nu poate reda POST, șterge o populație la nivelul clientului sau modifica verdictul original al testului.
 
-| Entry | Responsibility |
+| Intrare | Responsabilitate |
 |---|---|
-| [OwnedData](OwnedData.java) | Unique marker, dispatch/acknowledgement state and immutable ownership snapshot |
-| [CleanupSnapshot](CleanupSnapshot.java) | CLEAN, NOT_REQUIRED, UNCERTAIN or FAILED, committed counts and retained ownership |
-| [JdbcOwnedCleanup](JdbcOwnedCleanup.java) | Exact bound deletes, rollback and a separate committed readback |
-| [OriginalCleanupEvidence](OriginalCleanupEvidence.java) | Admit a failed real individual run using original XML, source/profile and unchanged HTML |
-| [OwnedDataReconciliation](OwnedDataReconciliation.java) | Explicit later read-only correlation, followed by scoped cleanup only when safe |
-| [ReconcileOwnedDataCommand](ReconcileOwnedDataCommand.java) | Separate private cleanup receipt; original FAIL remains unchanged |
+| [OwnedData](OwnedData.java) | Marcator unic, starea de expediere/acunoaștere și instantaneu de proprietate imuabil |
+| [CleanupSnapshot](CleanupSnapshot.java) | CLEAN, NOT_REQUIRED, UNCERTAIN sau FAILED, conte angajat și proprietate deținută |
+| [JdbcOwnedCleanup](JdbcOwnedCleanup.java) | Ștergere exactă a limitelor, răsturnare și o citire separată a datelor |
+| [OriginalCleanupEvidence](OriginalCleanupEvidence.java) | Admite o rulare individuală reală eșuată folosind XML-ul original, sursă/profil și HTML nemodificat |
+| [OwnedDataReconciliation](OwnedDataReconciliation.java) | Corelație explicită mai târziu, urmată de curățare cu scop limitat numai atunci când este sigur |
+| [ReconcileOwnedDataCommand](ReconcileOwnedDataCommand.java) | Chitanța de curățare privată separată; FAIL original rămâne neschimbat |
 
-## Safe disposition
+## Dispoziție sigură
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8}}}%%
 flowchart LR
-    subgraph Boundary["Owned cleanup"]
+    subgraph Boundary["Deținută de curățare"]
         direction TB
-        Ledger["Captured owned identity"] -->|terminal effects acknowledged| Delete["Scoped transactional deletion"]
-        Ledger -->|outcome still in flight| Uncertain["UNCERTAIN, preserve data"]
-        Delete -->|commit then another connection| Readback["Independent absence proof"]
-        Uncertain -->|explicit later observation, no POST| Reconcile["Original-failure reconciliation"]
-        Reconcile -->|exact terminal ownership established| Delete
+        Ledger["Identitatea deținută capturată"] -->|efecte terminale recunoscute| Delete["Ștergere tranzacțiilor în domeniul de aplicare"]
+        Ledger -->|rezultatul încă în zbor| Uncertain["UNCERTAIN, păstrează datele"]
+        Delete -->|comite o altă conexiune| Readback["Dovada absenței independente"]
+        Uncertain -->|observație explicită ulterioară, fără POST| Reconcile["Reconciliere între original și eșec"]
+        Reconcile -->|proprietate exactă terminal stabilit| Delete
     end
 ```
 
 <details>
-<summary><strong>Legend — cleanup and uncertainty</strong></summary>
+<summary><strong>Legendă — Curățare și incertitudine</strong></summary>
 
-- An acknowledgement and captured terminal effects allow exact cleanup. A timed-out POST can still commit later; absence at that instant is not successful cleanup.
-- The marker and IDs survive in the private receipt, including failure. Foreign markers, ambiguous populations and unrelated referenced data prevent deletion.
-- Explicit later reconciliation consumes a separate existing read bound. Its result supplements the original native FAIL and cannot become application PASS.
+- O confirmare și efecte terminale capturate permit curățenia exactă. Un POST temporizat poate încă comite mai târziu; absența în acel moment nu este curățare de succes.
+- Markerul și IDs supraviețuiesc în primirea privată, inclusiv eșec. Markeri străini, populații ambigue și date de referință nelegate previn ștergerea.
+- Reconcilierea explicită mai târziu consumă o limită de citire existentă separată. Rezultatul său completează FAIL originar și nu poate deveni aplicație PASS.
 
 </details>
 
 <details>
-<summary><strong>References — operations and verification</strong></summary>
+<summary><strong>Referințe — operațiuni și verificări</strong></summary>
 
-- [Cleanup contracts](../../../../../../test/java/atf/eventuate/tests/unit/live/cleanup/OwnedCleanupContractTest.java)
-- [Explicit setup/reconciliation](../../../../../../../../atf-setup/README_Eventuate.md)
-- [Publication boundary](../../../../../../../../docs/reporting/ATF_Publication_Gate.md)
+- [Contracte de curățare](../../../../../../test/java/atf/eventuate/tests/unit/live/cleanup/OwnedCleanupContractTest.java)
+- [Configurare explicită/reconciliere](../../../../../../../../atf-setup/README_Eventuate.md)
+- [Limitele de publicare](../../../../../../../../docs/reporting/ATF_Publication_Gate.md)
 
 </details>
 
-## Read the cleanup status
+## Citiți starea de curățare
 
-| Status | How to interpret it |
+| Stare | Cum să-l interpreteze |
 |---|---|
-| NOT_REQUIRED | No business mutation was attempted. |
-| CLEAN | Committed readback found zero remaining orders, customers and reservations in scope. |
-| UNCERTAIN | Dispatch, identity or terminal state remains ambiguous. Retain the data and original run for explicit reconciliation. |
-| FAILED | The cleanup or committed readback failed. Keep its failure alongside the original execution outcome. |
+| NOT_REQUIRED | Nu a fost încercată nicio mutație de afaceri. |
+| CLEAN | Readback-ul angajat a găsit zero comenzi rămase, clienți și rezerve în domeniul de aplicare. |
+| UNCERTAIN | Dispeceratul, identitatea sau starea terminală rămân ambigue. Păstrarea datelor și a alerga original pentru reconciliere explicită. |
+| FAILED | Curățarea sau recidiva comisă nu a reușit. Păstrați eșecul său alături de rezultatul execuției originale. |

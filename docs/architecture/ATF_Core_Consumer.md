@@ -1,22 +1,22 @@
-# Core consumption in J2
+# Consumul de bază în J2
 
-## At a glance
+## Pe scurt
 
-Core is a physical published dependency. J2 owns application requests and expectations; it does not rebuild Core source to satisfy its own bootstrap.
+Nucleul este o dependență fizică publicată. J2 deține cereri de aplicații și așteptări; nu reconstruiește sursa de bază pentru a-și satisface propria capcană.
 
-| Contract | Authority |
+| Contract | Autoritatea |
 |---|---|
-| Selected version and scopes | [Root POM](../../pom.xml) and published POMs |
-| Binary and source identity | [Provenance](../../lib/library-provenance.json) |
-| Consumer compatibility | Native library contract/integrity checks |
-| Public usage | [Core guide](../../lib/README.Core.md) |
+| Versiunea și domeniul de aplicare selectate | [Rădăcină POM](../../pom.xml) și publicat POMs |
+| Identitatea binară și sursă | [Dovedirea](../../lib/library-provenance.json) |
+| Compatibilitatea consumatorilor | Verificarea contractului/verificărilor de integritate ale bibliotecii native |
+| Utilizarea publică | [Ghid central](../../lib/README.Core.md) |
 
-## Configuration
+## Configurare
 
-Discovery checks the current directory and config/ while walking parents. The [project YAML](../../config/atf.yaml) is the maintained configuration; a root compatibility copy would make precedence ambiguous.
+Descoperirea verifică directorul curent și config / în timp ce părinții mers pe jos. [proiect YAML](../../config/atf.yaml) este configurația menținută; o copie de compatibilitate rădăcină ar face prioritate ambiguu.
 
-## Substitution policy
+## Politica de substituție
 
-Governance Kit selects Core C6. The qualified Console C3 and Mock M3 publications declare C5; the consumer admits only those exact C5-to-C6 tuples through the shared Maven compatibility rule.
+Kitul de guvernare selectează nucleul C6. Publicațiile calificate Consola C3 și Mock M3 declară C5; consumatorul admite doar acele tuple C5-C6 exacte prin regula comună de compatibilitate Maven.
 
-An arbitrary owner/version combination is rejected. Published POM bytes and original producer records remain unchanged; consumer acceptance is recorded separately.
+O combinație arbitrară de proprietar/versiune este respinsă. Publicat POM bytes și înregistrările originale ale producătorilor rămân neschimbate; acceptarea consumatorului este înregistrată separat.

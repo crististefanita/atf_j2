@@ -1,21 +1,21 @@
-# Evidence capture
+# Capturarea dovezilor
 
-## At a glance
+## Pe scurt
 
-Capture once at the execution boundary, before rendering. Keep the native outcome, original cause and observed provenance independently inspectable.
+Capturați o dată la limita de execuție, înainte de redare. Păstrați rezultatul nativ, cauza originală și proveniența observată independent inspectable.
 
-| Evidence | Required identity |
+| Dovezi | Identitatea necesară |
 |---|---|
-| HTTP | Request, response availability, attempt history and source |
-| Convergence | Expected order, bounded budget, ordered reads and terminal reason |
-| JDBC | Execution ID, typed binds, ordered columns/rows, completeness and cleanup state |
-| Kafka | Observer baseline, topic/partition/offset and correlated message/aggregate IDs |
+| HTTP | Cerere, disponibilitate răspuns, istoric încercare și sursă |
+| Convergență | Ordinea prevăzută, bugetul limitat, citire ordonată și motiv terminal |
+| JDBC | Executie ID, legaturi tastate, coloane/reverse comandate, stare de completari si curatare |
+| KafkaCity in Germany | Numărul de referință al observatorului, topic/partiție/offset și mesajul corelat/ IDs |
 
-## Publication
+## Publicarea
 
-- Scope observations to their actual invocation and phase.
-- Do not reread SQL or replay a request to fill a missing report body.
-- Preserve a final snapshot when execution fails; attach secondary collection/publication errors without replacing the original.
-- Keep MOCK ordinals distinct from broker offsets and fixture effects distinct from application persistence.
+- Observații privind domeniul de aplicare al invocării și etapei lor efective.
+- Nu recitiți SQL sau nu repetați o cerere de completare a unui organism de raportare lipsă.
+- Păstrați o imagine finală atunci când executarea nu reușește; atașați erorile secundare de colectare/publicare fără a înlocui originalul.
+- Păstrați ordonatoarele MOCK distincte de offset-uri broker și efecte de fixare distincte de persistența aplicației.
 
-[Eventuate report projection](../../atf-test-eventuate/src/main/java/atf/eventuate/reporting/README.md) owns the phase mapping. [Order convergence](../../atf-test-eventuate/src/main/java/atf/eventuate/await/README.md) owns the terminal snapshot, and [SQL](../../atf-sql/README.md) owns generic JDBC capture.
+[Proiecție de raport de eveniment](../../atf-test-eventuate/src/main/java/atf/eventuate/reporting/README.md) deține maparea de fază. [Convergență ordine](../../atf-test-eventuate/src/main/java/atf/eventuate/await/README.md) deține instantaneul terminal, iar [SQL](../../atf-sql/README.md) deține captura generică JDBC .

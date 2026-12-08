@@ -1,61 +1,61 @@
-# Physical host and Windows VM — remote laboratory
+# Gazda fizică și Windows VM
 
-## At a glance
+## Pe scurt
 
-The working model runs WSL2/Podman on physical Windows and the ATF client inside the VirtualBox guest. It avoids dependence on nested guest virtualization. These addresses describe the recorded lab; verify actual addresses before applying a profile.
+Modelul de lucru ruleaza WSL2/Podman pe fizic Windows si clientul ATF in interiorul VirtualBox oaspete. Evita dependenta de virtualizarea oaspete cuib. Aceste adrese descriu laboratorul inregistrat; verifica adresele reale inainte de a aplica un profil.
 
-| Surface | Endpoint and purpose |
+| Suprafață | Punct final și scop |
 |---|---|
-| Windows VM | 192.168.56.101; client, Java probes and PowerShell |
-| Physical host API | tcp://192.168.56.1:8888; provisioning and inspection |
-| Physical host Kafka | 192.168.56.1:19092; external metadata and messages |
-| Kafka host listener | 127.0.0.1:19092, bridged explicitly to the host-only address |
+| Windows VM | 192.168.56.101; client, sonde Java și PowerShell |
+| Gazda fizică API | tcp://192.168.56.1:8888; furnizarea și inspecția |
+| Gazda fizică Kafka | 192.168.56.1:19092; metadate externe și mesaje |
+| Gazda Kafka ascultător | 127.0.0.1:19092, conectat explicit la adresa numai gazda |
 
-## Physical host and guest routes
+## Gazda fizică și rutele de oaspeți
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8},"sequence":{"mirrorActors":false,"wrap":true}}}%%
 flowchart LR
-    subgraph Boundary["Physical host and guest VM"]
+    subgraph Boundary["Gazda fizică și oaspetele VM"]
         direction TB
-    VM["Windows VM client"] -->|Podman API :8888| API["Physical host API bridge"]
-    API -->|provision and inspect| Engine["WSL2 rootless Podman"]
-    Engine -->|owns container| Broker["Kafka broker"]
-    VM -->|Kafka :19092| KafkaRoute["Physical host Kafka bridge"]
-    KafkaRoute -->|forward to host localhost| Broker
+    VM["Client Windows VM"] -->|Podman API :8888| API["Gazda fizică Podul API"]
+    API -->|furnizarea și controlul| Engine["WSL2 fără rădăcină Podman"]
+    Engine -->|deține container| Broker["Broker Kafka"]
+    VM -->|Kafka:19092| KafkaRoute["Gazda fizică Pod Kafka"]
+    KafkaRoute -->|transmite gazda locală| Broker
     end
 ```
 
 <details>
-<summary><strong>Legend — two independent network paths</strong></summary>
+<summary><strong>Legendă — două căi de rețea independente</strong></summary>
 
-- The engine runs on physical Windows through WSL2. The guest uses a remote client; this route does not require nested WSL2 inside the VM.
-- API port 8888 handles provisioning/inspection. Kafka port 19092 carries external metadata and messages; configuring Kafka must preserve working API access.
-- Addresses and restrictions belong to the explicit profile and physical-host recipe. Guest connectivity does not certify host firewall ownership or restart persistence.
+- Motorul ruleaza pe Windows fizic prin WSL2. Oaspetele foloseste un client la distanta; aceasta ruta nu necesita WSL2 cu cuiburi in interiorul VM.
+- Portul API 8888 se ocupă de furnizarea/inspecția. Portul Kafka 19092 poartă metadate externe și mesaje; configurarea Kafka trebuie să păstreze accesul API de lucru.
+- Adresele și restricțiile aparțin profilului explicit și rețetei de gazdă fizică. Conectivitatea pentru clienți nu certifică proprietatea firewall-ului gazdă sau reporni persistența.
 
 </details>
 
 <details>
-<summary><strong>References — implementation and verification</strong></summary>
+<summary><strong>Referințe — punerea în aplicare și verificarea</strong></summary>
 
-- [Remote Podman profile](../config/remote-podman.json)
-- [Remote Kafka profile](../config/remote-kafka.json)
-- [Physical bridge](Configure-KafkaHostAccess.ps1)
-- [External Java probe](../scripts/Test-KafkaExternal.ps1)
+- [Profilul Podman la distanță](../config/remote-podman.json)
+- [Profilul Kafka la distanță](../config/remote-kafka.json)
+- [Podul fizic](Configure-KafkaHostAccess.ps1)
+- [Sondă externă Java](../scripts/Test-KafkaExternal.ps1)
 
 </details>
 
-## Setup order
+## Ordinea de configurare
 
-1. On physical Windows, verify WSL2 and the actual Linux distribution hosting the engine.
-2. In that distribution, verify rootless Podman and the API route from Windows.
-3. Keep the guest NAT adapter for internet; enable a separate VirtualBox host-only adapter.
-4. From the VM, run Setup-RemotePodman and its container probe.
-5. From the VM, start Kafka with the remote profile and verify internal delivery.
-6. On physical Windows, configure the owned Kafka bridge/firewall in an already elevated PowerShell session.
-7. From the VM, verify the external Java client and both complete remote Kafka rounds.
+1. Pe Windows fizic, verifica WSL2 și distribuția efectivă Linux găzduind motorul.
+2. În această distribuție, verificați fără rădăcină Podman și ruta API din Windows.
+3. Păstrați adaptorul NAT pentru internet; permiteți un adaptor separat VirtualBox pentru gazde.
+4. Din VM, executați Setup-RemotePodman și sonda sa container.
+5. De la VM, începe Kafka cu profilul de la distanță și verifica livrarea internă.
+6. Pe Windows-ul fizic, configurați podul Kafka/firewall-ul deținut într-o sesiune deja ridicată PowerShell .
+7. Din VM, verificați clientul Java extern și ambele runde complete Kafka la distanță.
 
-## Physical host preflight
+## Gazda fizică prezbiteră
 
 ~~~powershell
 wsl --status
@@ -63,13 +63,13 @@ wsl --list --verbose
 wsl --distribution '<actual-engine-distribution>' --exec podman info --format json
 ~~~
 
-Do not assume the distribution is Ubuntu: the remote API did not identify its name. The recorded engine was Linux amd64/rootless 5.7.0 and the guest client 5.8.3. The API service runs on Linux; a remote Windows client does not create it.
+Nu presupunem că distribuția este Ubuntu: telecomanda API nu a identificat numele său. Motorul înregistrat a fost Linux amd64/rootless 5.7.0 și clientul oaspete 5.8.3. Serviciul API rulează pe Linux; un client de la distanță Windows nu-l creează.
 
-Verify the guest address before limiting firewall rules. A host path or TMP directory from the VM does not automatically exist on physical Windows. Transfer sources or the explicit exported launcher yourself.
+Verificați adresa de oaspeți înainte de limitarea regulilor firewall. O cale gazdă sau directorul TMP din VM nu există automat pe fizic Windows. Surse de transfer sau lansator exportate explicit singur.
 
-## Guest commands before the bridge
+## Comenzile oaspeților înainte de pod
 
-From an owned TMP checkout:
+De la un checkout TMP deținut:
 
 ~~~powershell
 ./atf-setup/Setup-RemotePodman.ps1
@@ -78,11 +78,11 @@ From an owned TMP checkout:
 ./atf-setup/scripts/Export-KafkaHostAccess.ps1
 ~~~
 
-Start uses the Podman API and does not require the Kafka guest port. InternalOnly checks container CLI delivery and leaves external reachability unproven. The remote profile advertises 192.168.56.1:19092, rather than guest localhost.
+Start utilizează Podman API și nu necesită portul de oaspeți Kafka. InternalOnly verifică containerul CLI livrare și lasă accesibilitatea externă nedovedit. Profilul la distanță face publicitate 192.168.56.1:19092, mai degrabă decât gazdă locală invitat.
 
-## Configure Kafka access on physical Windows
+## Configurează accesul Kafka pe Windows-urile fizice
 
-Copy the Setup directory preserving structure, or transfer the exported standalone launcher. It includes verified sources/profile and does not download replacements. In PowerShell 7.4+ already opened as administrator on the physical host, choose one form:
+Copiați structura de conservare a dosarului de configurare sau transferați lansatorul independent exportat. Include surse/profil verificat și nu descarcă înlocuitori. În PowerShell 7.4+ deja deschis ca administrator pe gazda fizică, alegeți un formular:
 
 ~~~powershell
 ./atf-setup/prerequisites/Configure-KafkaHostAccess.ps1
@@ -90,17 +90,17 @@ Copy the Setup directory preserving structure, or transfer the exported standalo
 ./Run-KafkaHostAccess.ps1
 ~~~
 
-| Check | Required behavior |
+| Verificat | Comportament necesar |
 |---|---|
-| Preflight | Refuse guest execution, missing host address, foreign routes and conflicting listeners |
-| Bridge | Only 192.168.56.1:19092 to 127.0.0.1:19092 |
-| Firewall | Only TCP at local .1 from guest .101, with owner description |
-| Repeated execution | Reuse an identical owned route; refuse implicit replacement/adoption |
-| Receipt | TMP host-kafka-access.json and logs; host PASS does not certify guest metadata |
+| Prezbiterul | Refuză executarea de către oaspeți, adresa gazdă lipsă, rutele străine și ascultătorii conflictuali |
+| Pod | Numai 192.168.56.1:19092 la 127.0.0.1:19092 |
+| Firewall | Doar TCP la nivel local.1 de la oaspete.101, cu descriere de proprietar |
+| Execuție repetată | Reutilizați o rută deținută identică; refuzați înlocuirea/adoptarea implicită |
+| Chitanță | TMP host-kafka-access.json și jurnale; gazduieste PASS nu certifică metadatele oaspeților |
 
-Do not remove the existing Podman :8888 route while configuring Kafka. Provisioning depends on it. Access denied requires an elevated physical-host process; neither folder permissions nor guest control provides that elevation.
+Nu eliminați Podman existent:8888 ruta în timp ce configurarea Kafka. Furnizarea depinde de ea. Acces refuzat necesită un proces fizic-host ridicat; nici permisiuni dosar nici control oaspete oferă această elevație.
 
-## Final acceptance from the VM
+## Acceptarea finală de la VM
 
 ~~~powershell
 ./atf-setup/scripts/Test-KafkaExternal.ps1
@@ -108,17 +108,17 @@ Do not remove the existing Podman :8888 route while configuring Kafka. Provision
 ./atf-setup/tests/Test-RemoteKafkaE2e.ps1
 ~~~
 
-The Java probe verifies advertised metadata before creating a topic or publishing. Pinned client JARs come from the selected Kafka image and are hash-checked. Two full rounds require broker reuse, independent messages and matching producer/consumer positions.
+Sonda Java verifică metadatele publicitare înainte de a crea un subiect sau publicare. Clientul pinned JARs provine din imaginea Kafka selectată și sunt verificate hash. Două runde complete necesită reutilizarea brokerului, mesaje independente și poziții de producător/consumator corespunzătoare.
 
-## Diagnosis and remaining limits
+## Diagnosticul și limitele rămase
 
-| Observation | Next check |
+| Observare | Următoarea verificare |
 |---|---|
-| Guest WSL2 unavailable | Use the explicit remote route; verify the physical engine |
-| API TCP connects but resets | Check the Linux service and API forwarding destination |
-| Internal Kafka passes, external fails | Check physical localhost, portproxy, host-only IP and firewall |
-| Metadata advertises localhost | Refuse publication and repair the selected advertised listener |
-| Different existing route | Retain diagnostics; review ownership explicitly |
+| Invitat WSL2 indisponibil | Utilizați traseul de la distanță explicit; verificați motorul fizic |
+| API TCP conectează dar resetează | Verificați serviciul Linux și destinația de expediere API |
+| Pase interne Kafka, eșuează externe | Verificați localhost fizic, portproxy, numai gazda IP și firewall |
+| Metadata anunță localhost | Refuză publicarea și repararea ascultătorului anunțat selectat |
+| Diferite rute existente | Mentinerea diagnosticului; revizuirea in mod explicit a proprietatii |
 
-- The current API TCP route lacks TLS and authentication and is restricted by the lab operator. Guest connectivity is separate from verifying host firewall metadata and restart persistence.
-- The [transport criterion](../../docs/feedback/runtime/ATF_Setup_Feedback.md#setup-remote-transport-84) requires a reproducible authenticated replacement before expanding access. Keep working API access until the replacement is validated.
+- Operatorul limitează accesul la traseul TCP curent al API-ului, care funcționează fără TLS și autentificare. Conectivitatea din VM se verifică separat de metadatele firewallului gazdei și de persistența după repornire.
+- [Criteriul pentru transport](../../docs/feedback/runtime/ATF_Setup_Feedback.md#setup-remote-transport-84) cere o înlocuire reproductibilă și autentificată înaintea extinderii accesului. Păstrați accesul funcțional la API până la validarea traseului nou.

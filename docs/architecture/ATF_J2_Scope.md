@@ -1,25 +1,25 @@
-# J2 scope and ownership
+# Domeniul și responsabilitățile ATF J2
 
-## At a glance
+## Pe scurt
 
-J2 owns SQL, Validation, Setup, Eventuate and Tests as five local modules. Its source inventory is explicit; missing modules cannot silently reduce a required check.
+J2 detine SQL, Validare, Setare, Eventuate si Teste ca cinci module locale. Inventarul sursa este explicit; modulele lipsă nu pot reduce în tăcere o verificare necesară.
 
-| Surface | Owned here | Boundary |
+| Suprafață | Deținut aici. | Limite |
 |---|---|---|
-| Business | Eventuate expectations, correlation and adapters | Saga, deduplication and CQRS remain application behavior. |
-| JDBC | Generic reads and immutable captured values | Driver configuration and application schema belong to the consumer. |
-| Laboratory | Explicit owned scripts and profiles | Existing engine and foreign resources are preserved. |
-| Governance | Local wrappers, fixtures and required rule selection | Shared algorithms come from the physical Governance Kit JAR. |
+| Afaceri | Evenimentul așteptărilor, corelații și adaptoare | Saga, deducția și CQRS rămân comportamentele aplicaționale. |
+| JDBC | Citiri generice și valori captate imuabile | Configurarea șoferului și schema de aplicare aparțin consumatorului. |
+| Laborator | Scenarii și profiluri de proprietate explicite | Motorul existent și resursele externe sunt conservate. |
+| Guvernanță | Ambalaje locale, dispozitive de fixare și selectarea regulii necesare | Algoritmii partajați provin din Kitul de Guvernanță fizică JAR. |
 
-## External platform
+## Platforma externă
 
-[lib](../../lib/README.md) owns the current physical pairs and [provenance](../../lib/library-provenance.json). Core, Reporting, Console, Mock, Test Kit and Governance Kit source/native tests remain at their producer.
+[lib](../../lib/README.md) deține perechile fizice actuale și [Origine](../../lib/library-provenance.json). Core, Reporting, Console, Mock, Test Kit și testul de conducere Kit sursă/anativ la producătorul lor.
 
-## Evidence limits
+## Limitele probelor
 
-- MOCK qualifies transport and contract behavior, rather than broker processing.
-- H2 qualifies the embedded witness and transactions, rather than the application schema or deduplication.
-- Synthetic Kafka/MySQL probes qualify their selected infrastructure path; application acceptance requires the actual service/CDC scenario.
-- A declared or compiled LIVE suite does not establish a successful E2E run.
+- MOCK califică transportul și comportamentul contractual, mai degrabă decât procesarea broker.
+- H2 califică martorul încorporat și tranzacțiile, mai degrabă decât schema de aplicare sau deduplicare.
+- Sondele sintetice Kafka/MySQL se califică pentru calea lor de infrastructură selectată; acceptarea aplicației necesită scenariul real al serviciului/CDC .
+- O suită LIVE declarat sau compilat nu stabilește o rulare E2E de succes.
 
-[Open application criteria](../feedback/runtime/ATF_Eventuate_Feedback.md) name the missing proof. [Build safety](../execution/ATF_Build_And_Execution_Safety.md) governs execution.
+[Criterii de aplicare deschise](../feedback/runtime/ATF_Eventuate_Feedback.md) numeste dovada lipsa. [Construiește siguranță](../execution/ATF_Build_And_Execution_Safety.md) guverneaza executia.

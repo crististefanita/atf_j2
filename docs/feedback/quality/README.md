@@ -1,7 +1,7 @@
-# Quality improvement owners
+# Proprietari de îmbunătățire a calității
 
-## At a glance
+## Pe scurt
 
-[Documentation and provenance](ATF_Documentation_Feedback.md) tracks remaining historical evidence gaps. Current style, layout and factual contracts belong to [governance](../../governance/README.md).
+[Documentație și proveniență](ATF_Documentation_Feedback.md) piese rămase goluri dovezi istorice. Stilul curent, aspect și contracte factuale aparțin [guvernanță](../../governance/README.md).
 
-[Priority registry](../README.md) · [Documentation practices](../../governance/practices/README_Atf_DocumentationBestPractices.md)
+[Registrul prioritar](../README.md) · [Practici de documentare](../../governance/practices/README_Atf_DocumentationBestPractices.md)

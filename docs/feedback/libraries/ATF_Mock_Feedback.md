@@ -1,14 +1,14 @@
-# Mock — library acceptance handoff
+# Mock
 
-## At a glance
+## Pe scurt
 
-Shared Mock implementation/native tests belong to J0. [Published usage](../../../lib/README.Mock.md) retains strict JSON fixtures and exact numeric matching. J2 keeps business transport expectations and artifact adoption.
+Implementarea Mock partajate / teste native aparțin J0. [Utilizare publicată](../../../lib/README.Mock.md) păstrează dispozitive de fixare stricte JSON și potrivire numerică exactă. J2 păstrează așteptările de transport de afaceri și adoptarea artefact.
 
 ## MOCK-FAULT-SCRIPT-111
 
-**Priority: 78/100. Owner: J0 generic mechanism; J2 domain fixtures.** Finite transport-script extraction is still a proposal. TerminalFailureFixtures and ConvergenceFailureFixtures retain their Eventuate acceptance responsibilities.
+**Prioritate: 78/100. Proprietar: J0 mecanism generic; J2 domenii de echipamente.** Finite transport-script de extracție este încă o propunere. TerminalFailureFixtures și ConvergenceFailureFixtures păstrează responsabilitățile lor de acceptare Eventuat.
 
-- Any generic primitive must preserve both consumer matrices on the physical JAR.
-- Do not move saga, OrderContract or SQL expectations into Mock.
-- Prove exhausted/missing route, wrong identity, ordering and publication failure before replacing fixtures.
-- Offline transport evidence is separate from broker acceptance.
+- Orice primitiv generic trebuie să păstreze ambele matrice de consum pe JARfizic.
+- Nu mutați saga, OrderContract sau SQL așteptări în Mock.
+- Dovedește că ruta epuizat/lipsit, identitatea greșită, comanda și publicarea nu au reușit înainte de a înlocui corpurile.
+- Dovezile de transport offline sunt separate de acceptarea brokerilor.

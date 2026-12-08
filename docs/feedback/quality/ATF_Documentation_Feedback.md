@@ -1,35 +1,35 @@
-# Documentation — evidence still missing
+# Documentare
 
-## At a glance
+## Pe scurt
 
-Current ownership, thematic navigation, English style, relocated configuration/provenance and version/module facts are executable consumer contracts. Shared Markdown rules run through Governance Kit. Stable decisions belong in [governance](../../governance/ATF_Governance_Library.md), rather than completed TODOs.
+Proprietatea actuală, navigarea tematică, stilul englezesc, configurarea/revendicarea/revendicarea și versiunea/modulul faptele sunt contracte executabile de consum. Regulile de Markdown partajate sunt gestionate prin intermediul Kitului de Guvernanță. Deciziile stabile aparțin în [guvernanță](../../governance/ATF_Governance_Library.md), mai degrabă decât completat TODOs.
 
 <a id="j2-gov-provenance"></a>
 
 ## J2-GOV-PROVENANCE
 
-**Priority: 75/100. Owner: historical import evidence.** The original manifest identifies 170 source hashes. A prior reconstruction found 168 exact original source bytes; AuditedAssertions.java and AuditedAssertionsTest.java still require their exact historical source.
+** Prioritate: 75/100. Proprietar: istoric de import dovezi.** Manifestul original identifică 170 Hașișuri de surse. O reconstrucție anterioară găsită 168 octeți sursă originali exacti; AuditedAssertions.java și AuditedAssertionsTest.java încă necesită sursa lor istorică exactă.
 
-The unchanged [historical manifest](../../../config/provenance/platform-provenance.json) is now separate from [current binary identity](../../../lib/library-provenance.json). Current sources are not expected to remain frozen at a pre-library snapshot. Checking archive identity does not establish possession of all 170 historical source objects.
+[manifest istoric](../../../config/provenance/platform-provenance.json) nemodificat este acum separat de [identitatea binară curentă](../../../lib/library-provenance.json). Sursele actuale nu sunt de așteptat să rămână înghețat la o instantaneu pre-librar. Verificarea identității arhivei nu stabilește posesia tuturor obiectelor sursă istorică 170 .
 
 **Closure**
 
-- Locate an immutable original snapshot and verify each recorded source byte, including the two missing objects.
-- Preserve base/hash identity and distinguish unavailable proof from mismatch.
-- Do not replace historical expected hashes with current source or claim closure from the manifest checksum alone.
+- Localizați o imagine originală imuabilă și verificați fiecare octet sursă înregistrat, inclusiv cele două obiecte lipsă.
+- Păstrați baza/identitatea hash și distingeți dovada indisponibilă de neconcordanță.
+- Nu înlocuiți hașișurile istorice preconizate cu sursa curentă sau închiderea cererii numai din cadrul controlului manifest.
 
-## Review limits
+## Limite de revizuire
 
-Use the [documentation review contract](../../governance/practices/README_Atf_DocumentationBestPractices.md#review) for structural and semantic checks. The criteria on this page track the remaining evidence gaps.
+Utilizați [contract de revizuire a documentației](../../governance/practices/README_Atf_DocumentationBestPractices.md#review) pentru verificări structurale și semantice. Criteriile de pe această pagină urmăriți lacunele de probe rămase.
 
 ## J2-REVIEW-COVERAGE-126
 
-**Priority: 65/100. Owner: J2 captured-evidence consumer.**
+**Prioritate: 65/100. Proprietar: J2 consumator de probe capturate.**
 
-The [review package](../../../atf-test-eventuate/src/main/java/atf/eventuate/review/README.md) admits captured API, convergence, message and suite selections through independent profiles and original XML. SQL and LIVE bundles remain outside the pilot. The [LIVE publication gate](../../reporting/ATF_Publication_Gate.md) supplies independent application and artifact profiles.
+[pachet de revizuire](../../../atf-test-eventuate/src/main/java/atf/eventuate/review/README.md) admite că a capturat API, convergență, mesaj și suite selecții prin profiluri independente și XMLoriginale. SQL și pachete LIVE rămân în afara pilotului. [Poarta de publicare LIVE](../../reporting/ATF_Publication_Gate.md) furnizează aplicații independente și profiluri de artefact.
 
-- Extend admission only when an original selected SQL/LIVE bundle has a case-owned profile, exact native identities and negative mutations.
-- Prove unchanged source/runtime/evidence parity, original FAIL preservation and changed-input refusal for every added case.
-- Keep concurrent resume and crash-before-result recovery outside any exactly-once claim unless a durable atomic protocol is implemented and tested. The existing verifier remains read-only.
+- Extindeți admiterea numai atunci când un pachet original selectat SQL/LIVE are un profil de proprietate caz, identități native exacte și mutații negative.
+- Dovediți că sursa/pararitatea de funcționare/de probă, conservarea originală a FAIL și refuzul de introducere a modificărilor pentru fiecare caz adăugat.
+- Păstrați CV-ul concomitent și recuperarea înainte de accident-rezultate în afara oricărei aserțiuni exact-o dată, cu excepția cazului în care un protocol atomic durabil este implementat și testat. Verificatorul existent rămâne doar citit.
 
-**Closure:** each added case passes original Extent/fallback parity and independent refusal probes without rerunning business operations. Application saga acceptance still requires its own live execution.
+**Closure:** fiecare caz adăugat trece original Extent / Fallback paritate și sonde independente de refuz fără reluarea operațiunilor comerciale. Acceptarea aplicației saga necesită încă propria execuție în direct.

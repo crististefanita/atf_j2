@@ -1,18 +1,18 @@
-# Test-change controls
+# Controalele privind schimbarea de încercare
 
-## At a glance
+## Pe scurt
 
-Exact-path controls relate protected changes to a real immutable Git base, expiry, reason and a reproducible command. A command in a control is a proposed proof, rather than a passing execution receipt.
+Controalele exacte ale traseului se referă la modificări protejate la o bază Git reală imuabilă, expirare, motiv și o comandă reproductibilă. O comandă într-un control este o dovadă propusă, mai degrabă decât o chitanță de execuție trecătoare.
 
-## Current controls
+## Controale curente
 
-- Active work belongs to its [owner feedback](../feedback/quality/ATF_Documentation_Feedback.md).
-- After successful verification, move the same control here as VERIFIED.
-- Remove it only when the reviewed diff no longer contains those paths.
-- Renames need both exact paths; deletion requires explicit allowDelete.
+- Activitatea activa apartine [feedbackul proprietarului](../feedback/quality/ATF_Documentation_Feedback.md)sale.
+- După verificare cu succes, mutați același control aici ca VERIFIED.
+- Scoateți-l numai atunci când diff revizuit nu mai conține aceste căi.
+- Redenumirile au nevoie de ambele căi exacte; ștergerea necesită allowDeleteexplicit.
 
 <details>
-<summary>Verified control — J2 documentation, diagrams and local evidence review</summary>
+<summary>Control verificat — Documentația J2, diagramele și revizuirea dovezilor locale</summary>
 
 ```yaml
 testChanges:
@@ -20,7 +20,7 @@ testChanges:
     status: VERIFIED
     base: e3d86772ed20838a3ac42eba15fc29df822897cf
     expires: 2027-01-06
-    reason: Align binary deployment and documentation, then strengthen source-backed diagrams, legends and emulator-free native policy without changing module count.
+    reason: Alinierea implementării binare și documentarea, apoi consolidarea diagramelor bazate pe sursă, legende și politica nativă fără emulator fără schimbarea numărului de module.
     proof: mvn -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest -Dsurefire.failIfNoSpecifiedTests=false test
     allowDelete: true
     paths:
@@ -84,7 +84,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Verified control — Eventuate readiness, cleanup and evidence publication</summary>
+<summary>Control verificat — disponibilitatea, curățarea și publicarea probelor</summary>
 
 ```yaml
 testChanges:
@@ -92,7 +92,7 @@ testChanges:
     status: VERIFIED
     base: e3d86772ed20838a3ac42eba15fc29df822897cf
     expires: 2027-01-06
-    reason: Prevent business mutations before readiness, qualify owned cleanup and correlate original native results with independently audited report artifacts.
+    reason: Prevenirea mutațiilor de afaceri înainte de pregătire, calificare de curățare deținute și corelarea rezultatelor native originale cu rapoarte auditate independent artefacte.
     proof: mvn -B -ntp -pl atf-test-eventuate,atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest,LiveReadinessContractTest,OwnedCleanupContractTest,MysqlAccessContractTest,KafkaCorrelationContractTest,PublicationGateContractTest -Dsurefire.failIfNoSpecifiedTests=false test
     allowDelete: false
     paths:
@@ -114,8 +114,8 @@ testChanges:
 
 </details>
 
-## Historical controls
+## Controale istorice
 
-[Original historical YAML](../../config/provenance/test-change-controls.yaml) preserves original IDs, bases, reasons and expiry without rebasing them to this deployment. Historical ineligible records are not current authorization. The current [manifest](../../lib/library-provenance.json) records archive identity.
+[Original istoric YAML](../../config/provenance/test-change-controls.yaml) păstrează IDsoriginal, baze, motive și de expirare fără a le rebasing la această desfășurare. Înregistrările istorice neeligibile nu sunt autorizație curentă. Actuala identitate a arhivei [manifest](../../lib/library-provenance.json) înregistrează.
 
-[Native policy](../../atf-tests/README.md#test-change-control) · [Workspace rules](../execution/ATF_Workspace_Rules.md)
+[Politica nativă](../../atf-tests/README.md#test-change-control) · [Regulile spațiului de lucru](../execution/ATF_Workspace_Rules.md)

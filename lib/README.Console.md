@@ -1,12 +1,12 @@
-# Console — execution diagnostics
+# Diagnosticare de execuție
 
-## At a glance
+## Pe scurt
 
-`atf-console` projects ATF events to stdout/stderr: lifecycle events, durations, and configurable details. It is useful for monitoring a Maven or IntelliJ run; the HTML artifact is produced by [Reporting](README.Reporting.md).
+`atf-console` proiecte ATF evenimente pentru a stdout / stderr: evenimente pe ciclu de viață, durate, și detalii configurabile. Este util pentru monitorizarea unui Maven sau IntelliJ run; artefactul HTML este produs de [Raportare](README.Reporting.md).
 
-## Minimal example
+## Exemplu minim
 
-Snippet inside a method; the policy is explicit, and the stream remains in the adapter:
+Fragment în interiorul unei metode; politica este explicită, iar fluxul rămâne în adaptor:
 
 ```java
 import atf.console.AtfConsoleReporter;
@@ -17,7 +17,7 @@ var console = AtfConsoleReporter.configuredStdout(
 console.info("Catalogul de scenarii a fost încărcat");
 ```
 
-`configuredStdout()` reads `atf.report.config` → `ATF_REPORT_CONFIG` → `atf.yaml/yml`; the options are:
+`configuredStdout()` citește `atf.report.config` → `ATF_REPORT_CONFIG` → `atf.yaml/yml`; opțiunile sunt:
 
 ```yaml
 reporting:
@@ -26,27 +26,27 @@ reporting:
     detailsEnabled: false
 ```
 
-## Integration and options
+## Integrarea și opțiunile
 
-| Intent | Choice |
+| Intenție | Alegerea |
 |---|---|
-| Message independent of details | `info(...)` |
-| Typed events with lifecycle and duration | `publish(AtfConsoleEvent)` through the Core `AtfConsoleSink` port |
-| Console fully disabled | `enabled: false` or `ConsoleSettings.disabled()` |
-| Final report path in the console | Constructor with `reportPathEnabled: true` and the `REPORT_PUBLISHED` event |
-| Per-class JUnit policy | JUnit Console adapter and Test Kit annotations; declare Kit explicitly |
+| Mesaj independent de detalii | `info(...)` |
+| Evenimente de tip cu ciclu de viață și durată | `publish(AtfConsoleEvent)` prin portul `AtfConsoleSink` de bază |
+| Consola complet dezactivată | `enabled: false` sau `ConsoleSettings.disabled()` |
+| Calea de raportare finală în consolă | Constructor cu `reportPathEnabled: true` și evenimentul `REPORT_PUBLISHED` |
+| Politica JUnit per clasă | Adaptor JUnit Console și adnotări pentru Kitul de Test; declarați în mod explicit Kitul |
 
-The path requires opt-in, an enabled console, and an event with a confirmed artifact; `detailsEnabled` controls details only.
+Calea necesită opt-in, o consolă activată și un eveniment cu un artefact confirmat; `detailsEnabled` controlează doar detaliile.
 
-Console depends on Core; Kit is optional for JUnit integration. The projection is diagnostic: the comparison and verdict belong to the test.
+Consola depinde de Core; Kit este opțional pentru integrarea JUnit . Proiecția este diagnostic: compararea și verdictul aparțin testului.
 
-Console reuses Core discovery for `atf.yaml/yml`, including `config/atf.yaml/yml`, while explicit property/environment paths retain priority.
+Console refolosiri Descoperirea miezului pentru `atf.yaml/yml`, inclusiv `config/atf.yaml/yml`, în timp ce proprietatea explicită / căile de mediu păstrează prioritate.
 
 ---
 
-Record Console findings against its Maven coordinate, version, and JAR/POM hashes. Keep consumer-adapter findings with the affected J1 module.
+Înregistrați rezultatele Consola împotriva coordonatei Maven, versiune, și JAR/POM hashes. Păstrați constatările consumatorilor-adapter cu modulul J1 afectat.
 
 <a id="shared-library-source"></a>
 
-> **Library source:** [Console · ATF J0](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Console.md).
-> This project’s POM, provenance and tests define the consumed version and local acceptance.
+> **Bibliografie sursă:** [Consolă · ATF J0](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Console.md).
+> Acest proiect POM, proveniență și teste definesc versiunea consumată și acceptarea locală.

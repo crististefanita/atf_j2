@@ -1,28 +1,28 @@
-# Eventuate publication qualification
+# Calificarea publicării pentru Eventuate
 
-## At a glance
+## Pe scurt
 
-This package qualifies original Surefire XML, captured facts and HTML after execution. J2 owns application expectations and qualification. J0 owns Extent and fallback rendering.
+Acest pachet califică original Surefire XML, fapte capturate și HTML după execuție. J2 deține așteptările și calificarea aplicației. J0 deține randare de grad și de rezervă.
 
-| Entry | Responsibility |
+| Intrare | Responsabilitate |
 |---|---|
-| [RunIdentity](RunIdentity.java) | Nonsecret pre-dispatch UUID, revision, dirty-source seal, selection, profile and renderer |
-| [RunAudit](RunAudit.java) | Private captured-facts sidecar written only after report close |
-| [PublicationGate](PublicationGate.java) | Native XML, identity, independent report profile and disclosure checks |
-| [LivePublicationFacts](LivePublicationFacts.java) | Independent HTTP, customer/order Kafka, SQL and cleanup correlation |
-| [PublicDossier](PublicDossier.java) | Whitelisted receipt, unchanged qualified HTML, input recheck and copy readback |
+| [RunIdentity](RunIdentity.java) | Pre-expediere nesecretă UUID, revizie, sigiliu de sursă murdară, selecție, profil și randator |
+| [RunAudit](RunAudit.java) | Atașat privat de fapte capturate scris numai după ce raportul s-a încheiat |
+| [PublicationGate](PublicationGate.java) | XMLnativ, identitatea, profilul de raport independent și verificarea informațiilor |
+| [LivePublicationFacts](LivePublicationFacts.java) | Independent HTTP, client / ordin Kafka, SQL și corelarea de curățare |
+| [PublicDossier](PublicDossier.java) | Chitanță Whitelisted, HTMLnecalificat, reverificat de intrare și copiere |
 
-## Diagnose a refusal
+## Să-i dea un refuz
 
-| What the gate observes | Meaning for review |
+| Ce vede poarta | Adică pentru revizuire |
 |---|---|
-| Original native FAIL and a conformant failure report | Native FAIL remains visible. Report audit can pass, and publication stays BLOCKED. |
-| Valid run identity, unready lab and zero business dispatches | Application NOT_RUN. Retain the original execution result and readiness evidence. |
-| Fixture or synthetic infrastructure evidence presented as LIVE | Application evidence is insufficient. Real correlations must come from the selected invocation. |
-| READY with unchanged qualified inputs | PublicDossier copies only original report.html and the whitelist receipt, then reads them back. |
+| Original nativ FAIL și un raport de eșec conform | Audit Native FAIL rămâne vizibil. Auditul de raport poate trece, iar publicarea rămâne BLOCKED. |
+| Identitatea de funcționare valabilă, laboratorul neadecvat și dispeceratul de afaceri zero | Aplicație NOT_RUN. Menținerea rezultatului original al execuției și dovezi de pregătire. |
+| Dovezi privind infrastructura de fixare sau sintetică prezentate ca LIVE | Dovezile de aplicare sunt insuficiente. Corelațiile reale trebuie să provină din invocarea selectată. |
+| READY cu intrări calificate nemodificate | PublicDossier copiază doar report.html original și chitanța lista albă, apoi le citește înapoi. |
 
-Keep original XML, captured facts, environment properties and logs in the private run directory.
+Păstrați original XML, fapte capturate, proprietăți de mediu și jurnale în directorul privat run.
 
-## Ownership and use
+## Proprietate și utilizare
 
-The [test-side command](../../../../../test/java/atf/eventuate/tests/support/publication/EventuatePublicationCommand.java) owns case identities and business expectations. [Publication contracts](../../../../../test/java/atf/eventuate/tests/unit/publication/PublicationGateContractTest.java) check refusal controls. The [operator protocol](../../../../../../../docs/reporting/ATF_Publication_Gate.md) shows the native-to-public evidence flow.
+[comanda de încercare](../../../../../test/java/atf/eventuate/tests/support/publication/EventuatePublicationCommand.java) deține identități de caz și așteptări de afaceri. [Contracte de publicare](../../../../../test/java/atf/eventuate/tests/unit/publication/PublicationGateContractTest.java) control de refuz al controlului. [protocolul operatorului](../../../../../../../docs/reporting/ATF_Publication_Gate.md) arată fluxul de dovezi nativ-public.

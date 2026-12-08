@@ -1,31 +1,31 @@
-# J2 local LangGraph pilot
+# Pilotul local LangGraph pentru J2
 
-## At a glance
+## Pe scurt
 
-Use the local pilot to review a captured Eventuate MOCK run. It retrieves source citations, saves a checkpoint and resumes a read-only native evidence check in a new process.
+Pilotul verifică o execuție Eventuate MOCK deja capturată. Extrage citări din sursă, salvează un checkpoint și reia într-un proces nou verificarea nativă, numai în citire, a dovezilor.
 
-| Owner | Responsibility |
+| Componentă | Responsabilitate |
 |---|---|
-| [pilot.mjs](pilot.mjs) | Graph boundary, checkpoint admission and human-review/refusal disposition |
-| [review-inputs.mjs](review-inputs.mjs) | Immutable bound records and input identity |
-| [source-context.mjs](source-context.mjs) | Authored-content snapshot and exact curated UTF-8 citations |
-| [native-review.mjs](native-review.mjs) | Explicit J2 classpath and read-only native command |
-| [pilot.test.mjs](pilot.test.mjs) | Controlled protocol tests and opt-in qualification with original evidence |
+| [pilot.mjs](pilot.mjs) | Limitele grafului, admiterea checkpointului și trimiterea la revizuire umană sau refuz |
+| [review-inputs.mjs](review-inputs.mjs) | Înregistrările imuabile asociate execuției și identitatea intrărilor |
+| [source-context.mjs](source-context.mjs) | Captura surselor redactate și citările UTF-8 exacte din documentele selectate |
+| [native-review.mjs](native-review.mjs) | Classpath-ul J2 explicit și comanda nativă numai în citire |
+| [pilot.test.mjs](pilot.test.mjs) | Testele controlate de protocol și calificarea activată explicit, cu dovezi originale |
 
-## Source context and evidence binding
+## Contextul sursei și asocierea dovezilor
 
-| Boundary | What the pilot does |
+| Limită | Ce face pilotul |
 |---|---|
-| [Context policy](../../../../config/review-policy.json) | Selects three owner documents and four captured MOCK case IDs. |
-| [Citation retrieval](source-context.mjs) | Uses the first local match of a query term, or the document start if there is no match. Returns bounded excerpts with line ranges and hashes. |
-| [Checkpoint identity](pilot.mjs) | Binds authored input bytes and Git identity, policy/query, original evidence and the prepared verifier. |
-| [Native verification](native-review.mjs) | Runs the captured-evidence reader with an explicit classpath and checks its scoped result against the process exit. |
+| [Politica de context](../../../../config/review-policy.json) | Selectează trei documente de referință și patru identificatori ai cazurilor MOCK capturate. |
+| [Extragerea citărilor](source-context.mjs) | Folosește prima potrivire locală a unui termen din interogare sau începutul documentului dacă lipsește potrivirea. Returnează fragmente delimitate, cu intervale de linii și hash-uri. |
+| [Identitatea checkpointului](pilot.mjs) | Leagă octeții intrărilor redactate, identitatea Git, politica și interogarea, dovezile originale și verificatorul pregătit. |
+| [Verificarea nativă](native-review.mjs) | Rulează cititorul dovezilor capturate cu un classpath explicit și compară rezultatul delimitat cu codul de ieșire al procesului. |
 
-Authored files outside the citation policy still contribute to source identity. The [review diagram](../../../../docs/governance/ATF_Evidence_Review.md#local-langgraph-review-boundary) shows how the checkpoint uses that identity on resume.
+Fișierele sursă care nu sunt citate contribuie și ele la identitatea sursei. [Diagrama revizuirii](../../../../docs/governance/ATF_Evidence_Review.md#local-langgraph-review-boundary) arată cum se folosește această identitate la reluarea din checkpoint.
 
-## Prepare outside the checkout
+## Pregătirea în afara checkoutului
 
-Use a Node/npm toolchain and Java 21. Qualification uses Node 24.22.3 and the exact LangGraph 1.7.7 lockfile. Install dependencies only in a fresh external runtime; Maven does not install Node packages.
+Folosiți Node, npm și Java 21. Calificarea folosește Node 24.22.3 și fișierul de blocare exact pentru LangGraph 1.7.7. Instalați dependențele Node într-un runtime extern nou, separat de ciclul Maven.
 
 ~~~powershell
 $runtime = Join-Path $env:TEMP 'j2-review-<unique>'
@@ -35,28 +35,28 @@ npm ci --prefix $runtime --ignore-scripts --no-audit --no-fund
 node --test --test-reporter=spec "$runtime/pilot.test.mjs"
 ~~~
 
-Replace the placeholder with a new identifier. A toolchain exposing npm as a JavaScript entry point may invoke npm-cli.js through Node instead of a global npm command.
+Înlocuiți substituentul cu un identificator nou. Dacă distribuția expune npm ca punct de intrare JavaScript, puteți apela npm-cli.js prin Node.
 
-## Prepare original evidence
+## Pregătirea dovezilor originale
 
-| Prepare | From |
+| Intrare | Proveniență și pregătire |
 |---|---|
-| Original HTML and Surefire XML | One deterministic component or suite run in an owned TMP checkout |
-| External evidence directory and bundle.json | Copy the original bytes and record relative names and SHA-256 hashes |
-| Selection | Case api, convergence, message or suite. Renderer EXTENT or FALLBACK. Include the intended probe. |
-| External classpath file | Complete surefire.test.class.path property from the module's original XML |
+| HTML original și XML Surefire | O singură execuție de componentă deterministă sau de suită într-un checkout dedicat în TMP |
+| Director extern de dovezi și bundle.json | Copiați octeții originali și consemnați căile relative și hash-urile SHA-256. |
+| Selecție | Cazul api, convergence, message sau suite. Motorul EXTENT sau FALLBACK. Includeți proba intenționată. |
+| Fișierul classpath extern | Valoarea completă a proprietății surefire.test.class.path din XML-ul original al modulului |
 
 <details>
-<summary><strong>Classpath and scope</strong></summary>
+<summary><strong>Classpath și domeniu</strong></summary>
 
-The adapter removes one trailing Surefire separator and rejects empty interior entries. Supply the actual classpath including the compiled test adapter. A wildcard or implicit current-directory entry changes the admission boundary.
+Adaptorul elimină un separator final Surefire și refuză intrările interioare goale. Furnizați classpath-ul efectiv, cu adaptorul de test compilat. O intrare wildcard sau directorul curent implicit schimbă limita de admitere.
 
-Unsupported selectors and probes are refused. Native SQL and LIVE admission have separate verification paths.
+Verificatorul refuză selectorii și probele pe care nu le acceptă. Admiterea SQL nativă și LIVE are trasee de verificare separate.
 
 </details>
 
 <details>
-<summary><strong>Bundle format — one original selected run</strong></summary>
+<summary><strong>Formatul pachetului — o singură execuție originală selectată</strong></summary>
 
 ~~~json
 {
@@ -69,41 +69,41 @@ Unsupported selectors and probes are refused. Native SQL and LIVE admission have
 
 </details>
 
-## Pause and resume
+## Pauză și reluare
 
-Use explicit paths to the prepared Java runtime, classpath, evidence and checkpoint. The checkpoint must stay outside the source checkout, evidence and runtime directories.
+Furnizați căi explicite pentru runtime-ul Java pregătit, classpath, dovezi și checkpoint. Păstrați checkpointul în afara checkoutului sursei și a directoarelor de dovezi și runtime.
 
 ~~~powershell
 node "$runtime/pilot.mjs" pause --root '<owned-checkout>' --runtime '<java-executable>' --classpath '<classpath-file>' --evidence '<original-bundle-directory>' --checkpoint '<external-checkpoint.json>' --query 'Eventuate native evidence'
 node "$runtime/pilot.mjs" resume --root '<owned-checkout>' --runtime '<java-executable>' --classpath '<classpath-file>' --evidence '<original-bundle-directory>' --checkpoint '<external-checkpoint.json>' --query 'Eventuate native evidence'
 ~~~
 
-| Observation | Meaning |
+| Observație | Semnificație |
 |---|---|
-| PAUSED | Original citations and the complete selected input binding were saved before native verification |
-| HUMAN_REVIEW | The captured native outcome and independent artifact profile agree for the declared case/probe |
-| NATIVE_REFUSAL | The native verifier refused the captured bundle; the graph retains that refusal |
-| Process error | Input, checkpoint, runtime or publication failed; no completed acceptance is claimed |
+| PAUSED | Citările originale și identitatea completă a intrărilor selectate au fost salvate înainte de verificarea nativă. |
+| HUMAN_REVIEW | Rezultatul nativ capturat și profilul independent al artefactului concordă pentru cazul și proba declarate. |
+| NATIVE_REFUSAL | Verificatorul nativ a refuzat pachetul capturat, iar graful păstrează refuzul. |
+| Eroare de proces | A eșuat intrarea, checkpointul, runtime-ul sau publicarea, iar acceptarea rămâne nefinalizată. |
 
-Changed inputs fail before native verification or retained-result reuse. The [checkpoint contract](../../../../docs/governance/ATF_Evidence_Review.md#captured-evidence-adapter-contract) covers the exact binding and recovery limits.
+Intrările modificate sunt respinse înainte de verificarea nativă sau de reutilizarea rezultatului păstrat. [Contractul checkpointului](../../../../docs/governance/ATF_Evidence_Review.md#captured-evidence-adapter-contract) definește asocierea exactă și limitele de recuperare.
 
 <a id="native-qualification"></a>
 
-## Native qualification
+## Calificarea nativă
 
-Supply an external ATF_PILOT_NATIVE_CASE descriptor and require zero skips. With no descriptor, the final test skips native qualification and the controlled protocol tests still run.
+Furnizați descriptorul extern ATF_PILOT_NATIVE_CASE și cereți zero cazuri omise. În lipsa descriptorului, testul final omite calificarea nativă, iar testele controlate de protocol rulează în continuare.
 
-| Qualification control | Required proof |
+| Control de calificare | Dovadă necesară |
 |---|---|
-| Original PASS and intended native FAIL | Independent profiles agree with both original outcomes. The intended FAIL remains visible in nativeFailures. |
-| Refused or changed evidence | Verification rejects it and preserves the refusal. |
-| New process and repeated serial resume | The checkpoint resumes the same bound inputs and reuses the completed result. |
+| PASS original și FAIL nativ intenționat | Profilurile independente concordă cu ambele rezultate originale. FAIL-ul intenționat rămâne vizibil în nativeFailures. |
+| Dovezi refuzate sau modificate | Verificatorul le respinge și păstrează refuzul. |
+| Proces nou și reluare serială repetată | Checkpointul reia aceleași intrări asociate și reutilizează rezultatul finalizat. |
 
 <details>
-<summary><strong>Descriptor inputs</strong></summary>
+<summary><strong>Intrările descriptorului</strong></summary>
 
-Provide the root, Java runtime, original native arguments, expected exit, pilot arguments and fresh checkpoint locations. Retain the original bytes and source/native parity alongside the descriptor.
+Furnizați rădăcina, runtime-ul Java, argumentele native originale, codul de ieșire așteptat, argumentele pilotului și căi noi pentru checkpointuri. Păstrați octeții originali și corespondența dintre sursă și execuția nativă alături de descriptor.
 
 </details>
 
-[Review contract and diagrams](../../../../docs/governance/ATF_Evidence_Review.md) · [Native adapter](../../../../atf-test-eventuate/src/test/java/atf/eventuate/tests/support/review/NativeReviewCommand.java)
+[Contractul de revizuire și diagramele](../../../../docs/governance/ATF_Evidence_Review.md) · [Adaptorul nativ](../../../../atf-test-eventuate/src/test/java/atf/eventuate/tests/support/review/NativeReviewCommand.java)

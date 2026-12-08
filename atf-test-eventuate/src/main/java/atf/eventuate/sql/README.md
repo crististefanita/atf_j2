@@ -1,28 +1,28 @@
-# Eventuate JDBC witness
+# Eveniment martor JDBC
 
-## At a glance
+## Pe scurt
 
-This package reads reservation effects from the embedded fixture schema. The JDBC witness opens a reader connection and the case supplies independent expected effects.
+Acest pachet citește efectele rezervării din schema de fixare încorporat. Martorul JDBC deschide o conexiune cititor și cazul furnizează efecte așteptate independente.
 
-## Two JDBC routes
+## Două rute JDBC
 
-| Route | Read and projection | Expected effects |
+| Calea de administrare | Citire și proiecție | Efecte preconizate |
 |---|---|---|
-| Embedded H2 | [JdbcOrderEffectsReader](JdbcOrderEffectsReader.java) executes one parameterized SELECT by order ID and publishes SqlEffectsSnapshot. | [ReservationEffectContract](ReservationEffectContract.java) checks completeness, order ID, cardinality, exact credit and state. |
-| Application MySQL | [LiveSqlWitness](../live/sql/LiveSqlWitness.java) uses [atf-sql](../../../../../../../atf-sql/README.md) for two SELECTs under one remaining deadline, then projects order and reservation rows. | [LiveOrderChecks](../../../../../test/java/atf/eventuate/tests/e2e/support/LiveOrderChecks.java) compares application-specific identities, amounts and effects. |
+| H2 încorporat | [JdbcOrderEffectsReader](JdbcOrderEffectsReader.java) execută un SELECT parametrizat prin comanda ID și publică SqlEffectsSnapshot. | [ReservationEffectContract](ReservationEffectContract.java) verifică integralitatea, comanda ID, cardinalitate, creditul exact și de stat. |
+| Aplicare MySQL | [LiveSqlWitness](../live/sql/LiveSqlWitness.java) utilizează [atf-sql](../../../../../../../atf-sql/README.md) pentru două SELECTs la un termen limită rămas, apoi proiecte pentru ordine și rânduri de rezervare. | [LiveOrderChecks](../../../../../test/java/atf/eventuate/tests/e2e/support/LiveOrderChecks.java) compară identitățile, cantitățile și efectele specifice aplicațiilor. |
 
-## What survives a failure
+## Ce supraviețuiește unui eșec
 
-- Embedded failure keeps the rows accumulated before the failure. If publishing that snapshot also fails, the original read error stays primary.
-- LIVE projection retains query text and numeric binds, mapped rows and failure text. Ordered raw execution snapshots are still an [open SQL criterion](../../../../../../../docs/feedback/runtime/ATF_SQL_Feedback.md#sql-application-witness-118).
+- Eșec înglobat păstrează rândurile acumulate înainte de eșec. Dacă publicarea că instantaneu, de asemenea, nu reușește, eroarea de citire originală rămâne primară.
+- Proiecția LIVE păstrează textul de interogare și legăturile numerice, rândurile cartografiate și textul de eșec. Imaginile de execuție brute ordonate sunt încă un [Criteriul SQL deschis](../../../../../../../docs/feedback/runtime/ATF_SQL_Feedback.md#sql-application-witness-118).
 
-## Verification
+## Verificare
 
-| Question | Native owner |
+| Întrebare | Proprietar nativ |
 |---|---|
-| Are fixture effects visible through a separate connection after commit, and what remains after rollback or refusal? | [Transaction component](../../../../../test/java/atf/eventuate/tests/component/sql/EventuateSqlTransactionComponentTest.java) |
-| Do identity and distinct-effect expectations hold across repeated fixture delivery? | [Identity component](../../../../../test/java/atf/eventuate/tests/component/sql/EventuateSqlIdentityComponentTest.java) |
-| Does failure retain its original cause and report evidence? | [Failure component](../../../../../test/java/atf/eventuate/tests/component/sql/EventuateSqlFailureComponentTest.java) |
-| Was the actual application schema and witness exercised? | [Prepared LIVE cohort](../../../../../../../docs/reporting/ATF_Publication_Gate.md#validated-cohort) |
+| Sunt vizibile efectele de fixare printr-o conexiune separată după comitere, și ce rămâne după răsturnare sau refuz? | [Componenta tranzacției](../../../../../test/java/atf/eventuate/tests/component/sql/EventuateSqlTransactionComponentTest.java) |
+| Se mențin așteptările privind identitatea și efectele distincte în ceea ce privește livrarea repetată a elementelor? | [Componentă de identitate](../../../../../test/java/atf/eventuate/tests/component/sql/EventuateSqlIdentityComponentTest.java) |
+| Eșecul își păstrează cauza inițială și raportează dovezi? | [Componenta de eșec](../../../../../test/java/atf/eventuate/tests/component/sql/EventuateSqlFailureComponentTest.java) |
+| A fost schema de aplicare reală și martorul exercitat? | [Cohortă LIVE preparată](../../../../../../../docs/reporting/ATF_Publication_Gate.md#validated-cohort) |
 
-The H2 UNIQUE constraint belongs to the fixture. [Upstream idempotency](../../../../../../../docs/feedback/runtime/ATF_Eventuate_Feedback.md#evt-idempotency-02) requires real delivery and independent effects.
+Constrângerea H2 UNIQUE aparține dispozitivului. [Idempotență în amonte](../../../../../../../docs/feedback/runtime/ATF_Eventuate_Feedback.md#evt-idempotency-02) necesită livrare reală și efecte independente.

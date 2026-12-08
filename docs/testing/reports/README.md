@@ -1,22 +1,22 @@
-# Published J2 test reports
+# Rapoarte de testare J2 publicate
 
-## At a glance
+## Pe scurt
 
-These reports record specific component and infrastructure runs. The [testing strategy](../../ATF_TestingStrategy.md) explains the evidence boundaries. Consult the [evidence catalog](../ATF_Evidence_Catalog.md) for current acceptance and publication criteria.
+Aceste rapoarte documentează anumite execuții de componentă și infrastructură. [Strategia de testare](../../ATF_TestingStrategy.md) explică limitele dovezilor. [Catalogul dovezilor](../ATF_Evidence_Catalog.md) descrie criteriile curente de acceptare și publicare.
 
-| Level | Recorded run | Result | Files |
+| Nivel | Execuție consemnată | Rezultat | Fișiere |
 |---|---|---|---|
-| Component | Eventuate MOCK, 7 December 2026 | 3 passing tests | [Extent](eventuate-component-extent.html) · [Native results](eventuate-components.json) |
-| Component | Eventuate SQL on H2, 7 December 2026 | 3 passing tests | [Extent](eventuate-sql-extent.html) · [Native results](eventuate-components.json) |
-| Setup E2E | Remote Podman provisioning, 7 December 2026 | 2 passing rounds | [Probe receipt](podman-setup-e2e.json) |
-| Integration | Real Kafka and MySQL, 1 November 2026 | 14 passing comparisons | [Original HTML report](infrastructure-2026-11-01.html) · [Original receipt](infrastructure-2026-11-01.json) |
+| Componentă | Eventuate MOCK, 7 decembrie 2026 | 3 teste trecute | [Extent](eventuate-component-extent.html) · [Rezultate native](eventuate-components.json) |
+| Componentă | Eventuate SQL pe H2, 7 decembrie 2026 | 3 teste trecute | [Extent](eventuate-sql-extent.html) · [Rezultate native](eventuate-components.json) |
+| E2E pentru configurare | Configurare Podman la distanță, 7 decembrie 2026 | 2 runde reușite | [Fișa probei](podman-setup-e2e.json) |
+| Integrare | Kafka și MySQL reale, 1 noiembrie 2026 | 14 comparații trecute | [Raportul HTML original](infrastructure-2026-11-01.html) · [Fișa originală](infrastructure-2026-11-01.json) |
 
-## Read the evidence
+## Citirea dovezilor
 
-- The infrastructure probe used a synthetic event. Its receipt records one Kafka capture, two SQL executions and application status `NOT_RUN`.
-- The remote Podman probe checked temporary container start and cleanup, plus connection reuse.
-- Download the original HTML and open it locally to inspect phases and assertions. Use the JSON receipts to check run identities and result scope.
+- Proba de infrastructură a folosit un eveniment sintetic. Fișa consemnează o captură Kafka, două execuții SQL și starea aplicației `NOT_RUN`.
+- Proba Podman la distanță a verificat pornirea și curățarea containerelor temporare, precum și reutilizarea conexiunii.
+- Descărcați HTML-ul original și deschideți-l local pentru a inspecta fazele și aserțiunile. Consultați fișele JSON pentru identitatea execuțiilor și limitele rezultatelor.
 
-## Current application acceptance
+## Acceptarea curentă a aplicației
 
-The [Eventuate laboratory guide](../../../atf-setup/README_Eventuate.md) defines readiness and native selections. The [publication gate](../../reporting/ATF_Publication_Gate.md#validated-cohort) records the separately qualified prepared application cohort.
+[Ghidul laboratorului Eventuate](../../../atf-setup/README_Eventuate.md) definește verificările de disponibilitate și selecțiile native. [Condițiile de publicare](../../reporting/ATF_Publication_Gate.md#validated-cohort) consemnează cohorta calificată separat în laboratorul pregătit.

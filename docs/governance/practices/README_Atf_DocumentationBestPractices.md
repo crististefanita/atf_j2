@@ -1,35 +1,35 @@
-# ATF documentation practices
+# Practici de documentare ATF
 
-## At a glance
+## Pe scurt
 
-A README is a navigable contract. Its first screen explains purpose, ownership, the principal flow, verification and the next owner document.
+Un README este un contract navigabil. Primul său ecran explică scopul, proprietatea, fluxul principal, verificarea și următorul document al proprietarului.
 
-| Question | Required content |
+| Întrebare | Conținutul necesar |
 |---|---|
-| What is this? | Purpose and produced result |
-| Who owns it? | Responsibility and dependency boundaries |
-| How does it flow? | A short diagram, table or schematic list |
-| How is it checked? | Native selection or observable acceptance criterion |
-| Where is detail? | Real links to owners and normative guides |
+| Ce-i asta? | Scop și rezultat produs |
+| Cine e proprietarul? | Responsabilitatea și limitele dependenței |
+| Cum curge? | O scurtă diagramă, tabel sau listă schematică |
+| Cum se verifică? | Criteriul de selecție nativă sau de acceptare observabilă |
+| Unde e detaliul? | Linkuri reale către proprietari și ghiduri normative |
 
-## House style
+## Stilul casei
 
-- Use one H1, ordered sections, progressive subsections and dash bullets.
-- Use semantic Markdown; avoid page fonts, inline styles and presentation HTML.
-- Keep normal prose short; use details for long rationale, examples and secondary tables.
-- Type every fence and keep commands, identifiers and published artifact bytes exact.
-- Keep each documentation navigation group, including its index, within eight immediate entries.
+- Utilizați un H1, secțiuni comandate, subsecțiuni progresive și gloanțe de bord.
+- Utilizați Markdown semantic; evita fonturi pagină, stiluri inline și prezentare HTML.
+- Păstrați proza normală scurt; detalii de utilizare pentru rațiune lungă, exemple și tabele secundare.
+- Tastați fiecare gard și păstrați comenzile, identificatorii și octeții artefact publicați exact.
+- Mențineți fiecare grup de navigație documentat, inclusiv indexul său, în cadrul a opt intrări imediate.
 
-## Language
+## Limba
 
-The [branch policy](../../../config/atf-governance-policy.json) declares the language of this edition. The `main` branch uses English. The `main_RO` branch uses Romanian.
+[Politica branch-ului](../../../config/atf-governance-policy.json) declară limba ediției. Branch-ul `main` folosește engleza. Branch-ul `main_RO` folosește româna.
 
-- Translate visible prose and diagram labels. Keep API names, code, literal fixtures and recorded provenance exact.
+- Traduceți textul și etichetele diagramelor. Păstrați exact denumirile API, codul, datele de test literale și fișele de proveniență.
 
-- Preserve relative paths, anchor identifiers, code, commands and topology. Run the pair check after recording both commits.
+- Păstrați căile relative, ancorele, codul, comenzile și topologia. Rulați verificarea după înregistrarea ambelor commituri.
 
 <details>
-<summary><strong>Check both branch editions</strong></summary>
+<summary><strong>Verificați ambele ediții ale filialei</strong></summary>
 
 ~~~powershell
 node config/verify-documentation-editions.mjs main main_RO
@@ -37,52 +37,52 @@ node config/verify-documentation-editions.mjs main main_RO
 
 </details>
 
-## Diagrams and tables
+## Diagrame și tabele
 
-- A diagram answers one question and identifies whether edges mean data flow, lifecycle or dependencies.
-- Label each edge with its relationship; use short nodes and readable native Mermaid settings.
-- Place a collapsible legend immediately after the diagram, followed by source references.
-- Keep each legend bullet within two sentences and 50 visible words. Keep quick-scan paragraphs within three sentences.
-- Use tables for genuinely parallel mappings. Separate different responsibility or evidence scopes.
-- A diagram cannot replace the actual source, runtime evidence or an independently checked expectation.
+- O diagramă răspunde unei întrebări și identifică dacă marginile înseamnă fluxul de date, ciclul de viață sau dependențele.
+- Etichetați fiecare margine cu relația sa; utilizați noduri scurte și setări de sirenă nativă lizibile.
+- Plasați o legendă colapsabilă imediat după diagramă, urmată de referințe sursă.
+- Păstrați fiecare glonț legendar în două propoziții și 50 cuvinte vizibile. Păstrați rapid-scan paragrafe în termen de trei propoziții.
+- Utilizați tabele pentru cartografieri cu adevărat paralele. Separați diferitele responsabilități sau probe.
+- O diagramă nu poate înlocui sursa reală, dovezile privind timpul de funcționare sau așteptările verificate independent.
 
-## Locations and ownership
+## Locații și proprietate
 
-| Information | Owner |
+| Informații | Responsabil |
 |---|---|
-| Project entry | Root README and docs index |
-| Stable contract | The relevant module/package or thematic owner guide |
-| Runtime settings | config/ |
-| Published pairs and provenance | lib/ |
-| Work rules | docs/execution/ATF_Workspace_Rules.md |
-| Run logs, screenshots and release verification notes | Owned external evidence directory |
+| Intrarea în proiect | Indexul rădăcinii README și al docurilor |
+| Contract stabil | Modulul/pachetul relevant sau ghidul tematic al proprietarului |
+| Configurări timp de execuție | config/ |
+| Perechi și proveniență publicate | lib/ lib/ |
+| Norme de muncă | docs/execution/ATF_Workspace_Rules.md |
+| Rulează jurnale, capturi de ecran și publică notele de verificare | Dosarul cu dovezi externe deținut |
 
-## Choose the document by its owner
+## Alege documentul de către proprietarul său
 
-| Reader's question | Put the answer here |
+| Întrebarea cititorului | Pune răspunsul aici. |
 |---|---|
-| Which component or suite should I run? | Module README with its entry points and evidence limits. |
-| Why did this package accept or refuse an observation? | Package README beside the owning code. Link the first implementation and the native test that observes the boundary. |
-| How do several modules or tools cooperate? | Thematic project guide. Keep detailed mappings with their owners and link them from the guide. |
-| What does the local LangGraph pilot retrieve or admit? | Review runbook beside the pilot code, with the selected context policy and links to the graph and native verifier. |
+| Ce componentă sau suită ar trebui să rulez? | Modulul README cu punctele sale de intrare și limitele probelor. |
+| De ce a acceptat sau a refuzat acest pachet o observație? | Pachetul README lângă codul de detinere. Link prima implementare și testul nativ care respectă limita. |
+| Cum cooperează mai multe module sau instrumente? | Ghid tematic de proiect. Păstrați cartografieri detaliate cu proprietarii lor și le conectați din ghid. |
+| Ce recupereaza pilotul local LangGraph sau recunoaste? | Revizuirea runbook lângă codul pilot, cu politica de context selectată și link-uri către grafic și verificatorul nativ. |
 
-Use the [LIVE atlas](../../../atf-test-eventuate/src/main/java/atf/eventuate/live/README.md) as the J2 example. A module links the owner; a package guide explains one responsibility, its failure boundary and the starting proof.
+Utilizați [Atlas LIVE](../../../atf-test-eventuate/src/main/java/atf/eventuate/live/README.md) ca exemplu J2. Un modul leagă proprietarul; un ghid de pachet explică o responsabilitate, limita de eșec și dovada de pornire.
 
-## Feedback maintenance
+## Întreținerea Feedback
 
-- Keep only an unresolved gap, owner, impact and falsifiable closure criterion.
-- Remove resolved TODO text after its contract and regression are discoverable at the owner.
-- Do not turn feedback into a result journal or copy another project's backlog.
-- Preserve original historical evidence and distinguish it from current source acceptance.
+- Menținerea doar a unui decalaj nerezolvat, proprietar, criteriu de închidere a impactului și falsificativ.
+- Eliminați textul TODO rezolvat după ce contractul său și regresie sunt descoperite la proprietar.
+- Nu transforma feedback-ul într-un jurnal rezultat sau copiați backlog un alt proiect.
+- Păstrați dovezi istorice originale și distingeți-le de acceptarea curentă a sursei.
 
 <a id="review"></a>
 
-## Review
+## Revizuire
 
-| Review pass | Evidence |
+| Permisul de revizuire | Dovezi |
 |---|---|
-| Fidelity and ownership | Compare the claim with live source, effective POM and the independent expectations in tests. |
-| Navigation and readability | Follow relative links and stable anchors. Inspect the first screen and rendered diagram, then open its legend. |
-| Verifiability | Run the [native gates](../../../atf-tests/README.md#choose-the-gate-by-change) in TMP and retain the original output. |
+| Fidelitate și proprietate | Comparați afirmația cu sursa live, POM eficace și așteptările independente în teste. |
+| Navigare și lizibilitate | Urmați link-uri relative și ancore stabile. Inspectați primul ecran și a făcut diagrama, apoi deschide legenda sa. |
+| Verificarea | Rulați [porți native](../../../atf-tests/README.md#choose-the-gate-by-change) în TMP și rețineți ieșirea originală. |
 
-Score fidelity, ownership, navigation, readability and verifiability on 20 points each. Ground deductions in observed gaps and retain the result with the review evidence.
+Calificarea scorului, proprietatea, navigarea, lizibilitatea și verificabilitatea pe puncte 20 fiecare. Deduceri la sol în lacunele observate și să păstreze rezultatul cu dovezile de revizuire.

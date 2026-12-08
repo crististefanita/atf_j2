@@ -1,56 +1,56 @@
-# Captured Eventuate evidence review
+# Revizuirea dovezilor Eventuate capturate
 
-## At a glance
+## Pe scurt
 
-This package reads original evidence. The caller supplies independent case expectations; the review does not invoke a test body, dispatch an HTTP request or query a database.
+Acest pachet conține dovezi originale. Apelantul furnizează așteptări de caz independente; revizuirea nu invocă un organism de testare, trimite o cerere HTTP sau interoghează o bază de date.
 
-| Boundary | Owner |
+| Limite | Responsabil |
 |---|---|
-| [CapturedEvidenceReview](CapturedEvidenceReview.java) | Bounded original-file admission, hash verification and native/profile agreement |
-| Native case/profile selection | [Test adapter](../../../../../../../atf-test-eventuate/src/test/java/atf/eventuate/tests/support/review/NativeReviewCommand.java) |
-| Graph and checkpoint protocol | [Local pilot](../../../../../../../atf-tests/src/test/review/README.md) |
+| [CapturedEvidenceReview](CapturedEvidenceReview.java) | Admiterea inițială a fișierelor, verificarea hash și acordul nativ/profil |
+| Alegerea cauzei/profilului nativ | [Adaptor de încercare](../../../../../../../atf-test-eventuate/src/test/java/atf/eventuate/tests/support/review/NativeReviewCommand.java) |
+| Graficul și protocolul punctului de control | [Pilot local](../../../../../../../atf-tests/src/test/review/README.md) |
 
-## One captured run, separate facts
+## O cursă capturată, fapte separate
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8}}}%%
 flowchart LR
-    subgraph Boundary["Captured bundle"]
+    subgraph Boundary["Pachet capturat"]
         direction TB
-    Original["Original HTML and XML"] -->|verify exact bytes| Identity["Captured identity"]
-    Case["Independent case profile"] -->|defines expected population| Check["Native and artifact check"]
-    Identity -->|supplies observed facts| Check
-    Check -->|scoped agreement or refusal| Result["Review result"]
+    Original["Original HTML și XML"] -->|verifică octeți exacti| Identity["Identitatea capturată"]
+    Case["Profilul de caz independent"] -->|definește populația preconizată| Check["Verificarea nativă și a artefactelor"]
+    Identity -->|Provizii observate| Check
+    Check -->|acord sau refuz reglementat| Result["Rezultatul revizuirii"]
     end
 ```
 
 <details>
-<summary><strong>Legend — captured outcome and review verdict</strong></summary>
+<summary><strong>Legendă — Rezultatul captat și verdictul de revizuire</strong></summary>
 
-- The bundle names bounded regular files with normalized local paths and exact SHA-256 values. Duplicate/trailing JSON, escaping paths and mismatched hashes are refused.
-- Original JUnit class/method identities, skipped cases and failure counts are checked independently of the HTML. The case-owned Reporting profile validates the expected scenarios and comparison population.
-- An intended failing invocation remains a native failure even when its captured negative contract is accepted. Scope is CAPTURED_EVIDENCE_ONLY, rather than a new application PASS.
+- Numele pachetelor conțin fișiere regulate cu căi locale normalizate și valori exacte SHA-256 . Se refuză duplicate/trailare JSON, căi de evacuare și hașișuri neuniform.
+- Original JUnit clasă / identitatea metodei, cazurile omise și numărul de eșecuri sunt verificate independent de HTML. Profilul de raportare de stare validează scenariile și populația de comparație preconizată.
+- O invocare care nu a fost intenționată rămâne un eșec nativ chiar și atunci când este acceptat contractul negativ capturat. Domeniul de aplicare este CAPTURED_EVIDENCE_ONLY, mai degrabă decât o nouă aplicație PASS.
 
 </details>
 
 <details>
-<summary><strong>References — implementation and public ports</strong></summary>
+<summary><strong>Referințe — punerea în aplicare și porturile publice</strong></summary>
 
-- [Original-file and XML checks](CapturedEvidenceReview.java)
-- [Reporting public profile contract](../../../../../../../lib/README.Reporting.md)
-- [Checkpoint and operator review](../../../../../../../docs/governance/ATF_Evidence_Review.md)
+- [Controalele fișierului original și ale XML](CapturedEvidenceReview.java)
+- [Contract de raportare privind profilul public](../../../../../../../lib/README.Reporting.md)
+- [Punctul de control și revizuirea operatorului](../../../../../../../docs/governance/ATF_Evidence_Review.md)
 
 </details>
 
-## Admission checks
+## Controalele de admitere
 
-| Input | Admitted evidence |
+| Intrare | Dovezi admise |
 |---|---|
-| bundle.json | Up to 64 KiB. Expected case, renderer and probe, with relative artifact names and hashes. |
-| Original XML | Up to 8 MiB per file. Exact selected case identities and declared outcomes. Skips, unexpected failures, DTDs and external entity resolution are refused. |
-| Original HTML | Up to 64 MiB. Must match the case-owned artifact profile and recorded hash. |
-| Selection | API, convergence, message and their MOCK suite. SQL and LIVE use their own acceptance paths. |
+| bundle.json | Până la 64 KiB. Caz așteptat, randator și sondă, cu nume de artefact relative și hași. |
+| Original XML | Până la 8 MiB pe fișier. Identitățile de caz selectate exact și rezultatele declarate. Skings, eșecuri neașteptate, DTDs și rezoluția externă a entității sunt refuzate. |
+| Original HTML | Până la 64 MiB. Trebuie să se potrivească cu profilul artefactului deținut de caz și hașiș înregistrat. |
+| Selecție | API, convergenta, mesaj si suita MOCK . SQL si LIVE folosesc propriile trasee de acceptare. |
 
-The CLI returns BLOCKED for refused input. The graph keeps native refusal distinct from checkpoint and result-file errors. Original artifacts retain their native outcomes.
+CLI întoarce BLOCKED pentru intrare refuzat. Graficul păstrează refuzul nativ distinct de punctul de control și erorile de fișier rezultat. Artefactele originale păstrează rezultatele lor native.
 
-The [canonical strategy](../../../../../../../docs/ATF_TestingStrategy.md) owns the distinction between fixture evidence, infrastructure proof and actual application acceptance.
+[Strategia canonică](../../../../../../../docs/ATF_TestingStrategy.md) deține distincția dintre elementele probate, dovada infrastructurii și acceptarea efectivă a aplicațiilor.

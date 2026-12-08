@@ -1,16 +1,16 @@
-# Architecture contracts
+# Contracte de arhitectură
 
-## At a glance
+## Pe scurt
 
-Use these guides to trace a module dependency or find the owner of an application flow.
+Utilizați aceste ghiduri pentru a urmări o dependență de modul sau găsiți proprietarul unui flux de aplicație.
 
-| Guide | Start here to |
+| Ghid | Începeți aici pentru |
 |---|---|
-| [ATF J2 architecture](ATF_Architecture.md) | Trace module dependencies and application composition. |
-| [J2 scope and ownership](ATF_J2_Scope.md) | Identify what J2 owns, consumes or delegates. |
-| [Core consumption in J2](ATF_Core_Consumer.md) | Locate the Core ports and their consumer evidence. |
-| [Evidence review](../governance/ATF_Evidence_Review.md) | Local graph, original native outcome and read-only admission |
+| [Arhitectura ATF J2](ATF_Architecture.md) | Urmăriți dependențele modulului și compoziția aplicației. |
+| [Domeniul de aplicare și proprietatea J2](ATF_J2_Scope.md) | Identifica ce detine J2, consuma sau delegati. |
+| [Consumul de bază în J2](ATF_Core_Consumer.md) | Localizați porturile centrale și dovezile consumatorilor. |
+| [Revizuirea probelor](../governance/ATF_Evidence_Review.md) | Grafic local, rezultat originar nativ și admitere numai-citire |
 
-## Navigation
+## Navigare
 
-[Documentation index](../README.md) · [Workspace rules](../execution/ATF_Workspace_Rules.md).
+[Indexul documentației](../README.md) · [Regulile spațiului de lucru](../execution/ATF_Workspace_Rules.md).

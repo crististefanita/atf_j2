@@ -1,61 +1,61 @@
-# ATF J2 documentation
+# Documentația ATF J2
 
-## At a glance
+## Pe scurt
 
-Use source, configuration and published library pairs to understand the current system. Use original receipts to establish what a particular run proved.
+Consultați sursa, configurația și perechile de biblioteci publicate pentru a înțelege sistemul actual. Dovezile originale arată ce a demonstrat o anumită execuție.
 
 ~~~mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Question["Reader question"] -->|trace ownership| Architecture["Architecture and execution"]
-    Question -->|qualify outcomes| Evidence["Testing and reporting"]
-    Question -->|inspect captured evidence| Review["LangGraph and native review"]
+    Question["Întrebarea cititorului"] -->|identifică responsabilul| Architecture["Arhitectură și execuție"]
+    Question -->|verifică rezultatele| Evidence["Testare și raportare"]
+    Question -->|analizează dovezile capturate| Review["LangGraph și verificare nativă"]
 ~~~
 
 <details>
-<summary><strong>Legend — reading routes</strong></summary>
+<summary><strong>Legendă — trasee de lectură</strong></summary>
 
-- Arrows connect a question to a guide.
-- LangGraph review checks captured MOCK evidence. JUnit and Surefire own the native outcome.
+- Săgețile leagă fiecare întrebare de ghidul potrivit.
+- Verificarea LangGraph analizează dovezi MOCK capturate. JUnit și Surefire stabilesc rezultatul nativ.
 
 </details>
 
 <details>
-<summary><strong>References — documentation owners</strong></summary>
+<summary><strong>Referințe — ghidurile de bază</strong></summary>
 
-- [Architecture contract](architecture/ATF_Architecture.md)
-- [Testing contracts](testing/README.md)
-- [Evidence review contract](governance/ATF_Evidence_Review.md)
+- [Contractul de arhitectură](architecture/ATF_Architecture.md)
+- [Contractele de testare](testing/README.md)
+- [Contractul de revizuire a dovezilor](governance/ATF_Evidence_Review.md)
 
 </details>
 
-| Responsibility | Entry point |
+| Responsabilitate | Punct de intrare |
 |---|---|
-| Module boundaries and application composition | [Architecture](architecture/ATF_Architecture.md) · [scope](architecture/ATF_J2_Scope.md) · [Core consumer](architecture/ATF_Core_Consumer.md) |
-| Isolated builds, configuration and laboratory ownership | [Execution](execution/README.md) · [workspace rules](execution/ATF_Workspace_Rules.md) · [setup](execution/ATF_Setup_Contract.md) |
-| Shared library mechanisms and native J2 policy | [Governance](governance/README.md) · [library adoption](governance/ATF_Governance_Library.md) |
-| Documentation, code and review conventions | [Practices](governance/practices/README.md) |
-| Evidence, reporting ports and inspection | [Reporting](reporting/ATF_Reporting_Contract.md) · [publication gate](reporting/ATF_Publication_Gate.md) |
-| Native selections and acceptance boundaries | [Strategy](ATF_TestingStrategy.md) · [testing commands](testing/ATF_Testing_Guide.md) · [Eventuate selections](testing/ATF_Eventuate_Testing.md) |
-| Open, owned improvement criteria | [Feedback](feedback/README.md) |
+| Limitele modulelor și compoziția aplicației | [Arhitectură](architecture/ATF_Architecture.md) · [Domeniu](architecture/ATF_J2_Scope.md) · [Consumatorul Core](architecture/ATF_Core_Consumer.md) |
+| Build-uri izolate, configurare și administrarea laboratorului | [Execuție](execution/README.md) · [Reguli de lucru](execution/ATF_Workspace_Rules.md) · [Configurare](execution/ATF_Setup_Contract.md) |
+| Mecanisme comune și politica nativă J2 | [Guvernanță](governance/README.md) · [Adoptarea bibliotecii](governance/ATF_Governance_Library.md) |
+| Convenții pentru documentație, cod și revizuire | [Practici](governance/practices/README.md) |
+| Dovezi, porturi de raportare și inspecție | [Raportare](reporting/ATF_Reporting_Contract.md) · [Condiții de publicare](reporting/ATF_Publication_Gate.md) |
+| Selecții native și limite de acceptare | [Strategie](ATF_TestingStrategy.md) · [Comenzi de testare](testing/ATF_Testing_Guide.md) · [Selecții Eventuate](testing/ATF_Eventuate_Testing.md) |
+| Criterii deschise de îmbunătățire și responsabilii lor | [Feedback](feedback/README.md) |
 
-## Choose a review path
+## Alegeți o cale de revizuire
 
-| I need to | Start with | Confirm with |
+| Am nevoie să | Încep cu | Confirm cu |
 |---|---|---|
-| Verify a change locally | [Testing guide](testing/ATF_Testing_Guide.md) | [Strategy and proof boundaries](ATF_TestingStrategy.md) |
-| Follow a LIVE order across services | [LIVE integration](testing/ATF_Eventuate_Integration.md) | [Native selections](testing/ATF_Eventuate_Testing.md) |
-| Audit or publish an original report | [Reporting contract](reporting/ATF_Reporting_Contract.md) | [Same-run qualification](reporting/ATF_Publication_Gate.md) |
-| Find what a past run proved | [Evidence catalog](testing/ATF_Evidence_Catalog.md) | Original receipt and scope of that run |
-| Resume a captured MOCK evidence review | [Evidence review and LangGraph](governance/ATF_Evidence_Review.md#local-langgraph-review-boundary) | [Pilot commands](../atf-tests/src/test/review/README.md) |
+| Verific o schimbare locală | [Ghidul de testare](testing/ATF_Testing_Guide.md) | [Strategia și limitele dovezilor](ATF_TestingStrategy.md) |
+| Urmăresc o comandă LIVE prin servicii | [Integrarea LIVE](testing/ATF_Eventuate_Integration.md) | [Selecțiile native](testing/ATF_Eventuate_Testing.md) |
+| Auditez sau public un raport original | [Contractul de raportare](reporting/ATF_Reporting_Contract.md) | [Calificarea dovezilor din aceeași execuție](reporting/ATF_Publication_Gate.md) |
+| Aflu ce a demonstrat o execuție anterioară | [Catalogul dovezilor](testing/ATF_Evidence_Catalog.md) | Fișa originală și domeniul acelei execuții |
+| Reiau analiza unor dovezi MOCK capturate | [Revizuirea dovezilor și LangGraph](governance/ATF_Evidence_Review.md#local-langgraph-review-boundary) | [Comenzile pilotului](../atf-tests/src/test/review/README.md) |
 
-## Branch editions
+## Edițiile pe branch-uri
 
-The `main` branch contains the English edition. The `main_RO` branch contains the Romanian edition at the same paths. Review a change in both editions when it affects prose, diagram labels or reading order.
+Branch-ul `main` conține ediția engleză. Branch-ul `main_RO` conține ediția română la aceleași căi. Revizuiți orice schimbare în ambele ediții dacă afectează textul, etichetele diagramelor sau ordinea de lectură.
 
-## Maintained locations
+## Locații întreținute
 
-- [Workspace rules](execution/ATF_Workspace_Rules.md) belong under execution; no root AGENTS copy is maintained.
-- [Library provenance](../lib/library-provenance.json) belongs beside the published pairs.
-- [Source-import history](../config/provenance/README.md) retains the original byte identity separately from current source ownership.
-- Package READMEs describe local responsibilities; project guides avoid duplicating class inventories or run journals.
+- [Regulile spațiului de lucru](execution/ATF_Workspace_Rules.md) se păstrează în directorul execution. Această locație înlocuiește copia AGENTS de la rădăcină.
+- [Proveniența bibliotecilor](../lib/library-provenance.json) se păstrează lângă perechile publicate.
+- [Istoricul importurilor](../config/provenance/README.md) păstrează identitatea octeților originali separat de responsabilitatea pentru sursa curentă.
+- README-urile pachetelor descriu responsabilitățile locale, iar ghidurile proiectului trimit către inventare și jurnale acolo unde acestea sunt administrate.

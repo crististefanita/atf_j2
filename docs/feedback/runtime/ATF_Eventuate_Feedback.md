@@ -1,78 +1,78 @@
-# Eventuate — remaining acceptance criteria
+# Eveniment
 
-## At a glance
+## Pe scurt
 
-The [module guide](../../../atf-test-eventuate/README.md) defines Kafka observation, bounded HTTP reads, terminal convergence and the independent SQL witness. The prepared laboratory has a qualified [evidence cohort](../../testing/ATF_Evidence_Catalog.md). Cold readiness still has a separate acceptance criterion.
+[ghid modul](../../../atf-test-eventuate/README.md) definește observarea Kafka, se limitează HTTP citește, convergență terminală și martorul independent SQL . Laboratorul pregătit are un [cohortă de probe](../../testing/ATF_Evidence_Catalog.md)calificat. Pregătirea la rece încă mai are un criteriu de acceptare separat.
 
 <a id="evt-local-01"></a>
 
 ## EVT-LOCAL-01
 
-**Priority: 90/100. Owner: J2 application readiness.** The prepared laboratory passed the [publication cohort](../../reporting/ATF_Publication_Gate.md#validated-cohort). Initial business response latency remains open.
+**Priority: 90/100. Proprietar: J2 disponibilitatea aplicației.** Laboratorul pregătit a trecut [cohortă de publicare](../../reporting/ATF_Publication_Gate.md#validated-cohort). Răspunsul inițial de afaceri latență rămâne deschisă.
 
-| Real observation | Result |
+| Observare reală | Rezultat |
 |---|---|
-| Health and CDC leader | Ready in the reduced lab |
-| First customer POST | Client expired at two seconds, server completed after about 5.4 seconds |
-| Customer cleanup | Exact late customer verified absent after reconciliation, with zero POSTs |
-| First order POST | Eight checks passed, one order POST expired, independent SQL later observed APPROVED and one reservation |
-| Order reconciliation | Exact customer, order and reservation removed. Independent readback reports zero; original FAIL retained |
-| Prepared lab | 8/8 native selections passed same-run qualification, including verified cleanup per admitted case |
-| Closed health endpoint | 2/2 renderer suites proved zero business POSTs for all three cases |
-| After-witness failure | 2/2 renderer suites preserved native FAIL and verified committed cleanup |
+| Sănătate și lider CDC | Gata în laboratorul redus |
+| Primul client POST | Clientul a expirat la două secunde, serverul a fost finalizat după aproximativ 5.4 secunde |
+| Curățarea clienților | Clientul exact târziu verificat absent după reconciliere, cu zero POSTs |
+| Primul ordin POST | Opt verificări au trecut, un ordin POST expirat, independent SQL observat ulterior APPROVED și o rezervare |
+| Concilierea ordinii | Client exact, comanda și rezervare eliminate. Rapoarte de citire independente zero; original FAIL reținut |
+| Laborator pregătit | Selecțiile native 8/8 au trecut de aceeași calificare, inclusiv de curățare verificată per caz admis |
+| Criteriul final închis de sănătate | Suitele de randatoare 2/2 s-au dovedit a fi zero pentru POSTs pentru toate cele trei cazuri |
+| Eșec după martor | 2/2 suite de randere conservate nativ FAIL și verificat curățare comis |
 
-- Measure first-request initialization for both application services. Verify Kafka consumer assignments and refusal when a required topic is absent.
-- Use read-only qualification and the existing deadlines. Keep the cold-start proof separate from the prepared-laboratory cohort.
+- Măsurați inițializarea primei cereri pentru atât serviciile de aplicare. Verificați sarcinile de consum Kafka și refuzul atunci când un subiect necesar este absent.
+- Folosiți calificarea numai pentru citire și termenele limită existente. Păstrați dovada de pornire la rece separată de cohorta de laborator pregătită.
 
-**Remaining closure:** demonstrate a clean cold-start application run within the existing deadlines. Observe both initial business responses and the app consumer assignments after read-only readiness. Retain the prepared cohort as qualified historical proof.
+**Rămâne închidere:** demonstra o aplicație curată la rece-start rula în termenele existente. Observați atât răspunsurile inițiale de afaceri și sarcinile de consum aplicație după disponibilitatea numai-citire. Menține cohorta pregătită ca dovadă istorică calificată.
 
 <a id="evt-idempotency-02"></a>
 
 ## EVT-IDEMPOTENCY-02
 
-**Priority: 88/100. Owner: J2 application acceptance; depends on EVT-LOCAL-01.** Distinguish duplicate delivery with the same message ID, a new business operation and a repeated POST.
+** Prioritate: 88/100Proprietar: Acceptarea cererii J2; depinde de EVT-LOCAL-01.** Duplică livrarea cu același mesaj ID, o nouă activitate de afaceri și o repetare POST.
 
-- Demonstrate two deliveries and one SQL effect, coherent credit reservation and the upstream CQRS projection.
-- Include concurrent credit and CDC recovery with independent witnesses; qualify the exact upstream variant before reporting an upstream defect.
-- Keep H2 regressions while avoiding claims that a fixture UNIQUE constraint proves upstream deduplication.
+- Demonstrează două livrări și un efect SQL , rezervare de credit coerentă și proiecția CQRS în amonte.
+- Include creditul concomitent și recuperarea CDC cu martori independenți; calificați varianta exactă în amonte înainte de a raporta un defect în amonte.
+- Menține regresiile H2 evitând în același timp aserțiunile că o constrângere UNIQUE de fixare dovedește deduplicarea în amonte.
 
-**Closure:** nominal, duplicate and failed real effects have correlated reports and independent oracles. No mutation replay or relaxed expectations.
+**Closure:** efectele reale nominale, duplicate și eșuate au rapoarte corelate și oracole independente. Nu există reluări mutații sau așteptări relaxate.
 
 <a id="evt-convergence-contract-86"></a>
 
 ## EVT-CONVERGENCE-CONTRACT-86
 
-**Priority: 84/100. Owner: J2 LIVE HTTP adapter.** The [convergence package](../../../atf-test-eventuate/src/main/java/atf/eventuate/await/README.md) records bounded reads and terminal snapshots, with controlled proofs for time propagation and cause preservation. Real network cancellation remains unverified by those controls.
+**Prioritate 84/100 · responsabil adaptorul HTTP LIVE J2.** [Pachetul de convergență](../../../atf-test-eventuate/src/main/java/atf/eventuate/await/README.md) consemnează citirile în timp limitat și starea finală, cu dovezi controlate pentru propagarea termenului și păstrarea cauzei. Anularea pe o rețea reală rămâne de verificat.
 
-**Required proof**
+**Dovada obtinuta**
 
-- Exercise slow or blocked HTTP individually and through a suite. Assert the existing deadline, cancellation outcome, terminal history and original cause.
-- Verify that an absent response stays absent and an uncertain server outcome stays explicit after cancellation. Check zero replay of a dispatched POST.
+- Exercițiu lent sau blocat HTTP individual și printr-un apartament. Asigură termenul limită existent, rezultatul anulării, istoricul terminal și cauza originală.
+- Verificați dacă un răspuns absent rămâne absent și un rezultat nesigur server rămâne explicit după anulare. Verificați reluarea zero a unui POSTexpediat .
 
 <a id="evt-console-path-79"></a>
 
 ## EVT-CONSOLE-PATH-79
 
-**Priority: 79/100. Owner: J2 JUnit adapter.** The [report owner guide](../../../atf-test-eventuate/src/main/java/atf/eventuate/reporting/README.md#console-path) documents the current emission point. The adapter checks the class annotation policy and prints directly after close, with no global Console enablement check at that point.
+**Prioritate: 79/100. Proprietar: J2 JUnit Adaptor.** [ghidul proprietarului raportului](../../../atf-test-eventuate/src/main/java/atf/eventuate/reporting/README.md#console-path) documentează punctul de emisie curent. Adaptorul verifică politica de adnotare a clasei și printează imediat după închidere, fără verificarea globală a efectului Consolei la acel moment.
 
-Route publication through existing Console policy while preserving the explicit AtfReportPath opt-in. Avoid another formatter, switch or module. Prove enabled/disabled, opt-in on/off, individual/suite scope, spaces in paths and publication failure.
+Publicare de rute prin intermediul politicii Console existente, păstrând în același timp explicit AtfReportPath opt-in. Evitați un alt formatter, comutator sau modul. Dovediți activat/dezactivat, opt-in on/off, domeniu de aplicare individual/suită, spații în căi și eșecul publicării.
 
 - **Closure:**
-- disabled emits nothing; enabled emits one absolute path only after successful publication.
-- Primitive Console qualification alone does not close the caller bypass.
+- dezactivat nu emite nimic; activat emite o cale absolută numai după publicarea cu succes.
+- Calificarea primitivă a Console nu închide bypass-ul apelantului.
 
 <a id="evt-kafka-capture-121"></a>
 
 ## EVT-KAFKA-CAPTURE-121
 
-- **Priority: 84/100. Owner: J2 Kafka capture.**
-- A controlled decoder call retained a 1,048,576-character key with a 106-character envelope.
-- No broker was contacted.
-- The 65,536-character value check and Kafka fetch settings do not bound every retained field or aggregate ATF evidence.
+- **Priority: 84/100. Proprietar: J2 Kafka capture.**
+- Un apel de decodor controlat a păstrat o cheie 1,048,576- caracter cu un plic 106- caracter.
+- Niciun broker nu a fost contactat.
+- Setările 65,536- verificarea valorii caracterelor și Kafka aduce nu leagă fiecare câmp reținut sau nu agregat ATF dovezi.
 
-Define explicit units and limits for keys, envelope fields and aggregate retention. Refuse an over-budget event before retaining it, keeping the accepted prefix, broker coordinates and omission/failure reason. Prove boundaries, many individually valid events, multibyte text and failed publication with the original exception primary.
+Definește unități explicite și limite pentru chei, câmpuri de plic și reținere agregată. Refuză un eveniment supra-bugetar înainte de a-l păstra, menținând prefixul acceptat, coordonatele brokerului și rațiunea omisiune/eșec. Dovedește limitele, multe evenimente individuale valabile, text multi-byte și publicație eșuată cu excepția primară inițială.
 
 - **Closure:**
-- pure contracts and consumer artifact acceptance establish bounded, truthfully incomplete evidence.
-- Never label a truncated prefix COMPLETE or silently discard foreign records.
-- Client buffering and ATF retention remain separate budgets.
+- contractele pure și acceptarea de obiecte de consum stabilesc dovezi delimitate, incomplete și adevărate.
+- Nu etichetați niciodată un prefix trunchiat COMPLETE sau aruncați în tăcere înregistrările străine.
+- Tamponarea clienților și reținerea ATF rămân bugete separate.

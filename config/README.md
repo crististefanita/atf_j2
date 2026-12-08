@@ -1,21 +1,21 @@
-# J2 configuration
+# Configurație J2
 
-## At a glance
+## Pe scurt
 
-Runtime settings and governance policy live here. Current binary identity stays beside the JAR/POM pairs in [lib](../lib/README.md); historical source identity has its own [provenance owner](provenance/README.md).
+Setări Runtime și politica de guvernanță live aici. Identitatea binară curentă se află lângă JAR/POM perechi în [lib](../lib/README.md); identitatea sursă istorică are propria [Proprietarul provenienței](provenance/README.md).
 
-| Entry | Responsibility |
+| Intrare | Responsabilitate |
 |---|---|
-| [atf.yaml](atf.yaml) | API, Validation, Console and report settings discovered from the root or a module |
-| [Governance policy](atf-governance-policy.json) | English documentation edition and native policy selection |
-| [Tooling](atf-governance-tools) | Pinned shared Node tooling, loader and provenance |
-| [Historical provenance](provenance/README.md) | Source-import identity and retired test-change controls |
+| [atf.yaml](atf.yaml) | API, Validare, Consola și setări de raport descoperite din rădăcină sau un modul |
+| [Politica de guvernanță](atf-governance-policy.json) | Ediția documentației în limba engleză și selecția politicilor native |
+| [Unelte](atf-governance-tools) | Cuțite de unelte, încărcător și proveniență comune |
+| [Origine istorică](provenance/README.md) | Identitatea la import și controalele privind schimbarea de tip pensionate |
 
-## Discovery and output
+## Descoperire și ieșire
 
-Core and Reporting search the nearest directory and its config child before walking upward. Explicit overrides retain priority. Native acceptance tests discovery from all five modules and the root.
+Centrala și raportarea caută cel mai apropiat director și copilul config înainte de a merge în sus. Explicit suprascrie păstrează prioritate. Teste de acceptare nativ descoperirea din toate cele cinci module și rădăcina.
 
-The report setting outputDirectoryBase selects project, preserving the workspace artifacts/reports directory after the YAML move. The default configuration-relative behavior is different. Assertions retain 240 characters and body previews 12,000; comparison still uses complete values before preview.
+Stabilirea raportului outputDirectoryBase selectează proiectul, păstrând directorul de lucrări/reportări după YAML mutare. Comportamentul implicit de configurare-relativ este diferit. Asserții reține 240 caractere și previzualizarea corpului 12,000; comparația încă mai folosește valori complete înainte de previzualizare.
 
-- The legacy modules API/reporting/UI capability keys in the YAML are not the Maven reactor inventory and do not install a browser module.
-- Eventuate LIVE endpoints, credentials and opt-in belong to its own settings and [Setup recipe](../atf-setup/README_Eventuate.md).
+- Modulele moștenite API/raportare/UI chei de capacitate în YAML nu sunt inventarul reactorului Maven și nu instalați un modul de browser.
+- Eventuate LIVE obiective, acreditări și opt-in aparțin propriilor setări și [Rețetă de configurare](../atf-setup/README_Eventuate.md).

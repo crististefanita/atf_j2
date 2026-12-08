@@ -1,17 +1,17 @@
-# Eventuate fixture message evidence
+# Dovezi de mesagerie Eventuate din date de test
 
-## At a glance
+## Pe scurt
 
-This package describes simulated deliveries and independently supplied order effects. The [message evidence contract](../validation/MessageEvidenceContract.java) evaluates both against the case's declared message, order and amount.
+Acest pachet descrie livrările simulate și efectele de comandă furnizate independent. [contract de dovadă a mesajului](../validation/MessageEvidenceContract.java) evaluează atât în raport cu mesajul, ordinea și suma declarate ale cazului.
 
-| Input | Check |
+| Intrare | Verificat |
 |---|---|
-| [MessageDelivery](MessageDelivery.java) | At least two deliveries share the expected message and order IDs and the OrderCreated type. Each has a distinct positive fixture ordinal. |
-| [OrderEffects](OrderEffects.java) | The same order has one reservation for the expected amount and both business and projection state are APPROVED. |
-| Evaluation | Completeness, single effect and convergence all pass before the fixture evidence is accepted. |
+| [MessageDelivery](MessageDelivery.java) | Cel puțin două livrări partajează mesajul preconizat și comanda IDs și tipul OrderCreated . Fiecare dintre acestea are un ordinal de fixare pozitiv distinct. |
+| [OrderEffects](OrderEffects.java) | Același ordin are o rezervare pentru suma preconizată, iar atât starea de afaceri și proiecție sunt APPROVED. |
+| Evaluare | Completitatea, efectul unic și convergența trec toate înainte de acceptarea dovezilor de fixare. |
 
-## Verification
+## Verificare
 
-Start with the [message component](../../../../../test/java/atf/eventuate/tests/component/EventuateMessageEvidenceComponentTest.java) and the [report acceptance matrix](../../../../../test/java/atf/eventuate/tests/support/acceptance/EventuateReportAcceptance.java). The matrix keeps the duplicate-effect failure visible and checks the exact invocation and report profile.
+Începe cu [componentă mesaj](../../../../../test/java/atf/eventuate/tests/component/EventuateMessageEvidenceComponentTest.java) și [matricea de acceptare a raportului](../../../../../test/java/atf/eventuate/tests/support/acceptance/EventuateReportAcceptance.java). Matricea păstrează eșecul dublu-efect vizibil și verifică invocarea exactă și profilul de raport.
 
-MOCK_EVENT_FEED identifies fixture deliveries. [LIVE Kafka observation](../live/kafka/README.md) records broker positions, while [upstream idempotency](../../../../../../../docs/feedback/runtime/ATF_Eventuate_Feedback.md#evt-idempotency-02) requires actual repeated deliveries and independent durable effects.
+MOCK_EVENT_FEED identifică livrările de echipamente. [Observare LIVE Kafka](../live/kafka/README.md) înregistrează poziții de broker, în timp ce [idepotență în amonte](../../../../../../../docs/feedback/runtime/ATF_Eventuate_Feedback.md#evt-idempotency-02) necesită livrări repetate reale și efecte durabile independente.

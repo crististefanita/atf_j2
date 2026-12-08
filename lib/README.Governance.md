@@ -1,36 +1,36 @@
 <a id="governance-kit"></a>
-# Governance Kit — shared rules, local policies
+# Guvernanță Kit
 
-## At a glance
+## Pe scurt
 
-Governance Kit provides one implementation of portable documentation and source checks. The consuming project retains its inventory, explicit profile and JUnit tests that decide acceptance.
+Kit de guvernare oferă o implementare a documentației portabile și a controalelor sursei. Proiectul consumatoare păstrează inventarul, profilul explicit și testele JUnit care decid acceptarea.
 
-| Responsibility | Owner | Boundary |
+| Responsabilitate | Responsabil | Limite |
 |---|---|---|
-| Algorithms, diagnostics and negative regressions | Library | No application rules |
-| Modules, exceptions and additional requirements | Consumer | No copied algorithms |
-| JUnit selection and execution evidence | Local wrapper | No implicit test discovery from a JAR |
+| Algoritmi, diagnostice și regresii negative | Bibliotecă | Fără norme de aplicare |
+| Module, excepții și cerințe suplimentare | Consumator | Nu există algoritmi copiați |
+| JUnit Selectarea și dovada executării | Ambalaj local | Nicio descoperire implicită a testului de la un JAR |
 
-## Integration
+## Integrare
 
-- Coordinate: `atf.api:atf-governance-kit:1.0.0-g19`; Java 21, with no JUnit runtime dependency.
-- Neutral dependency `atf.api:atf-core:1.0.0-c6` supplies the existing lexical analysis. It is separate from any consumer-defined Core module.
-- Declare the library in `test` scope. Use `compile` only for `src/main` adapters in a test-support module; do not ship it with the application.
-- Keep the JAR/POM pair in `lib/`. Maven `validate` installs the actual POM with its dependencies; do not generate an empty POM.
+- Coordonare: `atf.api:atf-governance-kit:1.0.0-g19`; Java 21, fără dependență JUnit .
+- Dependența neutră `atf.api:atf-core:1.0.0-c6` furnizează analiza lexică existentă. Este separată de orice modul de bază definit de consumator.
+- A se indica biblioteca în domeniul de aplicare `test` . Utilizați `compile` numai pentru adaptoarele `src/main` într-un modul de susținere a încercării; nu o expediați cu aplicația.
+- Păstrează JAR/POM pereche în `lib/`Maven. `validate` instalează actual POM cu dependențele sale; nu generați un gol POM.
 
 <a id="publication-evidence"></a>
-## Publication evidence
+## Dovezi de publicare
 
-| Scope | Current evidence |
+| Domeniu | Dovezi actuale |
 |---|---|
-| Selected pair | [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom) |
-| Producer native qualification | 198 tests; 0 failures/errors/skipped |
-| Consumer acceptance | Original wrappers, profile and oracles execute separately |
+| Pereche selectată | [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom) |
+| Calificarea nativă a producătorului | Teste 198 ; defecțiuni/eroare 0 /scuipat |
+| Acceptarea de către consumatori | Ambalaje originale, profile și oracole executa separat |
 
-GOV-006 measures a neutral profile. Find the original receipt through the [library source](README.md#shared-library-source) and use the local acceptance above for this consumer.
+GOV-006 măsoară un profil neutru. Găsiți chitanța originală prin [sursă bibliotecă](README.md#shared-library-source) și utilizați acceptarea locală de mai sus pentru acest consumator.
 
 <details>
-<summary>GOV-006 — complete receipt identity</summary>
+<summary>GOV-006 — identitatea completă a primirii</summary>
 
 ```text
 Library coordinate: atf.api:atf-governance-kit:1.0.0-g2
@@ -40,7 +40,7 @@ Receipt SHA-256: 222f20f65a39a2a6b1eeeb98169f18d4599b59e8e1ea8e793dfead764b9c10c
 </details>
 
 <details>
-<summary>Identity — publication hashes and source seal</summary>
+<summary>Identitate — hașișuri de publicare și sigiliu sursă</summary>
 
 ```text
 JAR SHA-256: 1cfe8f7ed00d95f2b7c7774777999b4352700ebd5081dc2089a7c3dfa7ffd380
@@ -50,12 +50,12 @@ Source seal: 3fccaf7e3ddd67f94bd0a7b302a476b41c40531572c0c1c31801f6c3e5c27c8a
 
 </details>
 
-## Verifiable contract
+## Contract verificabil
 
-A wrong root, empty required inventory or unexecuted mandatory rule ID must stop verification. Findings retain the rule code, path, line, observation, requirement and repair hint.
+O rădăcină greșită, inventar necesar gol sau regula obligatorie neexecutată ID trebuie să oprească verificarea. Constatări păstrează codul de regulă, calea, linia, observare, cerință și indiciu de reparații.
 
-Local tests invoke shared rules and retain their negative fixtures. Add a project-specific rule explicitly; it must not replace the required shared rule set.
+Testele locale invocă reguli comune și păstrează elementele lor negative. Adăugați în mod explicit o regulă specifică proiectului; aceasta nu trebuie să înlocuiască norma comună prevăzută.
 
-## Maintenance
+## Întreținere
 
-See the [distribution and acceptance contract](../docs/governance/ATF_Governance_Library.md) for ownership, loaded-binary verification and evidence limits. Maintain algorithm changes and their regressions at the producer; product policies remain local.
+A se vedea [contract de distribuție și acceptare](../docs/governance/ATF_Governance_Library.md) pentru proprietatea, verificarea încărcată-binară și limitele de probe. Menține modificările algoritmice și regresiile lor la producător; politicile de produs rămân locale.

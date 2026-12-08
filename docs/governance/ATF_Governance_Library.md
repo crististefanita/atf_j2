@@ -1,63 +1,63 @@
-# Governance library and J2 policy
+# Biblioteca de guvernanță și politica J2
 
-## At a glance
+## Pe scurt
 
-The published Governance Kit owns reusable documentation and Maven rules. Native J2 wrappers retain local selection, project policy, negative inputs and acceptance.
+Kitul de Guvernanță publicat deține documente reutilizabile și reguli Maven. Ambalajele Native J2 păstrează selecția locală, politica de proiect, intrările negative și acceptarea.
 
-| Layer | Shared mechanism | Local responsibility |
+| Strat | Mecanismul partajat | Responsabilitatea locală |
 |---|---|---|
-| Documentation | Style, prose, diagrams, structure, anchors and links | Language, inventory and maintained locations |
-| Maven compatibility | Exact admitted version substitutions | Qualified owner/dependency tuples |
-| Identity | Loaded archive identity | Selected pair, hashes and source seal |
-| Acceptance | Actionable diagnostics | Native verdict and required rule coverage |
+| Documentație | Stil, proza, diagrame, structura, ancore si link-uri | Locații lingvistice, de inventariere și întreținute |
+| Compatibilitatea cu Maven | Substituiri pentru versiuni admise exact | Proprietar calificat/tuple de dependență |
+| Identitate | Identitatea arhivei încărcate | Pereche selectată, hașișuri și sigiliu sursă |
+| Acceptarea | Diagnostice acționale | Verdictul nativ și acoperirea obligatorie a normelor |
 
-## Verification flow
+## Fluxul de verificare
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Policy["J2 profile"] -->|configures| Kit["Governance Kit JAR"]
-    Sources["Explicit inventory"] -->|supplies| Kit
-    Kit -->|returns| Findings["Diagnostics"]
-    Findings -->|checked by| Native["Native wrappers"]
+    Policy["Profilul J2"] -->|configurări| Kit["Kit de guvernare JAR"]
+    Sources["Inventar explicit"] -->|provizii| Kit
+    Kit -->|întoarce| Findings["Diagnostice"]
+    Findings -->|verificat de| Native["Ambalaje native"]
 ```
 
 <details>
-<summary><strong>Legend — ownership and evidence</strong></summary>
+<summary><strong>Legendă — proprietate și probe</strong></summary>
 
-- The library owns algorithms and remediation vocabulary.
-- J2 owns inventory, exclusions, required checks and native verdicts.
-- Producer qualification is retained separately from consumer execution.
+- Biblioteca deține algoritmi și vocabular de remediere.
+- J2 deține inventarul, excluderea, controalele necesare și verdictele native.
+- Calificarea producătorilor este menținută separat de executarea de către consumatori.
 
 </details>
 
 <details>
-<summary><strong>References — contract sources</strong></summary>
+<summary><strong>Referințe — surse contractuale</strong></summary>
 
-[Published guide](../../lib/README.Governance.md) · [Native selection](../../atf-tests/README.md) · [Policy](../../config/atf-governance-policy.json).
+[Ghid publicat](../../lib/README.Governance.md) · [Selecție nativă](../../atf-tests/README.md) · [Politică](../../config/atf-governance-policy.json).
 
 </details>
 
-## Admission
+## Admiterea
 
-- Require a physical JAR/POM pair, its declared coordinate and recorded hashes.
-- Verify the actual loaded class origin; do not satisfy a binary test by loading producer classes.
-- Reject a missing mandatory inventory or wrapper. A producer's native count is not local execution evidence.
-- Keep bad and repaired fixtures, including configuration relocation and exact compatibility tuples.
+- Necesită o pereche de JAR/POM fizică, coordonate declarate și hașișuri înregistrate.
+- Verificați originea reală a clasei încărcate; nu satisfaceți un test binar prin încărcarea claselor de producători.
+- Refuză un inventar sau ambalaj care lipsește. Numărul nativ al producătorului nu este o dovadă de execuție locală.
+- Păstrați instalații de reparații și rele, inclusiv relocarea configurației și tuplele de compatibilitate exacte.
 
-## Local structure
+## Structura locală
 
-Runtime configuration belongs in config; library provenance belongs in lib. Source-import history remains in config/provenance with its original byte hash and explicit historical role.
+Configurația de timp de execuție aparține în config; proveniența bibliotecii aparține lib. Istoria importului de surse rămâne în config/provenance cu rolul său istoric original de octet hash și explicit.
 
-[Workspace rules](../execution/ATF_Workspace_Rules.md) are maintained under docs, with no root AGENTS copy. [Open documentation criteria](../feedback/quality/ATF_Documentation_Feedback.md) remain distinct from established contracts.
+[Regulile spațiului de lucru](../execution/ATF_Workspace_Rules.md) sunt menținute sub docuri, fără copie AGENTS rădăcină. [Criterii de documentare deschise](../feedback/quality/ATF_Documentation_Feedback.md) rămâne distinct de contractele stabilite.
 
-[Evidence review](ATF_Evidence_Review.md) separates library findings, native verdicts and the local LangGraph pilot.
+[Revizuirea probelor](ATF_Evidence_Review.md) separă descoperirile bibliotecii, verdictele native și pilotul local LangGraph .
 
-## Trace a rule to the active owner
+## Urmăriți o regulă pentru proprietarul activ
 
-| Review question | Source of truth |
+| Întrebare de revizuire | Sursa adevărului |
 |---|---|
-| Which implementation is loaded? | [Root POM](../../pom.xml), [binary provenance](../../lib/library-provenance.json) and the [adoption test](../../atf-tests/src/test/java/atf/libraries/governance/GovernanceLibraryAdoptionTest.java) |
-| What counts as a governed document? | [Native discovery and profile](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationGovernanceSupport.java). It includes package READMEs and Markdown under declared module docs directories. |
-| Who checks that claims match J2? | [Local layout and version tests](../../atf-tests/src/test/java/atf/j2/governance/J2DocumentationGovernanceTest.java) and [diagram contract tests](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/J2DiagramContractTest.java) |
-| Where does a portable rule defect belong? | J0's library and producer regressions. J2 records the observed consumer failure and verifies the selected replacement pair. |
+| Care este implementarea încărcată? | [Rădăcină POM](../../pom.xml), [proveniență binară](../../lib/library-provenance.json) și [Testul de adoptare](../../atf-tests/src/test/java/atf/libraries/governance/GovernanceLibraryAdoptionTest.java) |
+| Ce contează ca document reglementat? | [Descoperire și profil nativ](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationGovernanceSupport.java). Acesta include pachetul READMEs și Markdown sub directoarele de documente ale modulului declarate. |
+| Cine verifică că cererile se potrivesc cu J2? | [Teste de dispunere și versiune locală](../../atf-tests/src/test/java/atf/j2/governance/J2DocumentationGovernanceTest.java) și [încercări contractuale diagrame](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/J2DiagramContractTest.java) |
+| Unde este locul unui defect portabil de reglementare? | J2 înregistrează eșecul observat al consumatorului și verifică perechea de înlocuire selectată. |

@@ -1,96 +1,96 @@
-# Eventuate laboratory recipe
+# Configurarea laboratorului Eventuate
 
-## At a glance
+## Pe scurt
 
-The recipe reuses remote Kafka and starts explicitly owned resources. Choose the smallest route that answers your question.
+Rețeta reutilizează brokerul Kafka la distanță și pornește numai resursele care aparțin explicit laboratorului. Alegeți traseul minim care răspunde la întrebarea de verificare.
 
-| Route | What it can prove |
+| Traseu | Ce poate demonstra |
 |---|---|
-| Database only | The owned MySQL service can start. |
-| Infrastructure probe | The probes can use real Kafka and MySQL with a synthetic business event. |
-| Native application selection | A prepared Eventuate invocation produces original HTTP, Kafka and SQL evidence for the [publication gate](../docs/reporting/ATF_Publication_Gate.md). |
+| Numai baza de date | Serviciul MySQL al laboratorului poate porni. |
+| Probă de infrastructură | Probele folosesc Kafka și MySQL reale cu un eveniment de business sintetic. |
+| Selecție nativă a aplicației | O invocare Eventuate într-un laborator pregătit furnizează dovezi originale HTTP, Kafka și SQL pentru [calificarea publicării](../docs/reporting/ATF_Publication_Gate.md). |
 
-| Network path | Address and purpose |
+| Traseu de rețea | Adresă și scop |
 |---|---|
-| VM to Podman | 192.168.56.1:8888; existing lab API |
-| VM to Kafka | 192.168.56.1:19092; distinct external bridge |
-| Container to Kafka | atf-j2-kafka:29092 on the existing network |
-| Container to SQL | atf-j2-eventuate-db:3306; SELECT-only atf_reader, no public host port |
+| VM către Podman | 192.168.56.1:8888, API-ul existent al laboratorului |
+| VM către Kafka | 192.168.56.1:19092, puntea externă separată |
+| Container către Kafka | atf-j2-kafka:29092 în rețeaua existentă |
+| Container către SQL | atf-j2-eventuate-db:3306, utilizatorul atf_reader cu drept de SELECT și port disponibil numai în rețeaua internă |
 
-## Reusable entry points
+## Puncte de intrare reutilizabile
 
-| Entry | Responsibility |
+| Punct de intrare | Responsabilitate |
 |---|---|
-| [Profile](config/eventuate-live.json) | Pinned upstream commit, image digests, owner and memory limits |
-| [Build](Build-EventuateApplication.ps1) | Exact upstream archive, Linux Gradle build and TMP hashes |
-| [Start](Start-EventuateLive.ps1) | Owned database; optional application/CDC startup |
-| [Readiness](Wait-EventuateApplication.ps1) | Read-only HTTP/CDC health and leader qualification within the existing startup budget |
-| [Export](scripts/Export-EventuateRuntime.ps1) | Java runtime, explicit YAML and byte-exact manifest |
-| [Probe](Run-EventuateAcceptance.ps1) | Small real Kafka/MySQL probe with a synthetic business event |
-| [Offline components](tests/Test-EventuateSetupComponents.ps1) | Profile, memory gate and primary/secondary receipt failures |
+| [Profil](config/eventuate-live.json) | Commit fixat din amonte, amprentele imaginilor, proprietarul și limitele de memorie |
+| [Compilare](Build-EventuateApplication.ps1) | Arhiva exactă din amonte, compilarea Gradle pe Linux și hash-urile din TMP |
+| [Pornire](Start-EventuateLive.ps1) | Baza de date proprie și pornirea opțională a aplicației și CDC |
+| [Verificarea disponibilității](Wait-EventuateApplication.ps1) | Starea HTTP și CDC în citire, plus calificarea liderului în bugetul de pornire existent |
+| [Export](scripts/Export-EventuateRuntime.ps1) | Runtime Java, YAML explicit și manifest exact la nivel de octet |
+| [Probă](Run-EventuateAcceptance.ps1) | Probă restrânsă pe Kafka și MySQL reale, cu un eveniment de business sintetic |
+| [Componente offline](tests/Test-EventuateSetupComponents.ps1) | Profil, controlul memoriei și eșecurile primare sau secundare la consemnarea rezultatului |
 
-Scripts run silently without elevation prompts or new windows. Provide a fresh TMP OutputDirectory for each command and retain its ATF_SETUP_RECEIPT. The scripts refuse foreign specifications and operate on explicitly owned resources.
+Scripturile rulează silențios, fără cereri de elevare sau ferestre noi. Furnizați fiecărei comenzi un OutputDirectory nou în TMP și păstrați ATF_SETUP_RECEIPT. Scripturile validează specificația și operează doar resursele explicit atribuite laboratorului.
 
-## Incremental execution
+## Execuție incrementală
 
 ~~~powershell
 ./atf-setup/Start-EventuateLive.ps1 -DatabaseOnly -OutputDirectory "$env:TEMP/atf-eventuate-db-<unique>"
 ./atf-setup/tests/Test-EventuateSetupComponents.ps1 -OutputDirectory "$env:TEMP/atf-eventuate-offline-<unique>"
 ~~~
 
-Replace the placeholder with a fresh identifier.
+Înlocuiți substituentul cu un identificator nou.
 
 <details>
-<summary><strong>Run the infrastructure probe</strong></summary>
+<summary><strong>Rulați proba de infrastructură</strong></summary>
 
-- Compile the consumer tests in TMP.
-- Pass the original SurefireXml and a fresh OutputDirectory to Export-EventuateRuntime. It resolves the complete surefire.test.class.path.
-- Pass the exported RuntimeDirectory and another fresh OutputDirectory to Run-EventuateAcceptance.
+- Compilați testele consumatorului în TMP.
+- Transmiteți fișierul SurefireXml original și un OutputDirectory nou către Export-EventuateRuntime. Scriptul rezolvă valoarea completă a proprietății surefire.test.class.path.
+- Transmiteți RuntimeDirectory exportat și încă un OutputDirectory nou către Run-EventuateAcceptance.
 
 </details>
 
-| Operation | Minimum available memory |
+| Operație | Memorie minimă disponibilă |
 |---|---:|
-| Upstream build | 1,800 MiB |
-| Database only | 768 MiB |
-| Small probe | 512 MiB |
-| Complete application | 2,560 MiB |
+| Compilarea din amonte | 1,800 MiB |
+| Numai baza de date | 768 MiB |
+| Probă restrânsă | 512 MiB |
+| Aplicația completă | 2,560 MiB |
 
-The gate reads MemAvailable and refuses insufficient budget. Container limits do not guarantee every application/CDC combination fits. Never stop foreign containers to satisfy this gate.
+Controlul citește MemAvailable și refuză pornirea dacă memoria disponibilă este insuficientă. Limitele containerelor se verifică pentru combinația concretă dintre aplicație și CDC. Păstrați containerele care aparțin altor lucrări în funcțiune.
 
-## Report and application boundaries
+## Limitele raportării și ale aplicației
 
-[eventuate-report.yaml](config/eventuate-report.yaml) is exported as config/atf.yaml, included in hashes and passed explicitly. Assertions retain 240 characters and generic body capture 12,000. The infrastructure oracle compares exact identities/counts in both Extent/fallback; truncation or changed verdict fails acceptance.
+[eventuate-report.yaml](config/eventuate-report.yaml) se exportă ca config/atf.yaml, intră în calculul hash-urilor și se transmite explicit. Aserțiunile afișează 240 de caractere, iar captura generică a corpului are limita de 12,000. Verificarea infrastructurii compară exact identitățile și contoarele în Extent și în motorul alternativ, iar trunchierea sau schimbarea verdictului determină refuzul.
 
-- Receipts separate execution verdict, artifact audits and application NOT_RUN. Publication keeps the outcome of a completed SELECT.
+- Fișele separă verdictul execuției, auditul artefactelor și starea aplicației NOT_RUN. Un SELECT încheiat își păstrează rezultatul la publicare.
 
-- The small real infrastructure path has historical proof. Current execution needs its own receipt, and STARTED_REQUIRES_READINESS still requires saga acceptance.
-- [Open application criteria](../docs/feedback/runtime/ATF_Eventuate_Feedback.md) track readiness, the pinned schema, individual and suite cases, and cleanup. [Host and VM setup](prerequisites/README_Remote_Host.md) describes networking and elevation. The [setup contract](../docs/execution/ATF_Setup_Contract.md) defines the operational boundary.
+- Proba restrânsă de infrastructură are dovezi istorice. O execuție curentă cere propria fișă, iar STARTED_REQUIRES_READINESS precedă acceptarea sagăi.
+- [Criteriile deschise ale aplicației](../docs/feedback/runtime/ATF_Eventuate_Feedback.md) urmăresc disponibilitatea, schema fixată, scenariile individuale și suita, precum și curățarea. [Configurarea gazdei și a VM-ului](prerequisites/README_Remote_Host.md) descrie pașii de rețea și elevare. [Contractul de configurare](../docs/execution/ATF_Setup_Contract.md) definește limitele operaționale.
 
-## Native application selections
+## Selecții native ale aplicației
 
-Compile and install the affected reactor in an owned TMP checkout and private Maven repository.
+Compilați și instalați reactorul afectat dintr-un checkout dedicat în TMP, cu un depozit Maven privat.
 
-| Step | Inputs | Retain |
+| Pas | Intrări | Ce se păstrează |
 |---|---|---|
-| [Seal the runtime](Prepare-EventuateSelectionRuntime.ps1) | MavenHome, MavenRepository, original SurefireXml and fresh OutputDirectory | Compiled classes, dependencies, configuration and source identity |
-| [Execute one selection](Run-RemoteEventuateSelection.ps1) | RuntimeDirectory, Selection, Renderer and fresh OutputDirectory | Original Surefire XML, log, HTML and report-owner sidecar after flush |
-| [Qualify the originals](Review-EventuateSelection.ps1) | RuntimeDirectory, Selection and OriginalRunDirectory | Qualification result and, with PublicDirectory, whitelisted copies |
+| [Sigilați runtime-ul](Prepare-EventuateSelectionRuntime.ps1) | MavenHome, MavenRepository, SurefireXml original și OutputDirectory nou | Clasele compilate, dependențele, configurația și identitatea sursei |
+| [Executați o selecție](Run-RemoteEventuateSelection.ps1) | RuntimeDirectory, Selection, Renderer și OutputDirectory nou | XML-ul Surefire, jurnalul, HTML-ul original și fișierul însoțitor al raportului după scriere |
+| [Calificați originalele](Review-EventuateSelection.ps1) | RuntimeDirectory, Selection și OriginalRunDirectory | Rezultatul calificării și, cu PublicDirectory, copiile din lista permisă |
 
-Use live-approved, live-insufficient, live-unknown or live-suite for the application. The mock-suite selection retains fixture provenance.
+Pentru aplicație folosiți live-approved, live-insufficient, live-unknown sau live-suite. Selecția mock-suite păstrează proveniența datelor de test.
 
-| Guardrail | Contract |
+| Control | Contract |
 |---|---|
-| Runtime capsule | Exact archive/manifest hashes and unchanged authored inputs; no cache-origin rewriting |
-| Native runner | Fresh owned container, reviewed network and pinned JRE; no replacement or foreign process shutdown |
-| Cleanup authority | [Explicit grants](scripts/Initialize-EventuateCleanup.ps1) after application tables exist; SELECT/DELETE on three tables |
-| Negative readiness | Probe orders-unavailable points only the test's health endpoint at a closed loopback port; no service is stopped |
-| Failure cleanup | Probe after-witness injects a test-side exception after real terminal Kafka and SQL capture; original native FAIL remains FAIL |
+| Pachetul de execuție | Hash-urile exacte ale arhivei și manifestului, plus intrările sursă nemodificate. Originea cache-ului se păstrează. |
+| Rularea nativă | Container nou atribuit execuției, rețea verificată și JRE fixat. Procesele străine rămân intacte. |
+| Dreptul de curățare | [Permisiuni explicite](scripts/Initialize-EventuateCleanup.ps1) după crearea tabelelor aplicației, cu SELECT și DELETE pe trei tabele |
+| Probă de refuz înainte de execuție | Proba orders-unavailable direcționează numai endpointul de stare al testului către un port loopback închis. Serviciile continuă să funcționeze. |
+| Curățarea la eșec | Proba after-witness injectează o excepție în test după capturarea efectelor finale reale din Kafka și SQL. Verdictul nativ original rămâne FAIL. |
 
-- The normal business budget remains 15 seconds and the read bound remains 2 seconds. Cleanup uses the existing read bound and preserves uncertain in-flight effects; it never broad-deletes a customer's data or replays POST.
+- Bugetul de business rămâne 15 secunde, iar limita de citire rămâne 2 secunde. Curățarea respectă limita de citire existentă, păstrează efectele încă incerte și operează numai asupra identităților exacte ale cazului. POST-ul rămâne o operațiune cu o singură trimitere.
 
-- Set ATF_EVENTUATE_CLEANUP_PASSWORD locally to a private 20-128 character base64url value. Run Initialize-EventuateCleanup once the owned schema is ready to set the account password and grant the scoped permissions. Use the same value for LIVE selections and reconciliation.
+- Setați local ATF_EVENTUATE_CLEANUP_PASSWORD la o valoare privată de 20-128 de caractere în format base64url. După pregătirea schemei, rulați Initialize-EventuateCleanup pentru a seta parola contului și permisiunile limitate. Folosiți aceeași valoare la selecțiile LIVE și reconciliere.
 
-- [Explicit owned-data reconciliation](Reconcile-EventuateOwnedData.ps1) takes RuntimeDirectory, OriginalRunDirectory and fresh OutputDirectory. It verifies the original failed run, observes exact identities within the existing read bound and writes a separate cleanup receipt; original XML/HTML and native FAIL remain unchanged.
+- [Reconcilierea explicită a datelor cazului](Reconcile-EventuateOwnedData.ps1) primește RuntimeDirectory, OriginalRunDirectory și un OutputDirectory nou. Verifică execuția originală eșuată, observă identitățile exacte în limita de citire existentă și scrie o fișă separată. XML-ul și HTML-ul originale păstrează verdictul nativ FAIL.
 
-- [Recover-EventuateApplication](scripts/Recover-EventuateApplication.ps1) is an explicit read-only recovery of a completed owned upstream build. It checks the pinned source tree, records any strict UTF-8 CRLF-only transformations and hashes the actual JARs; recovery is not a fresh reproducible compilation claim.
+- [Recover-EventuateApplication](scripts/Recover-EventuateApplication.ps1) recuperează în citire o compilare din amonte deja finalizată, atribuită laboratorului. Verifică arborele sursă fixat, consemnează transformările strict UTF-8 limitate la CRLF și calculează hash-urile JAR-urilor efective. Dovada califică recuperarea compilării existente.

@@ -1,82 +1,82 @@
-# Validation — response contracts and decisions
+# Validare — contractele răspunsurilor și decizii
 
-## At a glance
+## Pe scurt
 
-Validation produces a decision from Core response facts and a caller-owned contract. A neutral publication port receives the evaluated rows and verdict.
+Modulul stabilește o decizie din faptele răspunsului Core și contractul definit de apelant. Un port neutru de publicare primește rândurile evaluate și verdictul.
 
-| Boundary | Entry point |
+| Limită | Punct de intrare |
 |---|---|
-| Response rules and schema resource lookup | [contract](src/main/java/atf/validation/contract) |
-| One evaluation and strict/warning policy | [evaluation](src/main/java/atf/validation/evaluation) |
-| Renderer-neutral publication | [ResponseContractReporter](src/main/java/atf/validation/publishing/ResponseContractReporter.java) |
-| Evaluation of captured AI fields | [AiEvaluationEvaluator](src/main/java/atf/validation/ai/AiEvaluationEvaluator.java) |
-| Consumer wiring and examples | [API testing guide](../docs/testing/ATF_Api_Test_Guide.md) |
+| Reguli pentru răspuns și căutarea resurselor de schemă | [Contract](src/main/java/atf/validation/contract) |
+| Evaluare unică și politică strictă sau de avertizare | [Evaluare](src/main/java/atf/validation/evaluation) |
+| Publicare independentă de motorul de randare | [ResponseContractReporter](src/main/java/atf/validation/publishing/ResponseContractReporter.java) |
+| Evaluarea câmpurilor AI capturate | [AiEvaluationEvaluator](src/main/java/atf/validation/ai/AiEvaluationEvaluator.java) |
+| Integrare în consumator și exemple | [Ghidul de testare API](../docs/testing/ATF_Api_Test_Guide.md) |
 
-## From response to decision
+## De la răspuns la decizie
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    subgraph Boundary["Evaluate, decide, publish"]
+    subgraph Boundary["Evaluare, decizie și publicare"]
         direction TB
-        Response["Core response"] -->|supplies facts| Rules["Rule evaluation"]
-        Contract["Case contract"] -->|declares expectations| Rules
-        Rules -->|supplies evaluated rows| Policy["Outcome policy"]
-        Policy -->|through the reporter| Port["Validation sink"]
+        Response["Răspuns Core"] -->|furnizează fapte| Rules["Evaluarea regulilor"]
+        Contract["Contractul cazului"] -->|declară așteptările| Rules
+        Rules -->|furnizează rânduri evaluate| Policy["Politica de rezultat"]
+        Policy -->|prin adaptorul de raportare| Port["Portul de validare"]
     end
 ```
 
 <details>
-<summary><strong>Legend — facts, expectations and publication</strong></summary>
+<summary><strong>Legendă — fapte, așteptări și publicare</strong></summary>
 
-- The case and response provide independent inputs. Each rule uses its full-value comparison contract before display.
-- The policy derives the verdict from evaluated rows. The sink presents those same rows without reevaluation.
-- Validation bounds and redacts display values when recording rows. The comparison result still reflects the full input.
+- Cazul și răspunsul furnizează intrări independente. Fiecare regulă compară valorile complete prin contractul său înainte de afișare.
+- Politica derivă verdictul din rândurile evaluate. Portul afișează aceleași rânduri pe baza evaluării deja efectuate.
+- La înregistrarea rândurilor, modulul limitează și maschează valorile afișate. Rezultatul comparației reflectă intrarea completă.
 
 </details>
 
 <details>
-<summary><strong>References — implementation and controls</strong></summary>
+<summary><strong>Referințe — implementare și controale</strong></summary>
 
 - [Evaluator](src/main/java/atf/validation/evaluation/ValidationEvaluator.java)
-- [Default policy](src/main/java/atf/validation/evaluation/DefaultValidationOutcomePolicy.java)
-- [Recording-port checks](src/test/java/atf/validation/ResponseContractReporterTest.java)
+- [Politica implicită](src/main/java/atf/validation/evaluation/DefaultValidationOutcomePolicy.java)
+- [Verificările portului de înregistrare](src/test/java/atf/validation/ResponseContractReporterTest.java)
 
 </details>
 
-## JSON and schema fidelity
+## Fidelitatea JSON și a schemelor
 
-| Input boundary | Interpretation | Native proof |
+| Limită la intrare | Interpretare | Dovadă nativă |
 |---|---|---|
-| Body and path presence | Distinguish invalid or absent documents, missing paths and explicit JSON null. | [Presence tests](src/test/java/atf/validation/JsonPresenceContractTest.java) |
-| Scalar text and schema equality | Scalar rules compare the full scalar text and refuse containers. Schema enum/const rules compare typed JSON values. | [Scalar tests](src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java) and [schema equality](src/main/java/atf/validation/contract/schema/JsonValueEquality.java) |
-| JSON media type | Parse the type token, including supported structured suffixes and case handling. Parameters cannot supply the media type. | [Media-type tests](src/test/java/atf/validation/media/JsonMediaTypeContractTest.java) |
-| Schema | Refuse unsupported capabilities, bad resources and unresolved references. | [Schema tests](src/test/java/atf/validation/JsonSchemaContractTest.java) |
+| Prezența corpului și a căii | Distinge documentele invalide sau absente, căile lipsă și valorile JSON null explicite. | [Teste de prezență](src/test/java/atf/validation/JsonPresenceContractTest.java) |
+| Textul scalar și egalitatea în schemă | Regulile scalare compară textul complet și refuză containerele. Regulile enum/const ale schemei compară valorile JSON cu tip. | [Teste pentru scalari](src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java) și [egalitate în schemă](src/main/java/atf/validation/contract/schema/JsonValueEquality.java) |
+| Tipul media JSON | Analizează tipul, inclusiv sufixele structurate acceptate și diferențele de majuscule. Tipul media provine din tipul declarat, independent de parametri. | [Teste pentru tipul media](src/test/java/atf/validation/media/JsonMediaTypeContractTest.java) |
+| Schemă | Refuză funcționalitățile neacceptate, resursele invalide și referințele care nu se pot rezolva. | [Teste de schemă](src/test/java/atf/validation/JsonSchemaContractTest.java) |
 
-[Schema capabilities](src/main/java/atf/validation/contract/schema/JsonSchemaCapabilities.java) and [typed equality](src/main/java/atf/validation/contract/schema/JsonValueEquality.java) define the implemented subset.
+[Funcționalitățile schemei](src/main/java/atf/validation/contract/schema/JsonSchemaCapabilities.java) și [egalitatea valorilor cu tip](src/main/java/atf/validation/contract/schema/JsonValueEquality.java) definesc subsetul implementat.
 
-## Decision and audit
+## Decizie și audit
 
-| Selection | Failed comparisons |
+| Selecție | Comparații eșuate |
 |---|---|
-| Strict, the J2 default | FAIL. The publisher emits the decision before throwing when the caller requests fail-fast. |
-| Explicit warning | WARNING. Failed comparisons remain visible. |
-| JUnit-owned assertion policy | The caller may receive the published decision with throwOnFailure disabled and assert it independently. |
+| Strictă, implicită în J2 | FAIL. Când apelantul solicită oprire la primul eșec, publicatorul transmite decizia înainte de a arunca excepția. |
+| Avertizare explicită | WARNING. Comparațiile eșuate rămân vizibile. |
+| Politica de aserțiuni a JUnit | Apelantul poate primi decizia publicată cu throwOnFailure dezactivat și o poate verifica independent. |
 
-- ResponseContract refuses empty rule sets and repeated evaluation.
-- An evaluation exception remains primary when publishing its diagnostic or closing the scope also fails.
-- Assertions use the J2 240-character preview. Body previews have their own bound.
+- ResponseContract refuză seturile goale de reguli și evaluarea repetată.
+- O excepție de evaluare rămâne cauza principală chiar dacă eșuează și publicarea diagnosticului ori închiderea resursei.
+- Aserțiunile folosesc previzualizarea de 240 de caractere din J2. Previzualizarea corpului are o limită proprie.
 
-[Reporting consumption](../docs/reporting/ATF_Reporting_Consumer.md) owns the adapter boundary.
+[Integrarea Reporting](../docs/reporting/ATF_Reporting_Consumer.md) definește limita adaptorului.
 
-## Evaluate captured AI fields
+## Evaluarea câmpurilor AI capturate
 
-[AiEvaluationEvaluator](src/main/java/atf/validation/ai/AiEvaluationEvaluator.java) consumes case-owned field expectations, observed fields and supplied invocation/source metadata. It returns field comparisons, a weighted score and hard failures, including missing required grounding. Invocation and retrieval belong to the caller.
+[AiEvaluationEvaluator](src/main/java/atf/validation/ai/AiEvaluationEvaluator.java) primește așteptările pentru câmpuri definite de caz, câmpurile observate și metadatele invocării și ale sursei. El returnează comparații pe câmpuri, un scor ponderat și eșecuri decisive, inclusiv lipsa fundamentării obligatorii în surse. Invocarea și regăsirea informațiilor aparțin apelantului.
 
-[Pure evaluator tests](src/test/java/atf/validation/ai/AiEvaluationEvaluatorTest.java) check field policies and source-reference admission. The [LangGraph pilot](../atf-tests/src/test/review/README.md) has its own captured Eventuate evidence protocol.
+[Testele evaluatorului pur](src/test/java/atf/validation/ai/AiEvaluationEvaluatorTest.java) verifică politicile câmpurilor și admiterea referințelor la sursă. [Pilotul LangGraph](../atf-tests/src/test/review/README.md) are propriul protocol pentru dovezile Eventuate capturate.
 
-## Verification
+## Verificare
 
-Run the selected Validation unit tests in TMP. The [Eventuate API component](../atf-test-eventuate/src/test/java/atf/eventuate/tests/component/EventuateApiContractComponentTest.java) and its [artifact checks](../atf-test-eventuate/src/test/java/atf/eventuate/tests/support/acceptance/ValidationReportAcceptance.java) own rendered consumer acceptance.
+Rulați în TMP testele unitare selectate pentru Validation. [Componenta API Eventuate](../atf-test-eventuate/src/test/java/atf/eventuate/tests/component/EventuateApiContractComponentTest.java) și [verificările artefactului](../atf-test-eventuate/src/test/java/atf/eventuate/tests/support/acceptance/ValidationReportAcceptance.java) confirmă acceptarea raportului randat în consumator.
 
-[Validation feedback](../docs/feedback/libraries/ATF_Validation_Feedback.md) accepts new public counterexamples; demonstrated fixes belong in this contract rather than a completed TODO diary.
+[Feedbackul pentru validare](../docs/feedback/libraries/ATF_Validation_Feedback.md) primește contraexemple noi privind contractul public. Remedierile demonstrate se consemnează în contract.

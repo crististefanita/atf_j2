@@ -1,21 +1,21 @@
-# Test infrastructure annotations
+# Adnotări privind infrastructura de încercare
 
-## At a glance
+## Pe scurt
 
-Test Kit classifies native tests and supplies audited assertion infrastructure. Consumer annotations compose that public contract with a local lifecycle adapter.
+Kitul de testare clasifică infrastructura de afisare auditata a testelor si a proviziilor native. Adnotarile consumatorilor compun acel contract public cu un adaptor local pentru ciclul de viata.
 
-| Category | Reporting expectation |
+| Categorie | Anunțuri de raportare |
 |---|---|
-| Unit | A focused native contract; no automatic Extent requirement |
-| Component | Explicit expected/actual comparisons in the standard collapsible audit |
-| Integration suite | Finite selection and one correctly owned report scope where configured |
-| LIVE E2E | Explicit opt-in and actual application evidence |
+| Unitate | Un contract nativ concentrat; nicio cerință privind extinderea automată |
+| Componentă | Comparații explicite/actuale în auditul standard care poate fi prăbușit |
+| Suită de integrare | Selecție finită și un domeniu de aplicare corect de raport deținut în cazul în care configurat |
+| LIVE E2E | Dovezi explicite privind optarea și aplicarea efectivă |
 
-## Consumer adapters
+## Adaptoare pentru consumatori
 
-- Eventuate annotations bind the application extension and invocation-scoped collector.
-- SQL annotations bind native JDBC component evidence and recorded comparisons.
-- A composed annotation must resolve to exactly one test layer; imports and meta-annotation graphs remain visible to governance.
-- A suite does not inherit acceptance from another consumer or from an unexecuted class in a dependency.
+- Adnotările de eveniment leagă extensia de aplicare și colectorul cu scop de invocare.
+- Adnotările SQL leagă probele componente native JDBC și comparările înregistrate.
+- O adnotare compusă trebuie să se ocupe de un singur strat de testare; graficele privind importurile și metaanotarea rămân vizibile pentru guvernanță.
+- O suită nu moștenește acceptarea de la un alt consumator sau de la o clasă neexecutată în dependență.
 
-[Test Kit guide](../../lib/README.TestKit.md), [native selections](ATF_Testing_Guide.md) and [governance](../../atf-tests/README.md) own the detailed boundaries.
+[Ghid Kit de încercare](../../lib/README.TestKit.md), [selecții native](ATF_Testing_Guide.md) și [guvernanță](../../atf-tests/README.md) dețin limitele detaliate.

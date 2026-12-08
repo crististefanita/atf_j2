@@ -1,47 +1,47 @@
-# Setup — explicit laboratory provisioning
+# Configurare
 
-## At a glance
+## Pe scurt
 
-Setup owns reusable silent PowerShell recipes, configuration and native infrastructure receipts. Maven inventories this POM module without starting services, installing software or requesting elevation. Existing Podman and foreign containers stay active.
+Setare detine reutilizabile reutilizabile retete PowerShell retaine, configurare si chitante de infrastructura nativ. Maven inventariaza acest modul POM fara servicii de pornire, instalarea software-ului sau solicitarea de elevație. existente Podman si containere straine raman active.
 
-| Boundary | Entry point |
+| Limite | Punct de intrare |
 |---|---|
-| Prerequisites | [Host tools](prerequisites/README.md) and [physical host/VM recipe](prerequisites/README_Remote_Host.md) |
-| Local engine/Kafka | [Setup](Setup.ps1) and [local profile](config/local.json) |
-| Remote Podman | [Setup-RemotePodman](Setup-RemotePodman.ps1) and [profile](config/remote-podman.json) |
-| Remote Kafka | [Setup-RemoteKafka](Setup-RemoteKafka.ps1) and [profile](config/remote-kafka.json) |
-| Application laboratory | [Eventuate recipe](README_Eventuate.md) |
-| Offline contracts | [Test-SetupContracts](tests/Test-SetupContracts.ps1) and [components](tests/Test-SetupComponents.ps1) |
+| Condiții prealabile | [Unelte-gazdă](prerequisites/README.md) și [gazdă fizică/VM rețetă](prerequisites/README_Remote_Host.md) |
+| Motor local/Kafka | [Configurare](Setup.ps1) și [profil local](config/local.json) |
+| Podman la distanță | [Configurare-RemotePodman](Setup-RemotePodman.ps1) și [profil](config/remote-podman.json) |
+| Kafka distant | [Configurare-RemoteKafka](Setup-RemoteKafka.ps1) și [profil](config/remote-kafka.json) |
+| Laborator de aplicare | [Rețetă de eventuare](README_Eventuate.md) |
+| Contracte offline | [Test -SetupContracts](tests/Test-SetupContracts.ps1) și [componente](tests/Test-SetupComponents.ps1) |
 
-## Silent execution and evidence
+## Execuție silențioasă și probe
 
-- Run prerequisite installation from a PowerShell 7.4+ session already opened as administrator.
-- Folder ACLs do not elevate a process.
-- Scripts never invoke RunAs, open windows, change execution policy or restart Windows.
-- Missing privileges, required restart and failed engines stop with a nonzero result and TMP diagnostics.
+- Rulați instalarea prealabilă de la o sesiune PowerShell 7.4+ deja deschisă ca administrator.
+- Dosarul ACLs nu ridică un proces.
+- Scripturile nu invocă niciodată RunAs, ferestre deschise, schimbare politică de execuție sau repornirea Windows-ului.
+- Privilegiile lipsă, repornirea necesară și motoarele eșuate se opresc cu un rezultat non-zero și diagnosticul TMP .
 
 ~~~powershell
 ./atf-setup/Setup.ps1 -InstallPrerequisites
 ~~~
 
-After prerequisites, run without the switch. [Status collection](scripts/Get-SetupStatus.ps1) records boot, WSL and engine observations. setup.json retains failed stages and identifies work that never ran.
+După premise, executați fără comutator. [Colectarea statutului](scripts/Get-SetupStatus.ps1) înregistrări boot, WSL QXXQ și observațiile motorului. setup.json păstrează etapele eșuate și identifică munca care nu a funcționat niciodată.
 
-## Remote Podman from the VM
+## Podman la distanță de VM
 
-The [physical host recipe](prerequisites/README_Remote_Host.md) owns the recorded versions and network addresses. Profiles select the engine explicitly.
+[rețetă gazdă fizică](prerequisites/README_Remote_Host.md) deține versiunile înregistrate și adresele de rețea. Profilele selectează motorul în mod explicit.
 
 ~~~powershell
 ./atf-setup/Setup-RemotePodman.ps1
 ./atf-setup/tests/Test-RemotePodmanE2e.ps1
 ~~~
 
-| Check | What passes |
+| Verificat | Ce trece |
 |---|---|
-| Named connection | The exact configured endpoint is reused or created when missing. |
-| Real smoke | The pinned network-isolated container exits correctly and --rm cleanup is confirmed. |
-| Repeatability | Two independent smoke probes use the same selected engine. Offline components cover wrong/rootful engines and foreign connections. |
+| Conexiune numită | Obiectivul exact configurat este reutilizat sau creat atunci când lipsește. |
+| Fum real | Containerul izolat de rețea este scos corect și -- curățarea rm este confirmată. |
+| Repetabilitate | Două sonde independente de fum folosesc același motor selectat. Componentele offline acoperă motoarele greșite/root și conexiunile străine. |
 
-## Kafka provisioning and external acceptance
+## Furnizarea de servicii Kafka și acceptarea externă
 
 ~~~powershell
 ./atf-setup/scripts/Start-Kafka.ps1 -ConfigPath ./atf-setup/config/remote-kafka.json
@@ -51,16 +51,16 @@ The [physical host recipe](prerequisites/README_Remote_Host.md) owns the recorde
 ./atf-setup/tests/Test-RemoteKafkaE2e.ps1
 ~~~
 
-| Stage | Required evidence |
+| Etape | Dovezi necesare |
 |---|---|
-| Start | Pinned image, matching owner/specification, broker identity and readiness within 60 seconds |
-| InternalOnly | Correlated delivery from the container CLI |
-| External Java client | Hash-checked JARs, correct advertised metadata, producer acknowledgement and matching consumer position/payload |
-| Two-round acceptance | Same broker identity and four independent internal/external probes |
+| Start | Imaginea prinsă, proprietar/specificație corespunzătoare, identitatea brokerului și disponibilitatea în secundele 60 |
+| InternalOnly | Livrare Coraliată din recipientul CLI |
+| Client extern Java | Verificat în hash JARs, metadatele corect publicitare, confirmarea producătorului și corelarea poziției/load-ului de consum |
+| Acceptare în două runde | Aceeași identitate de broker și patru sonde interne/externe independente |
 
-Provisioning uses port 8888. External Kafka metadata and data use port 19092. Preserve API access when configuring Kafka.
+Furnizarea de folosește portul 8888. Metadatele Kafka externe și utilizarea datelor port 19092. Păstrați API acces atunci când configurarea Kafka.
 
-## Offline verification and cleanup
+## Verificarea și curățarea offline
 
 ~~~powershell
 ./atf-setup/tests/Test-SetupContracts.ps1
@@ -69,6 +69,6 @@ Provisioning uses port 8888. External Kafka metadata and data use port 19092. Pr
 ./atf-setup/tests/Test-RemoteKafkaComponents.ps1
 ~~~
 
-The offline scripts check syntax, configuration, receipts and refusal paths. The standalone Java probe is outside Maven source sets and has its own [coverage criterion](../docs/feedback/runtime/ATF_Setup_Feedback.md#setup-probe-coverage-85).
+Scripturile offline verifică sintaxa, configurarea, chitanțele și căile de refuz. Sonda Java independentă este în afara seturilor sursă Maven și are propriul [criteriul de acoperire](../docs/feedback/runtime/ATF_Setup_Feedback.md#setup-probe-coverage-85).
 
-Reuse and cleanup require explicit matching ownership. [Open setup criteria](../docs/feedback/runtime/ATF_Setup_Feedback.md) retain API durability and original-failure preservation. The [Eventuate recipe](README_Eventuate.md) owns application admission and execution.
+Reutilizarea și curățarea necesită o proprietate de potrivire explicită. [Criterii de configurare deschise](../docs/feedback/runtime/ATF_Setup_Feedback.md) păstrează durabilitatea API și conservarea original-failure. [Rețetă de eventuare](README_Eventuate.md) deține admiterea și executarea aplicației.

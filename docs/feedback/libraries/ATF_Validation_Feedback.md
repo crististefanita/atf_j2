@@ -1,14 +1,14 @@
 # Validation — stable contracts and new findings
 
-## At a glance
+## Pe scurt
 
-[Validation](../../../atf-validation/README.md) owns semantic rules and verdicts. Invalid/absent/null distinctions, typed container comparison and media-type classification are implemented contracts, rather than open implementation TODOs.
+[Validare](../../../atf-validation/README.md) detine reguli si verdicte semantice. Distinctii nevalabile/absente/nule, comparatie tip container si clasificare media-tip sunt implementate contracte, mai degrabă decât implementarea deschisa TODOs.
 
-| Responsibility | Owner |
+| Responsabilitate | Responsabil |
 |---|---|
-| Rules, strict/warning and full-value comparison | Validation |
-| Neutral HTTP/JSON and media-type vocabulary | Core |
-| Publication without reevaluation | Neutral Validation port and consumer adapter |
-| Generic rendering and native report regressions | J0 Reporting |
+| Norme, stricte/avertizare și comparație a valorii complete | Validare |
+| HTTPneutru /JSON și vocabularul media-tip | Nucleu |
+| Publicarea fără reevaluare | Portul de validare neutru și adaptorul pentru consumatori |
+| Reformare generică și regresii native ale raportului | J0 Raportarea |
 
-A new criterion needs a public counterexample, impact, owner and independent closure proof. Keep business schemas in their consumer and stable behavior in the module guide; avoid duplicating producer renderer work here.
+Un nou criteriu necesită un contraexemplu public, impact, proprietar și dovezi independente de închidere. Păstrați în rândul consumatorilor lor scheme de afaceri și un comportament stabil în ghidul modulului; evitați dublura producator de lucru aici.

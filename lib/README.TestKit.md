@@ -1,22 +1,22 @@
-# Test Kit — JUnit classification and audit
+# Kit de încercare JUnit clasificare și audit
 
-## At a glance
+## Pe scurt
 
-Kit provides annotations, evaluated comparisons, and a neutral lifecycle. The JAR does not start a browser, broker, or ADB, and does not publish Extent on its own.
+Kitul oferă adnotări, comparații evaluate și un ciclu de viață neutru. JAR nu pornește un browser, broker sau ADBși nu publică Extent pe cont propriu.
 
-| Need | API and limit |
+| Nevoie | API și limită |
 |---|---|
-| Test level | `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest`, `@AtfE2eTest`; classification only, with no automatic launch. |
-| Auditable comparisons | `RecordedAssertions`; the JUnit verdict precedes the 240-character preview, which preserves complete Unicode pairs. |
-| Existing JUnit assertions | `AuditedAssertions` within the adapter scope; lazy diagnostics, original identity and cause. Direct JUnit calls do not become auditable automatically. |
-| Full values | `AssertionValueDisplay` can receive a `Projection` observer with the expected/actual role and redacted text before preview; the consumer owns retention. |
-| Phases and cleanup | `ComponentAuditExtension` / `ComponentAuditAdapter`, `TestRunInitialization`, `FailureAwareCleanup`. |
-| Policies and resources | `Atf*Policy` resolvers; `readResourceUtf8` for classpath/JAR, `requiredPath` for a real file. |
-| Source-language governance | `AtfSourceLanguageScanner` in the selected Test Kit artifact; deterministic Java/MJS comments, identifiers, and recognized diagnostic strings with path/line/construct findings; no file inventory or project-specific exceptions. |
+| Nivelul testului | `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest`, `@AtfE2eTest`; clasificare numai, fără lansare automată. |
+| Comparații auditabile | `RecordedAssertions`; verdictul JUnit precede previzualizarea 240- caracter, care păstrează perechi Unicode complete. |
+| Aserțiuni JUnit existente | `AuditedAssertions` în cadrul domeniului de aplicare adaptor; diagnostice leneșe, identitate originală și cauză. Apelurile directe JUnit nu devin auditabile automat. |
+| Valori complete | `AssertionValueDisplay` poate primi un observator `Projection` cu rolul preconizat/actual și textul redactat înainte de previzualizare; consumatorul deține reținerea. |
+| Faze și curățare | `ComponentAuditExtension` / `ComponentAuditAdapter`, `TestRunInitialization`, `FailureAwareCleanup`. |
+| Politici și resurse | Rezolvatoare `Atf*Policy` ; `readResourceUtf8` pentru clasapath/JAR, `requiredPath` pentru un fișier real. |
+| Guvernanța în limba sursă | `AtfSourceLanguageScanner` în artefactul Kit de testare selectat; comentarii deterministice Java/MJS , identificatori și siruri de caractere de diagnostic recunoscute cu constatări de cale/linie/construcție; nici inventar de fișiere sau excepții specifice proiectului. |
 
-## Minimal example
+## Exemplu minim
 
-The adapter owns the recorder and publishes the result; a mismatch preserves the original JUnit exception:
+Adaptorul deține recorderul și publică rezultatul; o nepotrivire păstrează excepția originală JUnit :
 
 ```java
 import atf.testkit.assertions.RecordedAssertions;
@@ -28,38 +28,38 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 
 <a id="scope-and-integration"></a>
 
-## Scope and integration
+## Domeniul de aplicare și integrarea
 
-- Dependency: `atf.api:atf-test-kit` with the `atf.testkit.version` from the project POM. Use test scope in application modules; compile is justified only for main-scope support in a test module. Do not include Kit in an APK/application.
-- JUnit Jupiter API and Jackson are transitive. The runner declares the `junit-jupiter-engine` and its selection; the level annotation does not replace `@Test` or the consumer extension.
-- For Extent: the adapter sends checks to `AssertionAuditReport`; `AssertionAuditRun` owns the shared session. Kit does not copy the renderer. [Reporting integration](README.Reporting.md#scope-and-integration).
-- `RecordedAssertions.observe(ComponentAuditObservation)` stores immutable facts with the current phase, separately from checks and assertion coverage. The consumer adapter decides whether and how to map them to Reporting; Kit has no Reporting dependency and publishes no renderer.
-- Inject the sanitizer through `AssertionValueDisplay` before preview. The comparison runs once; stored values are bounded and are not a complete archive. Pure units keep their own policy.
-- Scopes and resources are per invocation; close them and preserve the original cause. A local lock does not isolate global policies from external readers.
-- The source-language scanner is used by governance tests only; it is not an application dependency. Each consumer owns its source inventory, localized-data exceptions, and adoption test.
+- Dependență: `atf.api:atf-test-kit` cu `atf.testkit.version` din proiectul POM. Utilizați domeniul de aplicare al testului în modulele de aplicare; compilarea este justificată numai pentru suportul principal-scop într-un modul de încercare. Nu includeți Kit într-o aplicație APK/ QZXZQ.
+- JUnit Jupiter API Și Jackson sunt tranzitive. `junit-jupiter-engine` și selecția acesteia; adnotarea la nivel nu înlocuiește `@Test` sau extinderea consumatorului.
+- Pentru Extent: adaptorul trimite verificări la `AssertionAuditReport`; `AssertionAuditRun` deține sesiunea comună. Kit nu copiare rander. [Integrarea raportării](README.Reporting.md#scope-and-integration).
+- `RecordedAssertions.observe(ComponentAuditObservation)` stochează fapte imuabile în faza actuală, separat de verificarea și acoperirea afirmațiilor. Adaptorul consumatorului decide dacă și cum să le cartografieze la Reporting; Kit nu are nicio dependență de raportare și nu publică niciun rander.
+- Injectați dezinfectantul prin `AssertionValueDisplay` înainte de previzualizare. Comparația se execută o dată; valorile stocate sunt delimitate și nu sunt o arhivă completă. Unitățile pure își păstrează propria politică.
+- Domeniul de aplicare și resursele sunt per invocare; închideți-le și păstrați cauza inițială. O blocare locală nu izolează politicile globale de cititori externi.
+- Scanerul de limbă sursă este utilizat numai prin teste de guvernanță; nu este o dependență de aplicații. Fiecare consumator deține inventarul sursă, excepțiile localizate-date și testul de adoptare.
 
-`AtfTestKitConfigurationLoader` checks `config` for shared or dedicated YAML. Paths stay YAML-relative by default; `testKit.baseDirectory: project` selects the parent of `config` for bounded source/resource resolution.
+`AtfTestKitConfigurationLoader` controale `config` pentru utilizare în comun sau dedicat YAMLCăile rămân. YAML-relativ implicit; `testKit.baseDirectory: project` alege părintele `config` pentru rezoluția de sursă/resursa delimitată.
 
 ---
 
-Record Test Kit findings against its Maven coordinate, version, and JAR/POM hashes. Keep adoption behavior and value-retention checks with the affected J1 module.
+Rezultatele Kit de testare împotriva coordonatei Maven, versiune, și JAR/POM hashes. Păstrați controalele comportamentului de adopție și de reținere valoare cu modulul J1 afectat.
 
-## Discovered launch plan
+## Planul de lansare descoperit
 
-Test Kit provides `TestLaunchContext.capture(context)` and the immutable
-`TestLaunchSnapshot`. The `LauncherSessionListener` observer is discovered through
-SPI; the JUnit launcher is an optional dependency supplied by the runner.
+Kit de testare oferă `TestLaunchContext.capture(context)` și imuabil
+`TestLaunchSnapshot`. Observatorul `LauncherSessionListener` este descoperit prin
+SPI; lansatorul JUnit este o dependență opțională furnizată de către alergător.
 
-- Selectors are associated with the plan configuration; an unrelated request is never reused.
-- Inventory and count come from the filtered `TestPlan` at execution start.
-- Disabled tests are included; later dynamic registrations are counted separately.
-- Scopes restore across nested launches and remain isolated across concurrent launches.
-- A plan from another session retains its inventory but declares missing request provenance; without the observer, capture is absent.
+- Selectoarele sunt asociate cu configurația planului; o cerere neinterzisă nu este niciodată reutilizată.
+- Inventarul și numărul provin de la `TestPlan` filtrat la începutul execuției.
+- Sunt incluse testele dezactivate; înregistrările dinamice ulterioare sunt luate în considerare separat.
+- Domeniul de aplicare restaura peste lansări cuib și să rămână izolate pe lansări concomitente.
+- Un plan dintr-o altă sesiune păstrează inventarul, dar declară proveniența cererii lipsă; fără observator, capturarea este absentă.
 
-Kit depends on neither Reporting nor UI and launches no tests. The consumer owns
-snapshot publication and verifies the selected binary through its own report.
+Kit nu depinde nici de raportare, nici de UI și nu lansează teste.
+publicația instantanee și verifică binarul selectat prin propriul raport.
 
 <a id="shared-library-source"></a>
 
-> **Library source:** [Test Kit · ATF J0](https://github.com/crististefanita/atf_j0/blob/main/lib/README.TestKit.md).
-> This project’s POM, provenance and tests define the consumed version and local acceptance.
+> **Bibliografie sursă:** [Kit de încercare · ATF J0](https://github.com/crististefanita/atf_j0/blob/main/lib/README.TestKit.md).
+> Acest proiect POM, proveniență și teste definesc versiunea consumată și acceptarea locală.

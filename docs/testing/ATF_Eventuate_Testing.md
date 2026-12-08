@@ -1,30 +1,30 @@
-# Eventuate native selections
+# Evenimente selecții native
 
-## At a glance
+## Pe scurt
 
-Eventuate keeps deterministic MOCK, embedded SQL and prepared LIVE suites separate. Each invocation owns expected values, phase-scoped facts and auditable comparisons.
+Eventuatul păstrează separat MOCKdeterministic, SQL încorporat și pregătit suite LIVE separate. Fiecare invocare deține valori așteptate, fapte de fază-scop și comparații auditabile.
 
-| Entry | Selected responsibility | Evidence identity |
+| Intrare | Responsabilitate selectată | Identitatea probelor |
 |---|---|---|
-| [EventuateComponentSuite](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/suites/EventuateComponentSuite.java) | API, convergence and message-evidence fixtures | Finite MOCK routes and MOCK_EVENT_FEED fixture ordinals |
-| [EventuateSqlComponentSuite](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/suites/EventuateSqlComponentSuite.java) | Transaction visibility, identity and JDBC failures | Embedded H2 fixture schema |
-| [Infrastructure probe](../../atf-setup/README_Eventuate.md) | Real Kafka/MySQL connectivity and correlation | Synthetic business event |
-| [EventuateLiveE2eSuite](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/suites/EventuateLiveE2eSuite.java) | Approval, insufficient credit and unknown customer | Application HTTP, terminal Kafka and independent SQL |
+| [EventuateComponentSuite](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/suites/EventuateComponentSuite.java) | API, dispozitive de convergență și de afișare a mesajelor | Trasee finite MOCK și ordinale de fixare MOCK_EVENT_FEED |
+| [EventuateSqlComponentSuite](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/suites/EventuateSqlComponentSuite.java) | Vizibilitatea tranzacției, identitatea și defecțiunile JDBC | Schema de fixare H2 integrată |
+| [Sondă de infrastructură](../../atf-setup/README_Eventuate.md) | Conectivitate și corelare reală Kafka/MySQL | Eveniment de afaceri sintetic |
+| [Eveniment LiveE2eSuit](../../atf-test-eventuate/src/test/java/atf/eventuate/tests/suites/EventuateLiveE2eSuite.java) | Aprobarea, creditul insuficient și clientul necunoscut | Aplicație HTTP, terminal Kafka și independent SQL |
 
-## Terminal evidence
+## Dovezi finale
 
-| Concern | Contract owner |
+| Preocupare | Proprietar contractual |
 |---|---|
-| Terminal HTTP or report evidence missing | [Report projection](../../atf-test-eventuate/src/main/java/atf/eventuate/reporting/README.md) |
-| A read did not converge or lost its timing | [Order convergence](../../atf-test-eventuate/src/main/java/atf/eventuate/await/README.md) |
-| An independent SQL read or cleanup failed | [Eventuate JDBC witnesses](../../atf-test-eventuate/src/main/java/atf/eventuate/sql/README.md) and [owned cleanup](../../atf-test-eventuate/src/main/java/atf/eventuate/live/cleanup/README.md) |
+| Terminal HTTP sau raportează că lipsesc dovezi | [Proiecție de raportare](../../atf-test-eventuate/src/main/java/atf/eventuate/reporting/README.md) |
+| O citire nu a convers sau pierdut calendarul său | [Convergență ordine](../../atf-test-eventuate/src/main/java/atf/eventuate/await/README.md) |
+| O citire sau o curățare independentă SQL a eșuat | [Evenimentul JDBC martori](../../atf-test-eventuate/src/main/java/atf/eventuate/sql/README.md) și [deținut de curățare](../../atf-test-eventuate/src/main/java/atf/eventuate/live/cleanup/README.md) |
 
-## Artifact matrices
+## Matrici de artefact
 
-Select individual classes or an explicit suite. The [report owner's verification map](../../atf-test-eventuate/src/main/java/atf/eventuate/reporting/README.md) identifies independent artifact profiles and the controls for each evidence path.
+Selectați clase individuale sau o suită explicit. [harta de verificare a proprietarului raportului](../../atf-test-eventuate/src/main/java/atf/eventuate/reporting/README.md) identifică profiluri de artefact independente și comenzi pentru fiecare cale de probă.
 
-## Application acceptance
+## Acceptarea cererii
 
-The prepared LIVE cases require actual service/CDC readiness, application schema mapping and independent Kafka/SQL correlation. A synthetic broker event or H2 fixture cannot close [EVT-LOCAL-01](../feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01).
+Cazurile LIVE pregătite necesită service real/ disponibilitateaCDC , cartografierea schemei de aplicare și corelarea independentă Kafka/SQL . Un eveniment broker sintetic sau un dispozitiv H2 nu poate închide [EVT-LOCAL-01](../feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01).
 
-Use the [evidence catalog](ATF_Evidence_Catalog.md) to compare original nominal runs, controlled readiness refusals and cleanup after a native failure.
+Utilizați [catalogul dovezilor](ATF_Evidence_Catalog.md) pentru a compara rulatoarele nominale originale, refuzurile de pregătire controlate și curățare după un eșec nativ.

@@ -1,67 +1,67 @@
-# J2 testing strategy
+# Strategia de testare J2
 
-## At a glance
+## Pe scurt
 
 <!-- atf:test-strategy-owner -->
 
-This is the single normative J2 strategy. The [execution guide](testing/ATF_Testing_Guide.md) selects commands; module/package READMEs own detailed contracts. Published platform tests remain at J0, while J2 qualifies its own adapters and oracles.
+Aceasta este strategia J2 normativă unică. [ghid de execuție](testing/ATF_Testing_Guide.md) selectează comenzi; modul/pachetul READMEs contracte proprii detaliate. Testele platformei publicate rămân la J0, în timp ce J2 își califică propriile adaptoare și oracule.
 
-## Choose the evidence boundary
+## Alegeți limita de probe
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8},"sequence":{"mirrorActors":false,"wrap":true}}}%%
 flowchart LR
-    subgraph Boundary["Evidence boundaries"]
+    subgraph Boundary["Limitele probelor"]
         direction TB
-    Scope["Question under test"] -->|deterministic behavior| Component["MOCK / H2 component"]
-    Scope -->|actual client infrastructure| Integration["Kafka / SQL integration"]
-    Scope -->|business saga and CDC| App["Prepared application E2E"]
-    Component -->|qualifies fixtures only| Audit["Owned comparisons and report"]
-    Integration -->|qualifies selected route| Audit
-    App -->|requires actual application proof| Audit
+    Scope["Întrebare în curs de încercare"] -->|comportament determinist| Component["MOCK / Componenta H2"]
+    Scope -->|infrastructura reală a clienților| Integration["Integrarea Kafka / SQL"]
+    Scope -->|Saga business și CDC| App["Cererea E2E pregătită"]
+    Component -->|se califică numai pentru echipamente| Audit["Comparații și rapoarte deținute"]
+    Integration -->|califică ruta selectată| Audit
+    App -->|necesită dovezi reale de cerere| Audit
     end
 ```
 
 <details>
-<summary><strong>Legend — test level and current scope</strong></summary>
+<summary><strong>Legendă — nivelul de încercare și domeniul de aplicare actual</strong></summary>
 
-- The branches choose a verification boundary; they do not upgrade one kind of evidence into another. Independent expected values remain case-owned.
-- MOCK/H2 components and governance run locally without an emulator. Actual infrastructure and application paths require explicit opt-in and prepared resources.
-- The prepared laboratory has a qualified application cohort. Complete acceptance including a clean cold start remains NOT RUN.
+- Ramurile aleg o limită de verificare; ele nu upgrade un fel de dovezi în altul. Valorile așteptate independente rămân deținute de caz.
+- Componentele MOCK/H2 și guvernanța rulează la nivel local fără un emulator. Infrastructura și căile de aplicare actuale necesită resurse explicite de opt-in și pregătite.
+- Laboratorul pregătit are o cohortă de aplicații calificate. Acceptarea completă, inclusiv un start rece curat rămâne NOT RUN.
 
 </details>
 
 <details>
-<summary><strong>References — implementation and verification</strong></summary>
+<summary><strong>Referințe — punerea în aplicare și verificarea</strong></summary>
 
-- [Local selections](testing/ATF_Testing_Guide.md)
-- [Eventuate suites](../atf-test-eventuate/src/test/java/atf/eventuate/tests/suites)
-- [Application closure](feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01)
+- [Selecții locale](testing/ATF_Testing_Guide.md)
+- [Apartamente de evenimente](../atf-test-eventuate/src/test/java/atf/eventuate/tests/suites)
+- [Închiderea cererii](feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01)
 
 </details>
 
-## Evidence layers
+## Straturi de probe
 
-| Layer | Observation and limit | Application acceptance |
+| Strat | Observare și limită | Acceptarea cererii |
 |---|---|---|
-| Unit | Pure local policy, without mandatory Extent lifecycle | No external acceptance |
-| MOCK component | Finite API/message fixtures, independent expected values and recorded assertions | Deterministic contract only |
-| Embedded SQL component | H2 with independent JDBC witness and transaction effects | Fixture schema only |
-| Infrastructure integration | Real Kafka positions and synthetic MySQL effects with separate historical receipts | Infrastructure path only |
-| Application saga | NOT RUN | Complete acceptance includes the unresolved cold-start criterion |
-| Prepared laboratory saga | Qualified | Actual HTTP, Kafka and SQL agree for three cases individually and by suite in both renderers |
+| Unitate | Politica locală pură, fără ciclul de viață extins obligatoriu | Nicio acceptare externă |
+| Componenta MOCK | Finite API/mesaj, valori așteptate independente și aserțiuni înregistrate | Numai contractul determinant |
+| Componentă SQL încorporată | H2 cu martor independent JDBC și efecte de tranzacție | Numai schema de fixare |
+| Integrarea infrastructurii | Poziții reale Kafka și efecte sintetice MySQL cu chitanțe istorice separate | Numai calea de infrastructură |
+| Saga aplicației | NOT RUN | Acceptarea completă include criteriul de pornire la rece nerezolvată |
+| Saga preparată în laborator | Calificat | HTTPactual, Kafka și SQL sunt de acord cu trei cazuri individual și în funcție de suită în ambele randere |
 
-## Execution and ownership
+## Execuția și proprietatea
 
-- Run affected classes individually and through their declared primary suite. Component/E2E artifacts retain evaluated comparisons, original failures and expandable evidence; unit tests have a distinct obligation.
-- Capture Kafka end offsets before dispatch. One POST per mutation; only bounded reads converge under the existing deadline. SQL witnesses never reuse the writer's connection or rerun SELECT for rendering.
-- Use owned data and explicit opt-in for real infrastructure. Keep foreign containers and the running engine intact; a memory refusal is not application success.
-- Inspect both Extent/fallback for the adopted consumer profile. Producer native qualification does not replace J2 acceptance or certify a complete saga.
+- Rulați clasele afectate individual și prin suita lor primară declarată.Artefactele componente/E2E păstrează comparații evaluate, eșecuri originale și dovezi expandabile; testele unitare au o obligație distinctă.
+- Captura Kafka sfârșit compensații înainte de expediere. POST per mutație; numai cele delimitate se află în converg în termenul existent. SQL Martorii nu refolosesc niciodată legătura sau reluarea scriitorului SELECT pentru redare.
+- Utilizați datele deținute și opt-in explicit pentru infrastructura reală. Păstrați containere străine și motorul de funcționare intact; un refuz de memorie nu este succesul aplicației.
+- Inspectați atât Extent / Fallback pentru profilul de consum adoptat. Calificarea nativă a producătorului nu înlocuiește acceptarea J2 sau certifica o saga completă.
 
-## Closure and limits
+## Închidere și limite
 
-[Eventuate criteria](feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01) define readiness, schema, cleanup and the approval/credit-refusal/unknown-customer proof. [SQL criteria](feedback/runtime/ATF_SQL_Feedback.md) retain raw-to-domain fidelity and adopted-driver negatives.
+[Criterii de participare](feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01) definește disponibilitatea, schema, curățarea și aprobarea/credit-refusal / necunoscut-client dovada. [Criterii SQL](feedback/runtime/ATF_SQL_Feedback.md) păstrează fidelitatea brută-în-domeniu și negativele adoptate-șofer.
 
-Read the [qualified prepared cohort](reporting/ATF_Publication_Gate.md#validated-cohort) for the actual evidence and the [Eventuate criterion](feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01) for the cold-start work.
+Citiți [cohortă pregătită calificată](reporting/ATF_Publication_Gate.md#validated-cohort) pentru dovezile reale și [Criteriul de eventuare](feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01) pentru lucrările de pornire la rece.
 
-[Documentation index](README.md) · [Native governance](../atf-tests/README.md)
+[Indexul documentației](README.md) · [Guvernanța nativă](../atf-tests/README.md)

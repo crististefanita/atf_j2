@@ -1,70 +1,70 @@
-# Setup — remaining infrastructure criteria
+# Configurare
 
-## At a glance
+## Pe scurt
 
-Remote Kafka and its external Java probe have historical individual/two-round evidence. [Setup](../../../atf-setup/README.md) owns the reusable contract; new execution needs fresh receipts. These open criteria do not reopen demonstrated provisioning as missing implementation.
+Kafka de la distanță și sonda sa externă Java au dovezi istorice individuale/cu două runde. [Configurare](../../../atf-setup/README.md) deține contractul reutilizabil; noua execuție are nevoie de chitanțe noi. Aceste criterii deschise nu au demonstrat că furnizarea lipsea.
 
 <a id="setup-primary-failure-87"></a>
 
 ## SETUP-PRIMARY-FAILURE-87
 
-- **Priority: 84/100. Owner: standalone KafkaExternalProbe and its PowerShell wrapper.**
-- A controlled invalid bootstrap plus receipt destination that is an existing directory exposes AccessDeniedException from finally, replacing the original Kafka/configuration failure.
-- A fresh destination retains KafkaException/FAIL and topicCreated=false.
-- No broker mutation was executed in that counterexample.
+- **Priority: 84/100. Proprietar: standalone KafkaExternalProbe și ambalajul PowerShell .**
+- O capcană de bootstrap necontrolată, plus destinația de primire, care este un director existent, expune AccessDeniedException din cele din urmă, înlocuind eșecul original Kafka/configurare.
+- O destinație nouă păstrează KafkaException/FAIL și topicCreated= fals.
+- Nu a fost executată nicio mutație de broker în acel contraexemplu.
 
-- Separate execution from receipt saving.
-- Preserve the first cause and attach save/close errors as secondary, keeping useful stderr when no receipt can be written.
-- Prove primary-only, secondary-only and simultaneous failures through Java and PowerShell.
-- Include Admin/Producer/Consumer close refusals as controlled contracts, rather than claiming they occurred on a real broker.
+- Execuție separată de la salvarea chitanței.
+- Păstrați prima cauză și atașați erori de salvare/închidere ca secundar, păstrând stderr util atunci când nu poate fi scrisă nici o chitanță.
+- Dovediți eșecuri primare-doar, secundare și simultane prin Java și PowerShell.
+- Include admin / Producator / Consumator refuzuri apropiate ca contracte controlate, mai degrabă decât pretinde că au avut loc pe un broker real.
 
 - **Closure:**
-- nonzero exit and correct cause order remain observable even without a new receipt.
-- The newer Write-AtfEventuateReceipt helper does not repair this older Java owner; reuse its demonstrated protocol without a second setup framework.
+- ieșirea non-zero și ordinea corectă a cauzei rămân observabile chiar și fără o nouă chitanță.
+- Noul ajutor Write-AtfEventuateReceipt nu repară acest proprietar Java mai vechi; refolosiți protocolul demonstrat fără un al doilea cadru de configurare.
 
 <a id="setup-remote-transport-84"></a>
 
 ## SETUP-REMOTE-TRANSPORT-84
 
-**Priority: 80/100. Owner: physical-host recipe and operator acceptance.** The current lab API uses unauthenticated TCP. Guest reachability does not certify the physical firewall/portproxy source or persistence after restart.
+** Prioritate: 80/100. Proprietar: rețetă fizic-host și acceptarea operatorului.** Laboratorul actual API folosește neautentice TCP. Atingerea oaspeților nu certifică firewall-ul fizic/sursa de proximitate sau persistența după repornire.
 
-Capture API service and :8888 forwarding as an explicit owned recipe with receipts; reconcile the operator-applied source before adopting it. Choose SSH or mTLS before expanding access. Prove restart recovery, foreign endpoint/connection refusal and unreachable service without changing engine or stopping foreign resources.
+Captură API serviciu și :8888 transmiterea ca rețetă de proprietate explicită cu chitanțe; reconcilierea sursei aplicate de operator înainte de adoptarea acesteia. Alege SSH sau mTLS înainte de extinderea accesului. Dovediți repornirea recuperării, a obiectivului extern/refuzului de conectare și a serviciului imposibil de contactat fără schimbarea motorului sau oprirea resurselor străine.
 
 - **Closure:**
-- the authorized route is reproducible after restart and refuses the wrong target or missing required authentication before resource operations.
-- Preserve current API access until the replacement passes.
+- ruta autorizată este reproductibilă după repornire și refuză o țintă greșită sau o autentificare necesară care lipsește înainte de operațiunile de resurse.
+- Păstrați accesul API curent până când trece înlocuirea.
 
 <a id="setup-probe-coverage-85"></a>
 
 ## SETUP-PROBE-COVERAGE-85
 
-**Priority: 78/100. Owner: standalone Java probe.** KafkaExternalProbe is outside Maven source sets. PowerShell syntax/receipt components do not exercise all its Java branches.
+** Prioritate: 78/100. Proprietar: sonda Java independenta.** KafkaExternalProbe este în afara Maven seturi sursă. PowerShell Componentele sintaxe/receptoare nu își exercită toate ramurile Java.
 
-Add pure metadata, acknowledgement, identity/position and receipt-failure contracts with an explicit pinned-dependency compilation command. Prove wrong host/port, missing ack and original-plus-publication failure without a broker.
+Adăugați metadate pure, recunoaștere, identitate/poziție și contracte de primire-recepție cu o comandă explicită de compilare a dependenței cu pined-pened. Dovediți gazda/portul greșit, lipsa ack și eșecul original-plus-publicare fără un broker.
 
-**Closure:** pure probes and explicit compilation refuse each counterexample; a green Maven gate is not presented as automatic standalone-source coverage.
+**Closure:** sonde pure și compilații explicite refuză fiecare contraexemplu; o poartă verde Maven nu este prezentată ca acoperire automată a sursei de sine stătătoare.
 
 ## SETUP-STAGE-RUNNER-86
 
-**Priority: 76/100. Owner: PowerShell orchestration.** The three entry points duplicate stage iteration, logs and receipt writing with different NOT_RUN handling.
+**Priority: 76/100. Proprietar: PowerShell orchestration.** Cele trei puncte de intrare iterație de scenă duplicat, jurnale și chitanțe scris cu diferite NOT_RUN manipulare.
 
-Extract one runner for explicit plans while leaving configuration/selection in each entry point. Installation, Kafka and Java probing retain their current owners. Prove failed first stage, later NOT_RUN and failed receipt saving with the original cause intact.
+Extragerea unui alergător pentru planuri explicite în timp ce părăsirea configurației / selecției în fiecare punct de intrare. Instalarea, Kafka și Java de testare păstrează proprietarii lor actuali. Dovedește că nu a reușit prima etapă, mai târziu NOT_RUN și nu a reușit salvarea chitanței cu cauza originală intactă.
 
 - **Closure:**
-- local, remote Podman and remote Kafka share the protocol, with offline regressions and equivalent real acceptance.
-- No implicit engine selection, hidden installation or larger timeout.
+- local, la distanță Podman și Kafka la distanță împărtășesc protocolul, cu regresii offline și acceptare reală echivalentă.
+- Nu este necesară selectarea implicită a motorului, instalarea ascunsă sau expirarea termenului mai mare.
 
 ## SETUP-HOST-RECEIPT-127
 
-**Priority 78/100.** The [offline Setup components](../../../atf-setup/tests/Test-SetupComponents.ps1) own this check.
+**Priority 78/100.** [Componente de configurare offline](../../../atf-setup/tests/Test-SetupComponents.ps1) detine acest cec.
 
-| Observation | Evidence |
+| Observare | Dovezi |
 |---|---|
-| Missing-VM check in two fresh TMP directories | The child process timed out under the five-second budget and the runner returned 124 on both attempts. |
-| First attempt | No child receipt. The component masked the timeout with a missing-file error. |
-| Second attempt | The child wrote a FAIL receipt with the correct missing-input diagnostic, but the runner still returned 124. |
-| Direct collector invocation | Exit 1 and the expected missing-input receipt. |
+| Lipsește-VM verificare în două directoare TMP proaspete | Procesul copilului a expirat sub bugetul de cinci secunde, iar alergătorul a returnat 124 în ambele încercări. |
+| Prima încercare | Componenta a mascat timeout cu o eroare de fișier lipsă. |
+| A doua încercare | Copilul a scris o chitanță FAIL cu diagnosticul corect lipsă-input, dar alergătorul încă returnat 124. |
+| Invocare directă a colectorului | Ieșiți 1 și chitanța de intrare lipsă așteptată. |
 
-Preserve the child exit, elapsed time and original logs before attempting to read its receipt.
+Păstrați ieșirea copilului, timpul scurs și jurnalele originale înainte de a încerca să-i citiți chitanța.
 
-**Closure:** verify missing-input refusal and receipt independently of startup timing. Exercise a controlled child timeout and ensure it exposes its process cause, including when a partial or absent receipt accompanies it. Keep the existing process budget.
+**Closure:** verifica refuzul de a fi admis în lipsă și primirea în mod independent de momentul de pornire. Exercițiați o pauză controlată pentru copii și asigurați-vă că expune cauza procesului său, inclusiv atunci când o primire parțială sau absentă o însoțește. Păstrați bugetul de proces existent.

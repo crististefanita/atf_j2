@@ -1,79 +1,79 @@
-# ATF J2 — Eventuate, messaging and SQL evidence
+# ATF J2 — Eventuate, mesagerie și dovezi SQL
 
-ATF J2 is a Java 21/Maven consumer for testing Eventuate API and messaging contracts. Deterministic fixtures and independent JDBC reads support auditable component results; explicit opt-in selects the prepared LIVE paths.
+ATF J2 este un consumator Java 21/Maven pentru testarea contractelor API și de mesagerie Eventuate. Datele de test deterministe și citirile JDBC independente susțin rezultate de componentă care pot fi auditate. Traseele LIVE pregătite se aleg explicit.
 
-## At a glance
+## Pe scurt
 
-- Application code owns expected results, correlation and the final verdict.
-- Core, Reporting, Console, Mock, Test Kit and Governance Kit are published libraries maintained by J0.
-- Native results and original Extent/fallback HTML are separate evidence. Historical infrastructure runs do not establish current saga acceptance.
+- Codul aplicației stabilește rezultatele așteptate, corelarea și verdictul final.
+- Core, Reporting, Console, Mock, Test Kit și Governance Kit sunt biblioteci publicate, întreținute de J0.
+- Rezultatele native și HTML-ul original de la Extent sau de la motorul alternativ sunt dovezi distincte. Acceptarea curentă a sagăi cere dovezi ale execuției aplicației curente.
 
-## Local modules
+## Module locale
 
-The [root POM](pom.xml) declares five local modules.
+[POM-ul de la rădăcină](pom.xml) declară cinci module locale.
 
-| Module | Owns | Boundary |
+| Modul | Responsabilitate | Limită |
 |---|---|---|
-| [atf-sql](atf-sql/README.md) | Bounded JDBC execution and immutable observations | Driver and expected business values belong to the consumer. |
-| [atf-validation](atf-validation/README.md) | Reusable response and schema validation | Application contracts remain in Eventuate. |
-| [atf-setup](atf-setup/README.md) | Explicit PowerShell provisioning and diagnostics | Maven never starts or stops the laboratory. |
-| [atf-test-eventuate](atf-test-eventuate/README.md) | Eventuate scenarios, transport adapters and evidence | MOCK, embedded and LIVE observations retain distinct provenance. |
-| [atf-tests](atf-tests/README.md) | J2 policies and native governance wrappers | Shared documentation algorithms execute from Governance Kit. |
+| [atf-sql](atf-sql/README.md) | Execuție JDBC cu limite și observații imuabile | Driverul și valorile de business așteptate aparțin consumatorului. |
+| [atf-validation](atf-validation/README.md) | Validare reutilizabilă a răspunsurilor și schemelor | Contractele aplicației rămân în Eventuate. |
+| [atf-setup](atf-setup/README.md) | Pregătirea explicită a infrastructurii și diagnosticare PowerShell | Pornirea și oprirea laboratorului aparțin scripturilor explicite, în afara ciclului Maven. |
+| [atf-test-eventuate](atf-test-eventuate/README.md) | Scenarii Eventuate, adaptoare de transport și dovezi | Observațiile MOCK, încorporate și LIVE au proveniență distinctă. |
+| [atf-tests](atf-tests/README.md) | Politici J2 și adaptoare native de guvernanță | Algoritmii comuni pentru documentație rulează din Governance Kit. |
 
-## Evidence flow
+## Fluxul dovezilor
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8},"sequence":{"mirrorActors":false,"wrap":true}}}%%
 flowchart LR
-    subgraph Boundary["Evidence contract"]
+    subgraph Boundary["Contractul dovezilor"]
         direction TB
-    Expected["Case expectations"] -->|define required values| Audit["Recorded comparisons"]
-    Input["MOCK or explicit LIVE"] -->|produces observations| Facts["Captured facts"]
-    Facts -->|supplies actual values| Audit
-    Audit -->|projects evaluated results| Report["Extent / fallback"]
+    Expected["Așteptările cazului"] -->|definesc valorile necesare| Audit["Comparații înregistrate"]
+    Input["MOCK sau LIVE explicit"] -->|produce observații| Facts["Fapte capturate"]
+    Facts -->|furnizează valorile observate| Audit
+    Audit -->|transmite rezultatele evaluate| Report["Extent / motor alternativ"]
     end
 ```
 
 <details>
-<summary><strong>Legend — facts and independent expectations</strong></summary>
+<summary><strong>Legendă — fapte și așteptări independente</strong></summary>
 
-- The case owns expected values. Transport and JDBC adapters supply observations; their response must not become its own expected result.
-- Recorded comparisons evaluate complete values once. Reporting projects their result and preserves the original cause.
-- The arrows describe evidence flow, rather than Maven dependencies. MOCK, H2 and application LIVE retain separate provenance.
+- Cazul stabilește valorile așteptate. Adaptoarele de transport și JDBC furnizează observațiile, iar rezultatul așteptat se stabilește independent de răspunsul lor.
+- Comparațiile înregistrate evaluează o singură dată valorile complete. Raportarea preia rezultatul și păstrează cauza originală.
+- Săgețile descriu fluxul dovezilor, iar POM-ul declară dependențele Maven. MOCK, H2 și aplicația LIVE au proveniență separată.
 
 </details>
 
 <details>
-<summary><strong>References — implementation and verification</strong></summary>
+<summary><strong>Referințe — implementare și verificare</strong></summary>
 
-- [Application composition](atf-test-eventuate/src/main/java/atf/eventuate/reporting/ComponentReportRun.java)
-- [SQL execution](atf-sql/src/main/java/atf/sql/execution/SqlExecutor.java)
-- [Evidence review](docs/governance/ATF_Evidence_Review.md)
+- [Compoziția aplicației](atf-test-eventuate/src/main/java/atf/eventuate/reporting/ComponentReportRun.java)
+- [Execuția SQL](atf-sql/src/main/java/atf/sql/execution/SqlExecutor.java)
+- [Revizuirea dovezilor](docs/governance/ATF_Evidence_Review.md)
 
 </details>
 
-## Configuration and libraries
+## Configurație și biblioteci
 
-| Location | Role |
+| Locație | Rol |
 |---|---|
-| [config/atf.yaml](config/atf.yaml) | API, validation, console and report settings; discovery works from a module or the project root. |
-| [lib](lib/README.md) | Physical JAR/POM pairs, integration guides and the current provenance manifest. |
-| [config/provenance](config/provenance/README.md) | Immutable historical source-import identity; it is not the current reactor inventory. |
-| [Workspace rules](docs/execution/ATF_Workspace_Rules.md) | Staging, concurrent changes and source delivery. |
+| [config/atf.yaml](config/atf.yaml) | Setări pentru API, validare, consolă și raportare. Fișierul este detectat atât dintr-un modul, cât și de la rădăcina proiectului. |
+| [lib](lib/README.md) | Perechi fizice JAR/POM, ghiduri de integrare și manifestul actual de proveniență. |
+| [config/provenance](config/provenance/README.md) | Identitatea imuabilă a importului istoric al sursei. Inventarul actual aparține reactorului Maven. |
+| [Regulile spațiului de lucru](docs/execution/ATF_Workspace_Rules.md) | Pregătirea livrării, schimbările concurente și promovarea surselor. |
 
-## Build and verification
+## Compilare și verificare
 
-Run agent builds from a fresh owned Git staging directory in TMP.
+Rulați build-urile agentului dintr-un checkout Git temporar nou, rezervat execuției, în TMP.
 
 ```powershell
 mvn -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 mvn -B -ntp -pl atf-test-eventuate -am "-Dtest=EventuateComponentSuite,EventuateSqlComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
-The component commands use fixtures and H2; they do not activate the LIVE laboratory. [Testing](docs/testing/ATF_Testing_Guide.md) identifies selections and their limits.
+Comenzile pentru componente folosesc date de test și H2. Laboratorul LIVE se activează separat. [Testarea](docs/testing/ATF_Testing_Guide.md) descrie selecțiile și limitele lor.
 
-## Maintained documentation
+## Documentație întreținută
 
-[Documentation](docs/README.md) groups contracts by responsibility. [Feedback](docs/feedback/README.md) retains open criteria; original runs and release receipts stay outside maintained guides.
+[Documentația](docs/README.md) grupează contractele după responsabilitate. [Feedbackul](docs/feedback/README.md) păstrează criteriile deschise, iar rezultatele originale și fișele de livrare sunt păstrate separat de ghidurile întreținute.
 
-[Canonical testing strategy](docs/ATF_TestingStrategy.md) separates deterministic, infrastructure and application acceptance.
+[Strategia de testare](docs/ATF_TestingStrategy.md) distinge acceptarea deterministă, acceptarea infrastructurii și acceptarea aplicației.

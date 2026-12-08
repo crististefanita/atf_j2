@@ -1,22 +1,22 @@
-# Adding an Eventuate API test
+# Adăugarea unui test API pentru Eventuate
 
-## At a glance
+## Pe scurt
 
-Define the application expectation first, then choose an explicit transport profile. A route fixture and the expected value must remain independently authored.
+Definește mai întâi așteptarea aplicației, apoi alege un profil explicit de transport. Un dispozitiv de rutare și valoarea așteptată trebuie să rămână independent autor.
 
-## Procedure
+## Procedura
 
-1. Compose the API client with a finite MOCK plan or explicit LIVE executor.
-2. Preserve one mutation dispatch and a bounded read policy.
-3. Capture completed or terminal HTTP facts through the invocation collector.
-4. Compare the full result with the application contract using recorded assertions.
-5. Verify the nominal, rejected/absent response and original-cause paths.
-6. Add the component to the finite suite and inspect its report after closure.
+1. Compuneți clientul API cu un plan MOCK finit sau cu un executator LIVE explicit.
+2. Păstrați o expediere de mutații și o politică de citire limitată.
+3. Capturare completă sau terminală a faptelor HTTP prin colectorul de invocare.
+4. Comparați rezultatul integral cu contractul de cerere prin aserțiuni înregistrate.
+5. Verificați răspunsul nominal, respins/absență și căile de origine.
+6. Se adaugă componenta în suita finită și se inspectează raportul după închidere.
 
-## Ownership
+## Proprietate
 
-[EventuateApiClient](../../atf-test-eventuate/src/main/java/atf/eventuate/api/EventuateApiClient.java) owns composition; Core owns transport execution. [Validation](../../atf-validation/README.md) supplies reusable contract mechanisms without taking ownership of Eventuate business rules.
+[EventuateApiClient](../../atf-test-eventuate/src/main/java/atf/eventuate/api/EventuateApiClient.java) deține compoziția; Core deține execuția transportului. [Validare](../../atf-validation/README.md) furnizează mecanisme contractuale reutilizabile fără a-și asuma dreptul de proprietate asupra normelor de afaceri Eventuate.
 
-## Verification
+## Verificare
 
-Run the selected class individually and through its suite in TMP. Keep fixture provenance explicit and do not fabricate HTTP evidence for a legitimate non-HTTP component.
+Rulați clasa selectată individual și prin suita sa în TMP. Păstrați proveniența de fixare explicită și nu fabricați HTTP dovezi pentru o componentă legitimă non-HTTP .

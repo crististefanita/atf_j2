@@ -1,25 +1,25 @@
-# Setup ownership and laboratory boundaries
+# Setarea proprietății și limitele de laborator
 
-## At a glance
+## Pe scurt
 
-Setup provides explicit PowerShell recipes. Maven validates source contracts and never provisions a broker or application implicitly.
+Configurarea oferă rețete explicite PowerShell . Maven validează contractele sursă și nu prevede niciodată un broker sau aplicație implicit.
 
-| Surface | Contract |
+| Suprafață | Contract |
 |---|---|
-| Local/remote engine | Explicit connection and owned resource identity |
-| Kafka | Pinned recipe, readiness and correlated producer/consumer probe |
-| Eventuate | Separate database-only and application startup scopes |
-| Receipts | Actual executed stages, original failure and NOT_RUN boundaries |
+| Motor local/remote | Conexiunea explicită și identitatea proprie a resurselor |
+| KafkaCity in Germany | Rețetă fixă, pregătire și sondă corelată producător/consumator |
+| Eventuate | Doar pentru baze de date separate și pentru aplicații |
+| Chitanțe | Etape reale executate, eșec original și limitele NOT_RUN |
 
-## Physical host and guest
+## Gazda fizică și oaspete
 
-The guest can act as a Podman remote client while the physical host owns the engine. Host-only API and Kafka forwarding are different routes; guest loopback is not the physical host.
+Oaspetele poate acționa ca un client de la distanță Podman în timp ce gazda fizică deține motorul. Doar gazda API și Kafka de expediere sunt rute diferite; loopback oaspete nu este gazda fizică.
 
-[Remote setup](../../atf-setup/prerequisites/README_Remote_Host.md) owns those steps. The active profile owns exact endpoints and firewall expectations.
+[Configurare la distanță](../../atf-setup/prerequisites/README_Remote_Host.md) deține aceste etape. Profilul activ deține obiective exacte și așteptări firewall.
 
-## Resource policy
+## Politica în domeniul resurselor
 
-- Memory admission uses the available engine budget; it does not evict other workloads.
-- Repeat startup verifies identity and configuration before reuse.
-- A successful synthetic event or SELECT is distinct from service/CDC/saga acceptance.
-- Host restart durability and receipt failure handling retain separate [open criteria](../feedback/runtime/ATF_Setup_Feedback.md).
+- Admiterea memoriei utilizează bugetul disponibil al motorului; nu evacuează alte locuri de muncă.
+- Repetați pornirea verifica identitatea și configurația înainte de reutilizare.
+- Un eveniment sintetic de succes sau SELECT este diferit de serviciul/CDC/saga acceptare.
+- Host repornirea durabilității și gestionarea eșecului de primire reține [criterii deschise](../feedback/runtime/ATF_Setup_Feedback.md)separat .

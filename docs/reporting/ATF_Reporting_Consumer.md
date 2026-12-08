@@ -1,24 +1,24 @@
-# Reporting library consumption
+# Consumul bibliotecii raportoare
 
-## At a glance
+## Pe scurt
 
-J2 selects the physical Reporting pair declared by its POM and records its original producer identity in lib. J0 owns renderer implementation and native generic regressions.
+J2 selectează perechea de raportare fizică declarată de POM și înregistrează identitatea sa originală de producător în lib. J0 deține implementarea rander și regresii generice native.
 
-## Integration
+## Integrare
 
-- Bootstrap the actual JAR/POM from lib in Maven validate.
-- Use public reporting ports in application adapters; retain JUnit integration in test scope.
-- Discover config/atf.yaml from the project or module and capture configuration once per run owner.
-- Close the report before inspecting or publishing its final path.
-- Bind qualified selections with the [publication gate](ATF_Publication_Gate.md); keep original native XML and full captured facts private.
+- Bootstrap JAR/POM real de lib în Maven valida.
+- Se utilizează porturi publice de raportare în adaptoare de aplicații; se păstrează integrarea JUnit în domeniul de aplicare al încercării.
+- Descoperiți config/atf.yaml din proiect sau modul și capturați configurația o dată pe proprietar.
+- Închide raportul înainte de a inspecta sau publica calea finală.
+- Selectii calificate cu [poarta de publicare](ATF_Publication_Gate.md); pastrati original nativ XML si fapte complete capturate private.
 
-## Local acceptance
+## Acceptarea locală
 
-| Selection | What it can prove |
+| Selecție | Ce poate dovedi |
 |---|---|
-| Eventuate components | API, convergence and message evidence on fixtures |
-| Eventuate SQL components | Independent embedded witness and application oracle |
-| SQL native matrix | Typed generic captures, expected failures and Extent/fallback projection |
-| Infrastructure probe | Its actual Kafka/MySQL route with a synthetic event |
+| Evenimentul de componentă | API, dovezi de convergență și mesaje privind echipamentele |
+| Evenimentul SQL componente | Martor independent încorporat și oracol de aplicare |
+| Matricea nativă SQL | Capturi generice, defecțiuni preconizate și proiecție de creștere/retragere |
+| Sondă de infrastructură | Traseul său actual Kafka/MySQL cu un eveniment sintetic |
 
-These selections do not establish current application saga/CDC acceptance. [Open adoption criteria](../feedback/libraries/ATF_Reporting_Consumer_Feedback.md) retain missing native SQL presentation and geometry proof.
+Aceste selecții nu stabilesc saga aplicație curentă /CDC acceptare. [Criterii de adoptare deschise](../feedback/libraries/ATF_Reporting_Consumer_Feedback.md) păstrează lipsa de prezentare nativ SQL și dovada geometrie.

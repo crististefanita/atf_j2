@@ -1,27 +1,27 @@
-# Reporting — J2 adoption and producer handoff
+# Raportarea
 
-## At a glance
+## Pe scurt
 
-J2 owns Eventuate/SQL adapters, expectations and artifact acceptance. J0 owns Reporting APIs, Extent/fallback implementations and native report components. Use the [selected physical pair](../../../lib/README.Reporting.md) and [manifest](../../../lib/library-provenance.json), rather than a source checkout, to decide adoption.
+J2 deține Adaptoare Eventuate/SQL , așteptări și acceptare artefact. J0 deține Raportare APIs, Implementări Extent/retragere și componente de raport nativ. Utilizați [pereche fizică selectată](../../../lib/README.Reporting.md) și [manifest](../../../lib/library-provenance.json), mai degrabă decât o sursă de checkout, pentru a decide adoptarea.
 
 <a id="report-sql-steps-116"></a>
 
 ## REPORT-SQL-STEPS-116
 
-**Owner: J0 producer, then J2 consumer adoption.** Typed JDBC capture exists in J2. The selected Reporting pair does not yet expose the requested native SQL step API. Generic observations are the current projection, rather than a completed SQL renderer.
+**Owner: J0 producator, apoi J2 adoptarea consumatorului.** Tipat JDBC captură există în J2. perechea de raportare selectată nu expune încă nativul solicitat SQL pas APIObservațiile generice sunt proiecția actuală, mai degrabă decât o completare SQL Redator.
 
-- Add neutral immutable SQL input and public ports for query, ordered typed binds, ordered metadata/rows, execution ID, duration, outcome and original failure classification. Do not depend on JDBC/SQL execution, H2 or application schema.
-- Render one expandable SQL step in both Extent/fallback, with distinct query, parameters and result sections. Preserve duplicate labels, SQL NULL versus text null/empty, DECIMAL and failed/incomplete results.
-- Configure HTML budgets separately: proposed defaults are query 4,096 characters, binds 2,048, results 16,384 and aggregate 1,048,576. These are acceptance proposals, not available configuration keys. Validate invalid/extreme values and define exact units.
-- Redact before preview; retain omission counts, original sizes and completeness. Never split a Unicode code point, expose sensitive binds or infer result equality from shortened text. Assertions preview remains 240, independent of SQL budgets.
-- Add native Reporting component cases for empty, wide, long, multiline and hostile content, duplicate labels, NULL/types, large rows and simultaneous execution/publication failure. Include deliberate data/geometry mutations and narrow/normal viewport inspection of every column and last row.
+- Adăugați intrări neutre imutabile SQL și porturi publice pentru interogare, legături tiptate comandate, metadate comandate/reverse, execuție ID, durată, rezultat și clasificarea eșecului original. Nu depind de executarea JDBC/SQL , schema H2 sau aplicație.
+- Render o expandabilă SQL pas în ambele Extent / Fallback, cu interogare distinct, parametri și secțiuni rezultate. Păstrați etichete duplicate, SQL NULL versus textul nul/gol, DECIMAL și rezultatele eșuate/incomplete.
+- Configurați separat bugetele HTML : implicitele propuse sunt interogarea caracterelor 4,096 , leagă 2,048, rezultatele 16,384 și agregatele 1,048,576. Acestea sunt propuneri de acceptare, nu sunt disponibile taste de configurare. Validarea valorilor invalide/extreme și definirea unităților exacte.
+- Redactați înainte de previzualizare; rețineți numărul omisiunii, dimensiunile originale și completitudinea. Niciodată nu împărțiți un punct de cod Unicode, expuneți legăturile sensibile sau deduceți rezultatul egalității de text scurtat. Previzualizare Assertions rămâne 240, independent de bugetele SQL .
+- Adăugați cazuri de componente Native Reporting pentru conținut gol, larg, lung, multiline și ostil, etichete duplicate, NULL/tipuri, rânduri mari și eșec simultan de execuție/publicare. Includeți mutațiile deliberate de date/geometrie și inspecția îngustă/normală a fiecărui coloană și ultimul rând.
 
-**Closure:** J0 delivers a qualified physical JAR/POM and native SQL API/components; J2 adopts it without SELECT replay, renderer forks or reevaluated verdicts. The same captured identity appears in both renderers with configurable truthful omission and inspected expansion/column layout.
+**Closure:** J0 oferă un JARcalificat /POM și SQL nativ QZXXZQ API/componente; J2 îl adoptă fără reluarea SELECT , furci de rand sau verdicte reevaluate. Aceeași identitate capturată apare atât în randers cu omisiune veridică configurabilă și expansiune inspectată / aspect de coloană.
 
 ## REPORT-FALLBACK-RESULT-WIDTH-101
 
-**Owner: J0 geometry; J2 adoption.** Keep Warning badge fit distinct from data fidelity. Measure badge, cell and wrapper at normal and narrow widths, with an independent failing geometric mutant. A text-only assertion or another table looking correct cannot close this criterion.
+**Owner: Geometrie J0; adopție J2.** Păstrați insigna de avertizare se potrivesc distinct de fidelitatea datelor. Insigna de măsură, celula și ambalajul la lățimi normale și înguste, cu un mutant geometric independent care nu reușește. O afirmație text-doar sau un alt tabel care caută corect nu poate închide acest criteriu.
 
-## Consolidated contracts
+## Contracte consolidate
 
-Explicit case profiles, current timing semantics and full comparison before preview are stable [consumer contracts](../../testing/ATF_Eventuate_Testing.md). Do not reopen old adoption/timing proposals as missing APIs. Each new claim needs the selected coordinate, minimal input, expected/observed artifacts and a native producer component request.
+Profile de caz explicite, semantica temporala curenta si comparatie completa inainte de previzualizare sunt stabile [contracte de consum](../../testing/ATF_Eventuate_Testing.md). Nu redeschide propunerile de adoptie/simulare vechi ca lipsesc APIs. Fiecare cerere noua are nevoie de coordonate selectate, intrare minima, asteptate / observata artefacte si o cerere de componenta de producator nativ.

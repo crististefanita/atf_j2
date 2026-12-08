@@ -1,52 +1,52 @@
-# SQL — remaining improvement criteria
+# SQL
 
-## At a glance
+## Pe scurt
 
-Typed queries/binds, immutable bounded snapshots and original execution causes are implemented in [SQL](../../../atf-sql/README.md). H2, synthetic MySQL and application-schema qualification retain distinct provenance. Native SQL HTML belongs to the [J0 handoff](../libraries/ATF_Reporting_Consumer_Feedback.md).
+Interogatorie/clinici tipate, capturi imuabile delimitate și cauze originale de execuție sunt implementate în [SQL](../../../atf-sql/README.md). H2, MySQL sintetic și calificare aplicație-schemă păstrează proveniență distinctă. Nativ SQL HTML aparține [J0 handoff](../libraries/ATF_Reporting_Consumer_Feedback.md).
 
 <a id="sql-application-witness-118"></a>
 
 ## SQL-APPLICATION-WITNESS-118
 
-**Priority: 85/100. Owner: J2 Eventuate schema mapping.**
+**Priority: 85/100. Proprietar: J2 Eventuate schema mapping.**
 
-The [LIVE mapper](../../../atf-test-eventuate/src/main/java/atf/eventuate/live/sql/LiveSqlWitness.java) collects generic snapshots internally. LiveSqlSnapshot keeps query templates, numeric binds and domain rows. It drops the generic execution IDs, column metadata and per-query outcome/closure fields.
+, [Maper LIVE](../../../atf-test-eventuate/src/main/java/atf/eventuate/live/sql/LiveSqlWitness.java) colectează fotografii generice interne. LiveSqlSnapshot păstrează șabloane de interogare, legături numerice și rânduri de domenii. IDs, metadatele coloanei și câmpurile de rezultat/închidere perquery.
 
-The prepared cohort verified the pinned schema, grants and both SELECTs in all three scenarios, individually and by suite. The [embedded reader](../../../atf-test-eventuate/src/main/java/atf/eventuate/sql/README.md) still uses direct JDBC and its fixture schema.
+Cohorta pregătită a verificat schema, granturile și ambele. SELECTs în toate cele trei scenarii, individual și în funcție de suită. [cititor încorporat](../../../atf-test-eventuate/src/main/java/atf/eventuate/sql/README.md) încă mai folosește direct JDBC și schema lui de fixare.
 
-- Preserve raw snapshots, typed binds, execution IDs, prior rows, outcomes and cleanup through domain projection, including a failed second SELECT or mapper.
-- Reuse generic execution in the embedded reader only while preserving its existing contract; business schema stays outside generic SQL.
-- Both LIVE SELECTs already take time from one deadline. Exercise that deadline across two connections and prove failed mapping and refused publication without repeating SELECT.
+- Păstrați capturi brute, legături tastat, executare IDs, rânduri anterioare, rezultate și curățare prin proiecție domeniu, inclusiv un al doilea SELECT eșuat sau mapper.
+- Reutilizați execuția generică în cititorul încorporat numai în timp ce păstrați contractul existent; schema de afaceri rămâne în afara generic SQL.
+- Atât LIVE SELECTs ia deja timp de la un termen limită. Exercițiu care termenul limită în două conexiuni și dovedi cartografiere eșuată și a refuzat publicarea fără a repeta SELECT.
 
-**Remaining closure:** retain ordered raw captures alongside the domain projection and prove a failed second SELECT or mapper with read-only evidence. The nominal domain witness is already qualified.
+**Rămâne închidere:** rețineți capturile brute comandate alături de proiecția domeniului și dovediți că un al doilea SELECT eșuat sau mapper cu dovezi numai-citire. Martorul nominal domeniu este deja calificat.
 
 ## SQL-DRIVER-CONTRACT-119
 
-**Priority: 77/100. Owner: SQL and the adopting driver consumer.** H2/MySQL evidence is not qualification of arbitrary JDBC drivers. Cancel, LOB streaming, fetch size and read-only have driver-specific semantics.
+**Priority: 77/100. Proprietar: SQL și consumatorul de șofer adoptiv.** H2/MySQL dovezi nu este calificarea de drivere arbitrare JDBC . Anulează, LOB streaming, aplauze și citire-au doar semantică specifice șoferului.
 
-Extend the matrix only for an actually adopted driver: slow connection, blocked ResultSet, unsupported abort, failed close and buffering. Separate client expiry, confirmed resource closure and server cancellation. A failed partial row retains complete preceding rows; capturing a partial row requires an explicit new model.
+Extinde matricea doar pentru un driver adoptat efectiv: conexiune lentă, blocat ResultSet, avort nesusținut, închidere și tamponare a eșuat. Expirare separată client, închidere confirmată de resurse și anulare server. Un rând parțial eșuat păstrează rândurile anterioare complete; capturarea unui rând parțial necesită un model nou explicit.
 
 - **Closure:**
-- each declared driver has finite negatives and real provenance.
-- Do not confuse driver allocation with retained payload limits.
+- Fiecare conducător auto declarat are negative finite și proveniență reală.
+- Nu confundați alocarea de către conducător a sarcinilor cu limitele de sarcină utilă reținute.
 
 <a id="sql-diagnostic-capture-120"></a>
 
 ## SQL-DIAGNOSTIC-CAPTURE-120
 
-**Priority: 82/100. Owner: SQL diagnostic projection.** SqlSnapshot.Failure messages/suppressed descriptions remain outside the query/bind/metadata/cell budget. A controlled 256-unit capture still retained a 1,048,576-character primary message and 64 secondary descriptions totaling 525,760 characters; Throwable identity and one connection attempt were preserved.
+**Prioritate 82/100 · responsabil proiecția diagnosticului SQL.** Mesajele din SqlSnapshot.Failure și descrierile excepțiilor suprimate rămân în afara bugetului pentru interogare, parametri, metadate și celule. O captură controlată de 256 de unități a păstrat un mesaj principal de 1,048,576 de caractere, 64 de descrieri secundare de 525,760 de caractere în total, identitatea Throwable și o singură încercare de conexiune.
 
-Add an explicit bounded prefix, secondary-count limit and omission metadata. Keep the original Throwable unchanged and accessible to its owner. Prove huge messages, many suppressed causes and simultaneous cleanup/sink failure, with the omission visible in snapshots and both consumer artifacts.
+Adăugați un prefix clar, limita secundară și metadate omisiune. Păstrați original Aruncabil neschimbat și accesibil pentru proprietarul său. Dovediți mesaje uriașe, multe cauze suprimate și curățare simultan/scădere, cu omisiunea vizibilă în fotografii și ambele artefacte de consum.
 
 - **Closure:**
-- captured diagnostics obey their policy while exception identity remains intact.
-- JDBC capture, HTML query/results budgets and assertions preview 240 are independent.
-- This does not claim bounded driver allocation.
+- Diagnosticele capturate se supun politicii lor, în timp ce identitatea excepției rămâne intactă.
+- Capturarea JDBC , interogarea HTML / bugetele de rezultate și aserțiuni previzualizare 240 sunt independente.
+- Aceasta nu pretinde alocarea limitată a conducătorilor auto.
 
 ## SQL-HARNESS-DIAGNOSTICS-122
 
-**Priority: 79/100. Owner: SQL test acceptance support.** The first matrix stopped with an opaque MutableTestExecutionSummary failure identity, while HTML retained SQLTimeoutException. An isolated later matrix passed 12 reports/36 invocations with four intended failures; that PASS does not erase the first failure or establish timing stability.
+**Priority: 79/100. Proprietar: SQL suport de acceptare a testului.** Prima matrice s-a oprit cu o identitate opacă MutableTestExecutionSummary eșec, în timp ce HTML a reținut SQLTimeoutException. O matrice izolată ulterior a trecut 12 rapoarte/36 invocări cu patru eșecuri intenționate; că PASS nu șterge prima defecțiune sau stabilește stabilitatea momentului.
 
-Persist the selected case, original cause/suppressed, expected/observed JUnit and container counts, exact artifact path and a partial receipt before early exit. Prove setup/container failure, wrong exception type, timeout and failed publication. Reuse neutral mechanics only after these concrete contracts; SQL expectations and artifact oracles stay native.
+Persist cazul selectat, cauza original / suprimat, așteptat / observat JUnit și contele de containere, traseul exact artefact și o chitanță parțială înainte de ieșirea timpurie. Dovediți configurare / eșec de containere, tip excepție greșit, temporizare și publicare eșuată. Reutilizați mecanica neutră numai după aceste contracte de beton; SQL așteptări și oracule artefact rămâne nativ.
 
-**Closure:** a failed matrix exposes the actionable original cause and partial evidence without increasing a budget or hiding the failed invocation.
+**Closure:** o matrice eșuată expune cauza originală și dovezile parțiale, fără a mări bugetul sau ascunde invocarea eșuată.

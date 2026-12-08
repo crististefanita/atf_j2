@@ -1,39 +1,39 @@
-# Eventuate evidence catalog
+# Catalogul dovezilor Eventuate
 
-## At a glance
+## Pe scurt
 
-An evidence cohort groups independently identified native selections against the same source. Keep a portable index of qualified original reports and retain the complete execution dossier in an external workspace.
+Un grup de probe a identificat independent selecții native împotriva aceleiași surse. Păstrați un indice portabil de rapoarte originale calificate și păstrați dosarul complet de execuție într-un spațiu de lucru extern.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Run["Native selection · run UUID"] -->|retains| Private["External execution dossier"]
-    Private -->|feeds| Gate["Same-run qualification"]
-    Private -->|supports| Review["Browser review"]
-    Gate -->|qualifies| Catalog["Accepted cohort index"]
-    Review -->|records| Catalog
-    Catalog -->|indexes| Pair["Original HTML and public receipt"]
+    Run["Selecție nativă · rulați UUID"] -->|păstrează| Private["Dosarul de execuție externă"]
+    Private -->|furaje| Gate["Calificarea în același regim"]
+    Private -->|susține| Review["Revizuire browser"]
+    Gate -->|se califică| Catalog["Indicele de cohortă acceptat"]
+    Review -->|înregistrări| Catalog
+    Catalog -->|indici| Pair["Original HTML și primire publică"]
 ```
 
 <details>
-<summary><strong>Legend — qualification and retention</strong></summary>
+<summary><strong>Legendă — calificare și reținere</strong></summary>
 
-- The cohort identifies the tested revision, authored-byte seal, selection and renderer. Each execution has its own UUID.
-- The private dossier keeps original Surefire XML, process logs, raw facts, manifests, viewport captures and review notes.
-- Each public pair uses relative paths. Opening a retained report establishes historical evidence for that run.
+- Cohorta identifică revizia testată, sigiliul octet, selecția și randorul. Fiecare execuție are propriul UUID.
+- Dosarul privat păstrează original Surefire XML, jurnalele de proces, faptele brute, manifestele, capturi de viewport și note de revizuire.
+- Fiecare pereche publică utilizează căi relative. Deschiderea unui raport reținut stabilește dovezi istorice pentru această cursă.
 
 </details>
 
-| Record | Content | Admission |
+| Înregistrare | Conținut | Admiterea |
 |---|---|---|
-| Application cohort | Approval, insufficient credit, unknown customer and the suite in Extent and fallback | Qualified native tests, correlated real application effects and inspected report surfaces |
-| Controlled negatives | Exact failed selections, dispatch counts, original cause and cleanup outcome | Private proof of refusal or cleanup |
-| Component regressions | Fixture cases and artifact mutations | Separate scope and provenance |
-| Public pair | report.html and receipt.json per selection and renderer | Gate accepted, byte-identical copy verified |
+| Cohortă de aplicare | Aprobarea, credit insuficient, client necunoscut și suita în Extent și de rezervă | Testele native calificate, efectele reale de aplicare corelate și suprafețele de raportare inspectate |
+| Negative controlate | Selecții, numărări de expediere, cauză și rezultat de curățare | Dovada privata de refuz sau curatare |
+| Regresiuni componente | Cazuri de fixare și mutații de artefact | Domeniul de aplicare și proveniența separate |
+| Pereche publică | report.html și receipt.json per selecție și randator | Poarta acceptată, copie octet-identică verificată |
 
-Keep the latest accepted cohort index alongside its public pairs. Record the tested revision, source seal, review scope and exact selection for each link.
+Păstrați ultimul index cohorta acceptat alături de perechile sale publice. Înregistrați revizia testată, sigiliul sursă, domeniul de aplicare de revizuire și selecție exactă pentru fiecare link.
 
-- Retain original failures in the private dossier and explain their acceptance impact in feedback.
-- Keep an incomplete batch in candidate status.
+- Menținerea eșecurilor inițiale în dosarul privat și explica impactul lor de acceptare în feedback.
+- Păstrați un lot incomplet în statutul de candidat.
 
-[Publication gate](../reporting/ATF_Publication_Gate.md) · [Native selections](ATF_Eventuate_Testing.md) · [Application acceptance](../feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01)
+[Poarta de publicare](../reporting/ATF_Publication_Gate.md) · [Selecții native](ATF_Eventuate_Testing.md) · [Acceptarea cererii](../feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01)

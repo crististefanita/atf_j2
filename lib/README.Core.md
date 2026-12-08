@@ -1,30 +1,30 @@
-# Core — shared contracts and mechanisms
+# Central
 
-## At a glance
+## Pe scurt
 
-`atf-core` provides ATF's reusable vocabulary and mechanisms. Use it to compose adapters and executions while keeping application rules in the consumer.
+`atf-core` oferă vocabularul și mecanismele reutilizabile ale ATF. Utilizați-l pentru a compune adaptoare și execuții, păstrând în același timp normele de aplicare în consumator.
 
-| Need | Starting API |
+| Nevoie | Începând cu API |
 |---|---|
-| HTTP requests, responses, and execution | `ApiRequest`, `ApiResponse`, `ApiTransport`, `ApiExecutor` |
-| Configuration captured for a run | `AtfConfiguration`, `ApiSettingsSnapshot`, `AtfRuntimeSnapshot` |
-| Strict JSON and sensitive-data redaction | `JsonDocuments`, `SensitiveDataRedactor` |
-| Releasing resources in reverse order | `CleanupRegistry` |
-| Selective synchronization with baseline verification | `AtfPromotionManifest`, `AtfPromotionGuard` |
+| HTTP cereri, răspunsuri și execuție | `ApiRequest`, `ApiResponse`, `ApiTransport`, `ApiExecutor` |
+| Configurare capturată pentru o cursă | `AtfConfiguration`, `ApiSettingsSnapshot`, `AtfRuntimeSnapshot` |
+| Doar JSON și o reacție de date sensibile | `JsonDocuments`, `SensitiveDataRedactor` |
+| Eliberarea resurselor în ordine inversă | `CleanupRegistry` |
+| Sincronizarea selectivă cu verificarea de la momentul inițial | `AtfPromotionManifest`, `AtfPromotionGuard` |
 
 <a id="selected-publication"></a>
-## Selected publication
+## Publicare selectată
 
-| Property | Selected value |
+| Proprietate | Valoare selectată |
 |---|---|
-| Coordinate | `atf.api:atf-core:1.0.0-c6` |
-| Physical pair | [JAR](atf-core-1.0.0-c6.jar) · [POM](atf-core-1.0.0-c6.pom) |
-| Producer native qualification | 313 tests; 52 suites; 0 failures/errors/skipped |
+| Coordonare | `atf.api:atf-core:1.0.0-c6` |
+| Pereche fizică | [JAR](atf-core-1.0.0-c6.jar) · [POM](atf-core-1.0.0-c6.pom) |
+| Calificarea nativă a producătorului | Teste 313 ; suite 52 ; defectiuni 0 /eroare/scufundare |
 
-A source-free binary consumer and a production rebuild were verified separately. The evidence qualifies the Core publication; each project verifies its integration. Immutable Console c3 and Mock m3 POMs retain Core c5, with c5→c6 substitution admitted only by the explicit compatibility profile.
+Un consumator binar fără sursă și o reconstrucție a producției au fost verificate separat. Dovezile califică publicarea Core; fiecare proiect verifică integrarea sa. Immutable Console c3 și Mock m3 POMs păstrează Core c5, cu substituție c5→c6 admisă numai de profilul explicit de compatibilitate.
 
 <details>
-<summary>Identity — Core c6 publication hashes</summary>
+<summary>Identitate — Hașee de publicare centrale c6</summary>
 
 ```text
 JAR SHA-256: 77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6
@@ -33,9 +33,9 @@ POM SHA-256: 8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba
 
 </details>
 
-## Minimal example
+## Exemplu minim
 
-Snippet inside a method that may propagate `IOException`; it constructs the data without sending a request:
+Fragment în interiorul unei metode care poate propaga `IOException`; construiește datele fără a trimite o cerere:
 
 ```java
 import atf.core.http.request.ApiRequest;
@@ -50,23 +50,23 @@ var body = JsonDocuments.read("{\"total\":19.90}");
 var total = body.path("total").decimalValue();
 ```
 
-`url` is `https://example.test/api/orders/42`. `JsonDocuments` rejects duplicate keys and trailing content after the document; decimal numbers are not converted through `double`.
+`url` este `https://example.test/api/orders/42`. `JsonDocuments` respinge tastele duplicate și conținutul de urmărire după document; numerele zecimale nu sunt convertite prin `double`.
 
-## Use in ATF
+## Utilizare în ATF
 
-- Inject an `ApiTransport` into `ApiExecutor`; select the real or mock transport explicitly during composition.
-- `HttpClientTransport` and `UrlConnectionTransport` propagate cancellation to the owned operation; the fallback includes the body in the deadline. Cancellation does not prove rollback or authorize replay.
-- Reuse the run's configuration snapshot; the oracle, assertions, and business verdict belong to the consumer.
-- Keep the original model for comparison; apply redaction and preview limits when publishing diagnostics.
-- Core exposes neutral ports; [Console](README.Console.md), [Mock](README.Mock.md), and [Reporting](README.Reporting.md) have distinct roles.
+- Injectați un `ApiTransport` în `ApiExecutor`; selectați transportul real sau simulat în mod explicit în timpul compoziției.
+- `HttpClientTransport` și `UrlConnectionTransport` propagați anularea operațiunii deținute; retragerea include organismul în termenul limită. Anularea nu se dovedește a fi rollback sau autoriza reluarea.
+- Reutilizați instantaneu de configurare a alerga; oracolul, aserțiuni, și verdictul de afaceri aparțin consumatorului.
+- Păstrați modelul original pentru comparație; aplicați limite de redactare și previzualizare atunci când publicați diagnostice.
+- Corul expune porturi neutre; [Consolă](README.Console.md), [MockCity in New York USA](README.Mock.md), și [Raportare](README.Reporting.md) au roluri distincte.
 
-Core/API/module discovery checks the nearest directory and its config child before walking upward; root files and explicit overrides retain priority.
+Central/API/module discovery verifică cel mai apropiat director și copilul config înainte de a merge în sus; rădăcină fișiere și suprascrie explicit păstrează prioritate.
 
 ---
 
-Record Core findings against its Maven coordinate, version, and JAR/POM hashes. The local guide describes the consumed contract; provenance identifies the inspected bytes.
+Înregistrați constatările centrale împotriva coordonatei Maven, versiune, și JAR/POM hashes. Ghidul local descrie contractul consumat; proveniența identifică octeți inspectați.
 
 <a id="shared-library-source"></a>
 
-> **Library source:** [Core · ATF J0](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Core.md).
-> This project’s POM, provenance and tests define the consumed version and local acceptance.
+> **Bibliografie sursă:** [Central · ATF J0](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Core.md).
+> Acest proiect POM, proveniență și teste definesc versiunea consumată și acceptarea locală.
