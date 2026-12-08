@@ -24,12 +24,12 @@ Un README este un contract navigabil. Primul său ecran explică scopul, proprie
 
 [Politica branch-ului](../../../config/atf-governance-policy.json) declară limba ediției. Branch-ul `main` folosește engleza. Branch-ul `main_RO` folosește româna.
 
-- Traduceți textul și etichetele diagramelor. Păstrați exact denumirile API, codul, datele de test literale și fișele de proveniență.
+- Traduceți textul și etichetele diagramelor. Păstrați exact denumirile API, codul, datele de test literale și fișele de proveniență. Păstrați octeții originali ai dovezilor când traduceți ghidul care le însoțește.
 
 - Păstrați căile relative, ancorele, codul, comenzile și topologia. Rulați verificarea după înregistrarea ambelor commituri.
 
 <details>
-<summary><strong>Verificați ambele ediții ale filialei</strong></summary>
+<summary><strong>Verificați ambele ediții</strong></summary>
 
 ~~~powershell
 node config/verify-documentation-editions.mjs main main_RO
@@ -39,12 +39,31 @@ node config/verify-documentation-editions.mjs main main_RO
 
 ## Diagrame și tabele
 
-- O diagramă răspunde unei întrebări și identifică dacă marginile înseamnă fluxul de date, ciclul de viață sau dependențele.
-- Etichetați fiecare margine cu relația sa; utilizați noduri scurte și setări de sirenă nativă lizibile.
-- Plasați o legendă colapsabilă imediat după diagramă, urmată de referințe sursă.
-- Păstrați fiecare glonț legendar în două propoziții și 50 cuvinte vizibile. Păstrați rapid-scan paragrafe în termen de trei propoziții.
-- Utilizați tabele pentru cartografieri cu adevărat paralele. Separați diferitele responsabilități sau probe.
-- O diagramă nu poate înlocui sursa reală, dovezile privind timpul de funcționare sau așteptările verificate independent.
+- Formulați câte o întrebare pentru fiecare diagramă și dați-i un titlu care se înțelege de sine stătător.
+- Folosiți etichete scurte pentru noduri și câte un verb pentru fiecare relație. Legenda explică ce trece de-a lungul săgeților și cine răspunde de limita respectivă.
+- Așezați o singură legendă extensibilă imediat sub diagramă, urmată de referințe către responsabilul sursei și către verificare.
+- Limitați fiecare punct din legendă la două propoziții și 50 de cuvinte vizibile. Păstrați paragrafele menite lecturii rapide la cel mult trei propoziții.
+- Folosiți tabele pentru comparații între elemente echivalente și delimitați responsabilitatea, execuția și dovezile.
+
+<a id="diagram-orientation"></a>
+
+### Alegerea direcției de citire
+
+| Întrebare | Formă preferată |
+|---|---|
+| Ce module colaborează sau cum circulă dovezile? | `flowchart LR` cu un traseu principal și ramuri locale scurte |
+| În ce ordine interacționează participanții? | `sequenceDiagram` cu participanții esențiali |
+| Ce stări și tranziții sunt posibile? | `stateDiagram-v2` pentru stările și condițiile de care are nevoie cititorul |
+| Ce tipuri stabile formează interfața? | `classDiagram` pentru porturile și modelele publice |
+
+Guvernanța Markdown din J2 cere în prezent `flowchart LR` la nivelul principal. Comparați-l cu o variantă `TB` când întrebarea privește niveluri sau limite de responsabilitate. Un `direction TB` local, într-o diagramă `LR`, poate păstra lizibil un grup compact.
+
+- Alegeți o dispunere verticală pentru un grup doar dacă acesta reprezintă niveluri sau limite și astfel se urmăresc mai ușor intersecțiile, lungimea traseelor sau împărțirea etichetelor pe rânduri.
+- Păstrați fiecare nivel compact. Explicați în legendă relațiile dintre niveluri și cine răspunde de trecerea dintre ele.
+- Comparați ambele ediții randate la lățimea de lectură vizată. Verificați etichetele, intersecțiile și poziția legendei, deoarece textul românesc poate cere mai mult spațiu.
+- Păstrați orientarea aprobată când răspunde deja întrebării. Verificați după schimbarea dispunerii că fiecare săgeată corespunde în continuare sursei.
+
+Practicile de documentare din J0 (`docs/practices/README_Atf_DocumentationBestPractices.md`) descriu excepția. [Guvernanța diagramelor din J2](../../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java) verifică forma sursei, etichetele relațiilor și legenda alăturată.
 
 ## Locații și proprietate
 

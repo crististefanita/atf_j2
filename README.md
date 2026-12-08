@@ -23,23 +23,20 @@ ATF J2 este un consumator Java 21/Maven pentru testarea contractelor API și de 
 ## Fluxul dovezilor
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8},"sequence":{"mirrorActors":false,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":18,"rankSpacing":16,"padding":7},"sequence":{"mirrorActors":false,"wrap":true}}}%%
 flowchart LR
-    subgraph Boundary["Contractul dovezilor"]
-        direction TB
-    Expected["Așteptările cazului"] -->|definesc valorile necesare| Audit["Comparații înregistrate"]
-    Input["MOCK sau LIVE explicit"] -->|produce observații| Facts["Fapte capturate"]
-    Facts -->|furnizează valorile observate| Audit
-    Audit -->|transmite rezultatele evaluate| Report["Extent / motor alternativ"]
-    end
+    Input["MOCK / LIVE"] -->|produce| Facts["Fapte"]
+    Facts -->|alimentează| Audit["Comparație"]
+    Expected["Așteptări"] -->|ghidează| Audit
+    Audit -->|alimentează| Report["Raport"]
 ```
 
 <details>
 <summary><strong>Legendă — fapte și așteptări independente</strong></summary>
 
-- Cazul stabilește valorile așteptate. Adaptoarele de transport și JDBC furnizează observațiile, iar rezultatul așteptat se stabilește independent de răspunsul lor.
-- Comparațiile înregistrate evaluează o singură dată valorile complete. Raportarea preia rezultatul și păstrează cauza originală.
-- Săgețile descriu fluxul dovezilor, iar POM-ul declară dependențele Maven. MOCK, H2 și aplicația LIVE au proveniență separată.
+- Cazul stabilește independent valorile așteptate. Adaptoarele de transport și JDBC furnizează observațiile.
+- Comparația evaluează o singură dată valorile complete. Extent sau motorul alternativ afișează rezultatul și păstrează cauza originală.
+- Săgețile arată fluxul dovezilor. Datele de test MOCK, observațiile H2 și rulările LIVE explicite au proveniență distinctă.
 
 </details>
 

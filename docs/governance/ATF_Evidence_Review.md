@@ -57,25 +57,22 @@ flowchart LR
 Pilotul adaptează modelul de checkpoint din J8 pentru dovezile Eventuate MOCK capturate. LangGraph ordonează regăsirea și verificarea informațiilor. Adaptorul local salvează checkpointul și verifică identitatea intrărilor la reluare.
 
 ~~~mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":18,"rankSpacing":16,"padding":7}}}%%
 flowchart LR
-    subgraph Protocol["Dovezi MOCK capturate"]
-        direction TB
-        Inputs["Sursă și politică asociate"] -->|extrage fragmente| Cite["Citări exacte"]
-        Cite -->|oprește înainte de verificare| State["Checkpoint"]
-        State -->|aceleași intrări| Verify["Verificare nativă"]
-        State -->|intrări modificate| Refuse["Refuz"]
-        Verify -->|PASS pentru dovezile selectate| Human["Coadă pentru revizuire umană"]
-        Verify -->|refuz nativ| Refuse
-    end
+    Inputs["Sursă"] -->|citează| Cite["Fragmente"]
+    Cite -->|salvează| State["Checkpoint"]
+    State -->|reia| Verify["Probă nativă"]
+    State -->|respinge schimbări| Refuse["Refuz"]
+    Verify -->|trimite PASS| Human["Revizuire"]
+    Verify -->|refuză| Refuse
 ~~~
 
 <details>
-<summary><strong>Legendă — protocolul local de checkpoint</strong></summary>
+<summary><strong>Legendă — checkpoint, probă nativă și refuz</strong></summary>
 
-- Săgețile descriu protocolul de verificare și controalele adaptorului local din jurul celor două noduri LangGraph.
-- Operația de pauză exportă starea grafului într-un fișier înainte de verificare. Reluarea o restaurează într-un proces nou dacă identitatea intrărilor coincide.
-- Verificarea nativă citește HTML-ul și XML-ul originale față de un profil independent. Un PASS atribuit dovezilor selectate le trimite la revizuire umană.
+- Traseul principal pornește de la fixarea sursei, trece prin extragerea citărilor și ajunge la checkpointul salvat. Adaptorul local verifică identitatea intrărilor înainte de reluarea probei native.
+- Proba nativă compară HTML-ul și XML-ul originale cu un profil independent. Un PASS pentru cazul selectat pune pachetul la dispoziția revizuirii umane.
+- Ambele săgeți de refuz încheie revizuirea. Adaptorul refuză o intrare schimbată, iar refuzul nativ vine de la proba dovezilor.
 
 </details>
 

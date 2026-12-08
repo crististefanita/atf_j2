@@ -2,38 +2,38 @@
 
 ## Pe scurt
 
-Un grup de probe a identificat independent selecții native împotriva aceleiași surse. Păstrați un indice portabil de rapoarte originale calificate și păstrați dosarul complet de execuție într-un spațiu de lucru extern.
+O cohortă reunește selecții native identificate independent, executate pe aceeași sursă. Păstrați un index portabil al rapoartelor originale calificate și dosarul complet al execuției într-un spațiu de lucru extern.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":18,"rankSpacing":16,"padding":7}}}%%
 flowchart LR
-    Run["Selecție nativă · rulați UUID"] -->|păstrează| Private["Dosarul de execuție externă"]
-    Private -->|furaje| Gate["Calificarea în același regim"]
-    Private -->|susține| Review["Revizuire browser"]
-    Gate -->|se califică| Catalog["Indicele de cohortă acceptat"]
-    Review -->|înregistrări| Catalog
-    Catalog -->|indici| Pair["Original HTML și primire publică"]
+    Run["Rulare"] -->|produce| Private["Dosar"]
+    Private -->|alimentează| Gate["Calificare"]
+    Private -->|susține| Review["Inspecție"]
+    Gate -->|admite| Catalog["Index"]
+    Review -->|documentează| Catalog
+    Catalog -->|indică| Pair["Pereche publică"]
 ```
 
 <details>
-<summary><strong>Legendă — calificare și reținere</strong></summary>
+<summary><strong>Legendă — calificarea și păstrarea dovezilor</strong></summary>
 
-- Cohorta identifică revizia testată, sigiliul octet, selecția și randorul. Fiecare execuție are propriul UUID.
-- Dosarul privat păstrează original Surefire XML, jurnalele de proces, faptele brute, manifestele, capturi de viewport și note de revizuire.
-- Fiecare pereche publică utilizează căi relative. Deschiderea unui raport reținut stabilește dovezi istorice pentru această cursă.
+- Cohorta identifică revizia testată, amprenta octeților sursă, selecția și motorul de randare. Fiecare execuție are propriul UUID.
+- Dosarul privat păstrează XML-ul Surefire original, jurnalele procesului, faptele brute, manifestele, capturile din browser și notele de inspecție.
+- Calificarea și inspecția în browser fundamentează indexul. Perechea publică folosește căi relative, iar raportul original este dovadă istorică pentru rularea respectivă.
 
 </details>
 
-| Înregistrare | Conținut | Admiterea |
+| Înregistrare | Conținut | Criteriu de includere |
 |---|---|---|
-| Cohortă de aplicare | Aprobarea, credit insuficient, client necunoscut și suita în Extent și de rezervă | Testele native calificate, efectele reale de aplicare corelate și suprafețele de raportare inspectate |
-| Negative controlate | Selecții, numărări de expediere, cauză și rezultat de curățare | Dovada privata de refuz sau curatare |
-| Regresiuni componente | Cazuri de fixare și mutații de artefact | Domeniul de aplicare și proveniența separate |
-| Pereche publică | report.html și receipt.json per selecție și randator | Poarta acceptată, copie octet-identică verificată |
+| Cohorta aplicației | Aprobare, credit insuficient, client necunoscut și întreaga suită în Extent și în motorul alternativ | Teste native calificate, efecte reale corelate în aplicație și suprafețe de raport inspectate |
+| Probe negative controlate | Selecțiile exacte care au eșuat, numărul de trimiteri, cauza originală și rezultatul curățării | Dovezi private ale refuzului sau curățării |
+| Regresii de componentă | Cazuri cu date de test și mutații ale artefactelor | Domeniu și proveniență distincte |
+| Pereche publică | report.html și receipt.json pentru fiecare selecție și motor de randare | Calificare acceptată și copie verificată octet cu octet |
 
-Păstrați ultimul index cohorta acceptat alături de perechile sale publice. Înregistrați revizia testată, sigiliul sursă, domeniul de aplicare de revizuire și selecție exactă pentru fiecare link.
+Păstrați ultimul index acceptat al cohortei lângă perechile sale publice. Pentru fiecare legătură, consemnați revizia testată, amprenta sursei, aria inspecției și selecția exactă.
 
-- Menținerea eșecurilor inițiale în dosarul privat și explica impactul lor de acceptare în feedback.
+- Păstrați eșecurile originale în dosarul privat și explicați în feedback efectul lor asupra acceptării.
 - Păstrați un lot incomplet în statutul de candidat.
 
-[Poarta de publicare](../reporting/ATF_Publication_Gate.md) · [Selecții native](ATF_Eventuate_Testing.md) · [Acceptarea cererii](../feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01)
+[Condiții de publicare](../reporting/ATF_Publication_Gate.md) · [Selecții native](ATF_Eventuate_Testing.md) · [Acceptarea aplicației](../feedback/runtime/ATF_Eventuate_Feedback.md#evt-local-01)

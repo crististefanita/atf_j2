@@ -114,11 +114,11 @@ Sonda Java verifică metadatele publicitare înainte de a crea un subiect sau pu
 
 | Observare | Următoarea verificare |
 |---|---|
-| Invitat WSL2 indisponibil | Utilizați traseul de la distanță explicit; verificați motorul fizic |
-| API TCP conectează dar resetează | Verificați serviciul Linux și destinația de expediere API |
-| Pase interne Kafka, eșuează externe | Verificați localhost fizic, portproxy, numai gazda IP și firewall |
-| Metadata anunță localhost | Refuză publicarea și repararea ascultătorului anunțat selectat |
-| Diferite rute existente | Mentinerea diagnosticului; revizuirea in mod explicit a proprietatii |
+| WSL2 indisponibil în VM | Folosiți traseul explicit către gazda la distanță și verificați motorul de pe gazda fizică |
+| Conexiunea TCP a API-ului se deschide și apoi se resetează | Verificați serviciul Linux și destinația redirecționării API |
+| Kafka funcționează intern, dar accesul extern eșuează | Verificați localhost pe gazda fizică, portproxy, IP-ul rețelei rezervate gazdei și firewallul |
+| Metadatele anunță localhost | Opriți publicarea și corectați adresa anunțată de listenerul ales |
+| Există deja un alt traseu | Păstrați diagnosticul și verificați explicit cine răspunde de traseu |
 
-- Operatorul limitează accesul la traseul TCP curent al API-ului, care funcționează fără TLS și autentificare. Conectivitatea din VM se verifică separat de metadatele firewallului gazdei și de persistența după repornire.
-- [Criteriul pentru transport](../../docs/feedback/runtime/ATF_Setup_Feedback.md#setup-remote-transport-84) cere o înlocuire reproductibilă și autentificată înaintea extinderii accesului. Păstrați accesul funcțional la API până la validarea traseului nou.
+- Operatorul laboratorului limitează accesul la traseul TCP curent, care funcționează fără TLS și autentificare. Verificați separat conectivitatea din VM, metadatele firewallului de pe gazdă și persistența după repornire.
+- [Criteriul pentru transport](../../docs/feedback/runtime/ATF_Setup_Feedback.md#setup-remote-transport-84) cere un traseu reproductibil și autentificat înainte de extinderea accesului. Păstrați disponibil traseul API existent până la validarea înlocuitorului.

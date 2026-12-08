@@ -62,10 +62,9 @@ Controlul citește MemAvailable și refuză pornirea dacă memoria disponibilă 
 
 [eventuate-report.yaml](config/eventuate-report.yaml) se exportă ca config/atf.yaml, intră în calculul hash-urilor și se transmite explicit. Aserțiunile afișează 240 de caractere, iar captura generică a corpului are limita de 12,000. Verificarea infrastructurii compară exact identitățile și contoarele în Extent și în motorul alternativ, iar trunchierea sau schimbarea verdictului determină refuzul.
 
-- Fișele separă verdictul execuției, auditul artefactelor și starea aplicației NOT_RUN. Un SELECT încheiat își păstrează rezultatul la publicare.
-
-- Proba restrânsă de infrastructură are dovezi istorice. O execuție curentă cere propria fișă, iar STARTED_REQUIRES_READINESS precedă acceptarea sagăi.
-- [Criteriile deschise ale aplicației](../docs/feedback/runtime/ATF_Eventuate_Feedback.md) urmăresc disponibilitatea, schema fixată, scenariile individuale și suita, precum și curățarea. [Configurarea gazdei și a VM-ului](prerequisites/README_Remote_Host.md) descrie pașii de rețea și elevare. [Contractul de configurare](../docs/execution/ATF_Setup_Contract.md) definește limitele operaționale.
+- Fișa consemnează separat verdictul execuției native, auditul artefactelor și starea aplicației. Un SELECT încheiat își păstrează verdictul la publicare.
+- Dovezile istorice acoperă rularea restrânsă de infrastructură. Fiecare rulare nouă cere propria fișă, iar STARTED_REQUIRES_READINESS cere în continuare acceptarea sagăi.
+- [Criteriile deschise ale aplicației](../docs/feedback/runtime/ATF_Eventuate_Feedback.md) acoperă starea de pregătire, schema fixată, cazurile individuale, suita și curățarea. [Configurarea gazdei și a VM-ului](prerequisites/README_Remote_Host.md) explică rețeaua și drepturile de administrator. [Contractul de configurare](../docs/execution/ATF_Setup_Contract.md) definește limita operațională.
 
 ## Selecții native ale aplicației
 
