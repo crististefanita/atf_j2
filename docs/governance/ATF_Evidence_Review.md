@@ -57,25 +57,22 @@ flowchart LR
 The pilot adapts J8's checkpoint pattern for captured Eventuate MOCK evidence. LangGraph sequences retrieval and verification. The local adapter saves the checkpoint and checks that the inputs are unchanged on resume.
 
 ~~~mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":18,"rankSpacing":16,"padding":7}}}%%
 flowchart LR
-    subgraph Protocol["Captured MOCK evidence"]
-        direction TB
-        Inputs["Bound source and policy"] -->|retrieve excerpts| Cite["Exact citations"]
-        Cite -->|pause before verify| State["Checkpoint"]
-        State -->|same inputs| Verify["Native check"]
-        State -->|changed inputs| Refuse["Refusal"]
-        Verify -->|scoped PASS| Human["Human review queue"]
-        Verify -->|native refusal| Refuse
-    end
+    Inputs["Source"] -->|cites| Cite["Excerpts"]
+    Cite -->|saves| State["Checkpoint"]
+    State -->|resumes| Verify["Native check"]
+    State -->|rejects drift| Refuse["Refusal"]
+    Verify -->|queues PASS| Human["Review"]
+    Verify -->|refuses| Refuse
 ~~~
 
 <details>
-<summary><strong>Legend — local checkpoint protocol</strong></summary>
+<summary><strong>Legend — checkpoint, native check and refusal</strong></summary>
 
-- The arrows show the review protocol, including the local adapter's input checks around the two LangGraph nodes.
-- Pause exports the graph state to a file just before verification. Resume restores it in a new process only for the same input identity.
-- The native check reads original HTML and XML against an independent profile. Scoped PASS queues that evidence for human review.
+- The main path runs from source binding to citation retrieval and a saved checkpoint. The local adapter checks input identity before native verification can resume.
+- The native check compares the original HTML and XML with an independent profile. A scoped PASS makes the bundle available for human review.
+- Both refusal arrows terminate this review. A changed input is refused by the adapter, while a native refusal comes from the evidence check.
 
 </details>
 

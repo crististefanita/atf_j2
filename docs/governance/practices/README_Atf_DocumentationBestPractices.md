@@ -24,7 +24,7 @@ A README is a navigable contract. Its first screen explains purpose, ownership, 
 
 The [branch policy](../../../config/atf-governance-policy.json) declares the language of this edition. The `main` branch uses English. The `main_RO` branch uses Romanian.
 
-- Translate visible prose and diagram labels. Keep API names, code, literal fixtures and recorded provenance exact.
+- Translate visible prose and diagram labels. Keep API names, code, literal fixtures and recorded provenance exact. Preserve original evidence bytes when translating the surrounding guide.
 
 - Preserve relative paths, anchor identifiers, code, commands and topology. Run the pair check after recording both commits.
 
@@ -39,12 +39,31 @@ node config/verify-documentation-editions.mjs main main_RO
 
 ## Diagrams and tables
 
-- A diagram answers one question and identifies whether edges mean data flow, lifecycle or dependencies.
-- Label each edge with its relationship; use short nodes and readable native Mermaid settings.
-- Place a collapsible legend immediately after the diagram, followed by source references.
+- Give each diagram one question and a title the reader can understand on its own.
+- Use short node labels and label each relationship with a verb. A legend explains what passes along the arrows and which owner controls the boundary.
+- Place one collapsed legend directly below the diagram, followed by references to the source owner and verification.
 - Keep each legend bullet within two sentences and 50 visible words. Keep quick-scan paragraphs within three sentences.
-- Use tables for genuinely parallel mappings. Separate different responsibility or evidence scopes.
-- A diagram cannot replace the actual source, runtime evidence or an independently checked expectation.
+- Use a table for parallel mappings and separate responsibility, execution and evidence scopes.
+
+<a id="diagram-orientation"></a>
+
+### Choose the reading direction
+
+| Question | Preferred form |
+|---|---|
+| Which modules cooperate, or how does evidence flow? | `flowchart LR` with one main path and short local branches |
+| In what order do participants interact? | `sequenceDiagram` with the essential participants |
+| Which states and transitions are possible? | `stateDiagram-v2` for the states and conditions the reader needs |
+| Which stable types form the interface? | `classDiagram` for public ports and models |
+
+J2's current Markdown governance expects `flowchart LR` at the top level. Compare it with a `TB` draft when the question is about layers or ownership boundaries. A local `direction TB` inside an `LR` chart can keep a compact group readable.
+
+- Choose a vertical layout for a group only when it represents levels or boundaries and makes crossings, path lengths or wrapping easier to follow.
+- Keep each level short. In the legend, explain the relationship between levels and identify the owner of the crossing.
+- Compare both rendered editions at the target reading width. Check labels, crossings and legend placement because the Romanian text can need more space.
+- Keep the approved orientation when it already serves the question. Verify that every arrow still matches the source after a layout change.
+
+J0 documentation practices (`docs/practices/README_Atf_DocumentationBestPractices.md`) describe the exception. [J2 diagram governance](../../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java) checks the source form, edge labels and adjacent legend.
 
 ## Locations and ownership
 

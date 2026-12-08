@@ -5,14 +5,14 @@
 An evidence cohort groups independently identified native selections against the same source. Keep a portable index of qualified original reports and retain the complete execution dossier in an external workspace.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":18,"rankSpacing":16,"padding":7}}}%%
 flowchart LR
-    Run["Native selection · run UUID"] -->|retains| Private["External execution dossier"]
-    Private -->|feeds| Gate["Same-run qualification"]
-    Private -->|supports| Review["Browser review"]
-    Gate -->|qualifies| Catalog["Accepted cohort index"]
-    Review -->|records| Catalog
-    Catalog -->|indexes| Pair["Original HTML and public receipt"]
+    Run["Run"] -->|produces| Private["Dossier"]
+    Private -->|feeds| Gate["Qualification"]
+    Private -->|supports| Review["Inspection"]
+    Gate -->|admits| Catalog["Index"]
+    Review -->|documents| Catalog
+    Catalog -->|points to| Pair["Public pair"]
 ```
 
 <details>
@@ -20,7 +20,7 @@ flowchart LR
 
 - The cohort identifies the tested revision, authored-byte seal, selection and renderer. Each execution has its own UUID.
 - The private dossier keeps original Surefire XML, process logs, raw facts, manifests, viewport captures and review notes.
-- Each public pair uses relative paths. Opening a retained report establishes historical evidence for that run.
+- Qualification and browser inspection inform the index. The public pair uses relative paths, and its original report is historical evidence of that run.
 
 </details>
 

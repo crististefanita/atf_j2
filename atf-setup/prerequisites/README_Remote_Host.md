@@ -120,5 +120,5 @@ The Java probe verifies advertised metadata before creating a topic or publishin
 | Metadata advertises localhost | Refuse publication and repair the selected advertised listener |
 | Different existing route | Retain diagnostics; review ownership explicitly |
 
-- The current API TCP route lacks TLS and authentication and is restricted by the lab operator. Guest connectivity is separate from verifying host firewall metadata and restart persistence.
-- The [transport criterion](../../docs/feedback/runtime/ATF_Setup_Feedback.md#setup-remote-transport-84) requires a reproducible authenticated replacement before expanding access. Keep working API access until the replacement is validated.
+- The lab operator restricts access to the current TCP route, which uses neither TLS nor authentication. Verify guest connectivity, host firewall metadata and restart persistence separately.
+- [The transport criterion](../../docs/feedback/runtime/ATF_Setup_Feedback.md#setup-remote-transport-84) requires a reproducible authenticated route before expanding access. Keep the existing API route available until its replacement is validated.

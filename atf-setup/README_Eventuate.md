@@ -62,10 +62,9 @@ The gate reads MemAvailable and refuses insufficient budget. Container limits do
 
 [eventuate-report.yaml](config/eventuate-report.yaml) is exported as config/atf.yaml, included in hashes and passed explicitly. Assertions retain 240 characters and generic body capture 12,000. The infrastructure oracle compares exact identities/counts in both Extent/fallback; truncation or changed verdict fails acceptance.
 
-- Receipts separate execution verdict, artifact audits and application NOT_RUN. Publication keeps the outcome of a completed SELECT.
-
-- The small real infrastructure path has historical proof. Current execution needs its own receipt, and STARTED_REQUIRES_READINESS still requires saga acceptance.
-- [Open application criteria](../docs/feedback/runtime/ATF_Eventuate_Feedback.md) track readiness, the pinned schema, individual and suite cases, and cleanup. [Host and VM setup](prerequisites/README_Remote_Host.md) describes networking and elevation. The [setup contract](../docs/execution/ATF_Setup_Contract.md) defines the operational boundary.
+- The receipt records the native execution verdict, artifact audit and application status separately. A completed SELECT retains its verdict at publication.
+- Historical evidence covers the small infrastructure run. Each new run needs its own receipt, and STARTED_REQUIRES_READINESS still requires saga acceptance.
+- [Open application criteria](../docs/feedback/runtime/ATF_Eventuate_Feedback.md) cover readiness, the pinned schema, individual and suite cases, and cleanup. [Host and VM setup](prerequisites/README_Remote_Host.md) explains networking and elevation. The [setup contract](../docs/execution/ATF_Setup_Contract.md) defines the operational boundary.
 
 ## Native application selections
 

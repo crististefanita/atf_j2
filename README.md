@@ -23,23 +23,20 @@ The [root POM](pom.xml) declares five local modules.
 ## Evidence flow
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8},"sequence":{"mirrorActors":false,"wrap":true}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":18,"rankSpacing":16,"padding":7},"sequence":{"mirrorActors":false,"wrap":true}}}%%
 flowchart LR
-    subgraph Boundary["Evidence contract"]
-        direction TB
-    Expected["Case expectations"] -->|define required values| Audit["Recorded comparisons"]
-    Input["MOCK or explicit LIVE"] -->|produces observations| Facts["Captured facts"]
-    Facts -->|supplies actual values| Audit
-    Audit -->|projects evaluated results| Report["Extent / fallback"]
-    end
+    Input["MOCK / LIVE"] -->|yields| Facts["Facts"]
+    Facts -->|supplies| Audit["Compare"]
+    Expected["Expected"] -->|guides| Audit
+    Audit -->|feeds| Report["Report"]
 ```
 
 <details>
 <summary><strong>Legend — facts and independent expectations</strong></summary>
 
-- The case owns expected values. Transport and JDBC adapters supply observations; their response must not become its own expected result.
-- Recorded comparisons evaluate complete values once. Reporting projects their result and preserves the original cause.
-- The arrows describe evidence flow, rather than Maven dependencies. MOCK, H2 and application LIVE retain separate provenance.
+- The case defines expected values independently. Transport and JDBC adapters supply observations.
+- The comparison evaluates complete values once. Extent or the fallback renderer displays the result and preserves the original cause.
+- Arrows show evidence flow. MOCK fixtures, H2 observations and explicit LIVE runs retain separate provenance.
 
 </details>
 
