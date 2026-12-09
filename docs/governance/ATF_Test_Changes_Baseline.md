@@ -141,3 +141,27 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/j2/governance/J2OwnershipGovernanceTest.java
 ```
+
+## J2-DOC-GROUPS-20261209
+
+```yaml
+testChanges:
+  - id: J2-DOC-GROUPS-20261209-EN
+    status: VERIFIED
+    base: 969fce7b70ae5a381e8bd0bfc2e8185c7597baf6
+    expires: '2027-03-09'
+    reason: >-
+      Aplică regula J0 în selecția documentară existentă. Verifică a noua intrare de tip ghid sau subgrup, indexul lipsă și excluderea artefactelor.
+    proof: 'mvn -B -ntp -pl atf-tests -am "-Dtest=J2DocumentationGovernanceTest#thematicNavigationKeepsIndexedGroupsOfAtMostEightEntries+oversizedAndUnindexedGroupsHaveIndependentRepairs,TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=969fce7b70ae5a381e8bd0bfc2e8185c7597baf6" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - atf-tests/src/test/java/atf/j2/governance/J2DocumentationGovernanceTest.java
+  - id: J2-DOC-GROUPS-20261209-RO
+    status: VERIFIED
+    base: e878b572492e832b4d1b8b21bf4247d39ec49541
+    expires: '2027-03-09'
+    reason: >-
+      Aplică regula J0 în selecția documentară existentă. Verifică a noua intrare de tip ghid sau subgrup, indexul lipsă și excluderea artefactelor.
+    proof: 'mvn -B -ntp -pl atf-tests -am "-Dtest=J2DocumentationGovernanceTest#thematicNavigationKeepsIndexedGroupsOfAtMostEightEntries+oversizedAndUnindexedGroupsHaveIndependentRepairs,TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=e878b572492e832b4d1b8b21bf4247d39ec49541" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - atf-tests/src/test/java/atf/j2/governance/J2DocumentationGovernanceTest.java
+```

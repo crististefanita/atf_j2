@@ -3,11 +3,16 @@ package atf.j2.governance;
 import atf.testkit.AtfComponentTest;
 import atf.api.tests.governance.documentation.DocumentationGovernanceSupport;
 import atf.governance.documentation.DocumentationGovernance;
+import atf.governance.packages.PackageCohesionRules;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
@@ -104,32 +109,60 @@ public class J2DocumentationGovernanceTest {
     }
 
     @Test void thematicNavigationKeepsIndexedGroupsOfAtMostEightEntries() throws Exception {
-        requireNavigation(J2Project.root().resolve("docs"));
+        Path root = J2Project.root();
+        requireNavigation(root, root.resolve("docs"));
+        for (String module : J2Project.MODULES) {
+            Path docs = root.resolve(module).resolve("docs");
+            if (Files.isDirectory(docs)) requireNavigation(root, docs);
+        }
     }
 
     @Test void oversizedAndUnindexedGroupsHaveIndependentRepairs(@TempDir Path root) throws Exception {
         Path docs=Files.createDirectory(root.resolve("docs"));
         Files.writeString(docs.resolve("README.md"),"# Index");
         for(int index=0;index<7;index++) Files.writeString(docs.resolve("Guide"+index+".md"),"# Guide");
-        requireNavigation(docs);
+        Path artifacts = Files.createDirectory(docs.resolve("artifacts"));
+        Files.writeString(artifacts.resolve("README.md"), "# Generated");
+        requireNavigation(root, docs);
         Files.writeString(docs.resolve("Guide7.md"),"# Extra");
-        assertThrows(IllegalStateException.class,()->requireNavigation(docs));
-        Files.delete(docs.resolve("Guide7.md"));requireNavigation(docs);
+        var overBudget = assertThrows(IllegalStateException.class, () -> requireNavigation(root, docs));
+        assertTrue(overBudget.getMessage().contains("UNREVIEWED, scope=docs"));
+        Files.delete(docs.resolve("Guide7.md"));requireNavigation(root, docs);
+        Path group = Files.createDirectory(docs.resolve("topic"));
+        Path guide = Files.writeString(group.resolve("README.md"), "# Topic");
+        var extraGroup = assertThrows(IllegalStateException.class, () -> requireNavigation(root, docs));
+        assertTrue(extraGroup.getMessage().contains("UNREVIEWED, scope=docs"));
+        Files.delete(guide);
+        Files.delete(group);
+        requireNavigation(root, docs);
         Files.delete(docs.resolve("README.md"));
-        assertThrows(IllegalStateException.class,()->requireNavigation(docs));
-        Files.writeString(docs.resolve("README.md"),"# Index");requireNavigation(docs);
+        var missing = assertThrows(IllegalStateException.class, () -> requireNavigation(root, docs));
+        assertTrue(missing.getMessage().contains("missing README indexes=[docs]"));
+        Files.writeString(docs.resolve("README.md"),"# Index");requireNavigation(root, docs);
     }
 
-    private static void requireNavigation(Path docs) throws Exception {
-        try(var tree=Files.walk(docs)) {
-            for(Path directory:tree.filter(Files::isDirectory).toList()) {
-                try(var children=Files.list(directory)) {
-                    var entries=children.filter(path->Files.isDirectory(path)||path.toString().endsWith(".md")).toList();
-                    if(entries.isEmpty()) continue;
-                    if(entries.size()>8||!Files.isRegularFile(directory.resolve("README.md")))
-                        throw new IllegalStateException("DOC-NAVIGATION "+directory+" entries="+entries.size());
+    private static void requireNavigation(Path root, Path docs) throws Exception {
+        Map<String, Set<String>> groups = new TreeMap<>();
+        Path scope = root.relativize(docs);
+        try (var tree = Files.walk(docs)) {
+            for (Path file : tree.filter(path -> !Files.isSymbolicLink(path))
+                    .filter(path -> DocumentationGovernanceSupport.isGovernedMarkdown(root, path)).toList()) {
+                Path current = root.relativize(file);
+                while (!current.equals(scope)) {
+                    Path parent = current.getParent();
+                    String key = parent.toString().replace('\\', '/');
+                    groups.computeIfAbsent(key, ignored -> new TreeSet<>()).add(current.getFileName().toString());
+                    current = parent;
                 }
             }
+        }
+        if (groups.isEmpty()) throw new IllegalStateException("DOC-NAVIGATION: no governed guides in " + scope);
+        var missingIndexes = groups.entrySet().stream().filter(entry -> !entry.getValue().contains("README.md"))
+                .map(Map.Entry::getKey).toList();
+        var overBudget = PackageCohesionRules.check(groups, 8, Map.of());
+        if (!overBudget.isEmpty() || !missingIndexes.isEmpty()) {
+            throw new IllegalStateException("DOC-NAVIGATION groups over budget=" + overBudget
+                    + "; missing README indexes=" + missingIndexes);
         }
     }
 
