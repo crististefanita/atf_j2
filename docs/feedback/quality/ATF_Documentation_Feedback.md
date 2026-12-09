@@ -33,3 +33,7 @@ Utilizați [contract de revizuire a documentației](../../governance/practices/R
 - Păstrați CV-ul concomitent și recuperarea înainte de accident-rezultate în afara oricărei aserțiuni exact-o dată, cu excepția cazului în care un protocol atomic durabil este implementat și testat. Verificatorul existent rămâne doar citit.
 
 **Closure:** fiecare caz adăugat trece original Extent / Fallback paritate și sonde independente de refuz fără reluarea operațiunilor comerciale. Acceptarea aplicației saga necesită încă propria execuție în direct.
+
+## J2-PACKAGE-COHESION-20261209
+
+Testul de guvernanță al reactorului apelează acum regula J0 publicată pentru pachetele Java declarate în sursele de producție și test. Cele cinci teste focalizate au trecut. Al nouălea fișier din modulul de validare anterior omis a generat diagnosticul așteptat.
