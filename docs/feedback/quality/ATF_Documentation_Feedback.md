@@ -33,3 +33,7 @@ The [review package](../../../atf-test-eventuate/src/main/java/atf/eventuate/rev
 - Keep concurrent resume and crash-before-result recovery outside any exactly-once claim unless a durable atomic protocol is implemented and tested. The existing verifier remains read-only.
 
 **Closure:** each added case passes original Extent/fallback parity and independent refusal probes without rerunning business operations. Application saga acceptance still requires its own live execution.
+
+## J2-PACKAGE-COHESION-20261209
+
+The reactor ownership test now calls the published J0 rule over declared Java packages in production and test source sets. Five focused tests passed. A ninth file under the previously omitted validation module produced the expected package diagnostic.

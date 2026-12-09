@@ -119,3 +119,25 @@ testChanges:
 [Original historical YAML](../../config/provenance/test-change-controls.yaml) preserves original IDs, bases, reasons and expiry without rebasing them to this deployment. Historical ineligible records are not current authorization. The current [manifest](../../lib/library-provenance.json) records archive identity.
 
 [Native policy](../../atf-tests/README.md#test-change-control) · [Workspace rules](../execution/ATF_Workspace_Rules.md)
+
+## J2-PACKAGE-COHESION-20261209
+
+```yaml
+testChanges:
+  - id: J2-PACKAGE-COHESION-20261209-EN
+    status: VERIFIED
+    base: aaeb57e00e253c7baebe6b8bc1fdbe4ea40c4620
+    expires: '2027-03-09'
+    reason: Reuse the published J0 cohesion rule and cover all authored Maven source roots in J2.
+    proof: mvn -B -ntp -pl atf-tests -am "-Dtest=J2OwnershipGovernanceTest,TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/j2/governance/J2OwnershipGovernanceTest.java
+  - id: J2-PACKAGE-COHESION-20261209-RO
+    status: VERIFIED
+    base: f4d4417424b98842e1dbdb837a0dd5bf9bb2cd34
+    expires: '2027-03-09'
+    reason: Reuse the published J0 cohesion rule and cover all authored Maven source roots in J2.
+    proof: mvn -B -ntp -pl atf-tests -am "-Dtest=J2OwnershipGovernanceTest,TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/j2/governance/J2OwnershipGovernanceTest.java
+```

@@ -1,9 +1,15 @@
 package atf.j2.governance;
+import atf.api.tests.governance.layers.AtfJavaSourceInventory;
 import atf.core.files.AtfJavaSourceReferences;
+import atf.governance.jvm.JavaSourceContext;
+import atf.governance.packages.PackageCohesionRules;
 import atf.testkit.AtfComponentTest;
 import org.junit.jupiter.api.Test;
 import java.nio.file.*;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import static org.junit.jupiter.api.Assertions.*;
 @AtfComponentTest
 public class J2OwnershipGovernanceTest {
@@ -43,10 +49,26 @@ public class J2OwnershipGovernanceTest {
     }
     @Test void keepsNewPackagesCohesiveAndNonempty() throws Exception {
         Path root = J2Project.root();
-        for (String source : List.of("atf-test-eventuate/src/main/java", "atf-test-eventuate/src/test/java", "atf-tests/src/test/java/atf/j2/governance")) {
-            var packages = atf.core.files.AtfJavaSourceInventory.packages(root.resolve(source));
-            assertFalse(packages.isEmpty());
-            packages.forEach((name, files) -> assertTrue(files.size() <= 8, name + " has " + files.size() + " classes"));
+        J2Project.requireDeployment(root);
+        var production = AtfJavaSourceInventory.mainSources(root);
+        var tests = AtfJavaSourceInventory.testSources(root);
+        assertFalse(production.isEmpty(), "J2 must contain governed production sources");
+        assertFalse(tests.isEmpty(), "J2 must contain governed test sources");
+
+        Map<Path, String> sourceSets = new TreeMap<>();
+        production.forEach(file -> sourceSets.put(file, "main"));
+        tests.forEach(file -> sourceSets.put(file, "test"));
+        Map<String, List<String>> packages = new TreeMap<>();
+        try (var context = JavaSourceContext.analyze(root, List.copyOf(sourceSets.keySet()))) {
+            for (var source : context.sources()) {
+                Path relative = source.relativePath();
+                String packageName = source.facts().packageName();
+                assertFalse(packageName.isBlank(), () -> "GOV-COHESION: declare the package of " + relative);
+                String key = relative.getName(0) + ":" + sourceSets.get(root.resolve(relative)) + ":" + packageName;
+                packages.computeIfAbsent(key, ignored -> new ArrayList<>()).add(relative.toString().replace('\\', '/'));
+            }
         }
+        var findings = PackageCohesionRules.check(packages, 8, Map.of());
+        assertTrue(findings.isEmpty(), () -> "GOV-COHESION: split the named J2 packages by ownership: " + findings);
     }
 }
