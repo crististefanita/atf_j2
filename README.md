@@ -62,10 +62,15 @@ flowchart LR
 
 Rulați build-urile agentului dintr-un checkout Git temporar nou, rezervat execuției, în TMP.
 
+<details>
+<summary><strong>Rulează guvernanța și verificările de componentă Eventuate</strong></summary>
+
 ```powershell
 mvn -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 mvn -B -ntp -pl atf-test-eventuate -am "-Dtest=EventuateComponentSuite,EventuateSqlComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
+
+</details>
 
 Comenzile pentru componente folosesc date de test și H2. Laboratorul LIVE se activează separat. [Testarea](docs/testing/ATF_Testing_Guide.md) descrie selecțiile și limitele lor.
 
