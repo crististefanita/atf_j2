@@ -1,15 +1,56 @@
-# Controalele privind schimbarea de încercare
+# Registrul schimbărilor de teste J2
+
+<a id="controalele-privind-schimbarea-de-încercare"></a>
 
 ## Pe scurt
 
-Controalele exacte ale traseului se referă la modificări protejate la o bază Git reală imuabilă, expirare, motiv și o comandă reproductibilă. O comandă într-un control este o dovadă propusă, mai degrabă decât o chitanță de execuție trecătoare.
+Testele și controalele locale aparțin proiectului J2. J0 întreține regulile și bibliotecile comune.
+
+<a id="test-change-review"></a>
+
+## Revizuirea unei schimbări
+
+J2 protejează POM-urile și sursele de test din domeniul politicii locale. Responsabilul declară baza Git, căile exacte, motivul, termenul și selecția Maven.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Revizuirea unei schimbări de test
+    accDescr: Baza și calea aleg controlul. Proba nativă susține intrarea din registru.
+    Scope["Diferență revizuită"] -->|alege| Control["Control local"]
+    Control -->|indică| Proof["Probă JUnit"]
+    Proof -->|susține| Record["Registru"]
+```
+
+<details>
+<summary><strong>Legendă — domeniu, probă și registru</strong></summary>
+
+- Politica J2 stabilește căile protejate. Mutarea se tratează ca ștergere și adăugare. Pentru ștergere, controlul declară `allowDelete`.
+- Testul JUnit verifică dacă fiecare cale modificată are un singur control eligibil pentru baza și termenul declarate.
+- Păstrează XML-ul Surefire al probei relevante. Mută controlul verificat din feedback în registru.
+
+</details>
+
+<details>
+<summary><strong>Referințe — domeniu și verificare</strong></summary>
+
+- [Domeniul căilor protejate](../../atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java)
+- [Proba nativă](../../atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeGovernanceTest.java)
+- [Feedbackul responsabilului](../feedback/README.md)
+- [Registrul bibliotecii J0](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md)
+
+</details>
+
+<details>
+<summary><strong>Rulează verificarea nativă</strong></summary>
+
+```powershell
+mvn -B -ntp -pl atf-tests -am "-Dtest=TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=$base" "-Dsurefire.failIfNoSpecifiedTests=false" test
+```
+
+</details>
 
 ## Controale curente
-
-- Activitatea activa apartine [feedbackul proprietarului](../feedback/quality/ATF_Documentation_Feedback.md)sale.
-- După verificare cu succes, mutați același control aici ca VERIFIED.
-- Scoateți-l numai atunci când diff revizuit nu mai conține aceste căi.
-- Redenumirile au nevoie de ambele căi exacte; ștergerea necesită allowDeleteexplicit.
 
 <details>
 <summary>Control verificat — Documentația J2, diagramele și revizuirea dovezilor locale</summary>
