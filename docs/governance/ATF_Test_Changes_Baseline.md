@@ -2,14 +2,53 @@
 
 ## At a glance
 
-Exact-path controls relate protected changes to a real immutable Git base, expiry, reason and a reproducible command. A command in a control is a proposed proof, rather than a passing execution receipt.
+Local tests and controls belong to J2. J0 maintains the shared rules and libraries.
+
+<a id="test-change-review"></a>
+
+## Reviewing a change
+
+J2 protects POMs and test sources in the scope of its local policy. The owner declares the Git base, exact paths, reason, expiry and Maven selection.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Reviewing a test change
+    accDescr: The base and path select the control. The native result supports the register entry.
+    Scope["Reviewed diff"] -->|selects| Control["Local control"]
+    Control -->|names| Proof["JUnit proof"]
+    Proof -->|supports| Record["Register"]
+```
+
+<details>
+<summary><strong>Legend — scope, proof and register</strong></summary>
+
+- J2 policy defines protected paths. Treat moves as deletion and addition. A deletion requires `allowDelete` on its control.
+- The JUnit gate checks for exactly one eligible control per changed path against the declared base and expiry.
+- Retain the Surefire XML from the relevant selection. Move the verified control from feedback into the register.
+
+</details>
+
+<details>
+<summary><strong>References — scope and verification</strong></summary>
+
+- [Protected path scope](../../atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java)
+- [Native check](../../atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeGovernanceTest.java)
+- [Owner feedback](../feedback/README.md)
+- [J0 library register](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
+
+</details>
+
+<details>
+<summary><strong>Run the native check</strong></summary>
+
+```powershell
+mvn -B -ntp -pl atf-tests -am "-Dtest=TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=$base" "-Dsurefire.failIfNoSpecifiedTests=false" test
+```
+
+</details>
 
 ## Current controls
-
-- Active work belongs to its [owner feedback](../feedback/quality/ATF_Documentation_Feedback.md).
-- After successful verification, move the same control here as VERIFIED.
-- Remove it only when the reviewed diff no longer contains those paths.
-- Renames need both exact paths; deletion requires explicit allowDelete.
 
 <details>
 <summary>Verified control — J2 documentation, diagrams and local evidence review</summary>
