@@ -29,6 +29,8 @@ function edition(revision) {
 
 const anchors = source => [...source.matchAll(/<a\s+(?:id|name)="([^"]+)"[^>]*>/g)].map(match=>match[1]);
 const target = /\]\(([^\s()]+)(?:\s+"[^"]*")?\)/g;
+const j0Edition = /^(https:\/\/github\.com\/crististefanita\/atf_j0\/(?:blob|tree)\/)main_RO\//;
+const editionLinks = source => links(source).map(link => link.replace(j0Edition, '$1main/'));
 const reference = /^\s*\[[^\]\n]+\]:\s+(\S+)/gm;
 const links = source => [...source.matchAll(target), ...source.matchAll(reference)].map(m=>m[1]);
 const inline = source => [...source.matchAll(/(`+)([^\n]*?)\1/g)].map(m=>m[2]);
@@ -37,6 +39,8 @@ const technicalLiterals = source => (source.replace(/https?:\/\/[^\s)>]+|\]\([^)
 const slug = line => line.toLowerCase().trim().replace(/<[^>]+>/g,'').replace(/[^\p{L}\p{N}\p{M} _-]/gu,'').replaceAll(' ','-');
 
 function topology(line) {
+    const accessibility = /^(\s*acc(?:Title|Descr):)\s*\S/.exec(line);
+    if (accessibility) return accessibility[1];
     if (/^\s*(?:%%|classDef|style|linkStyle)\b/.test(line)) return line;
     return line.replace(/"[^"]*"/g,'""').replace(/\|[^|]*\|/g,'||')
         .replace(/\bas (.+)$/,'as ').replace(/^(\s*\w+\s*(?:->>|-->>|-->|->)\s*\w+\s*:\s*).+$/,'$1');
@@ -117,7 +121,7 @@ for (const path of new Set([...en.markdown.keys(), ...ro.markdown.keys()])) {
     for (const [label, a, b] of [
         ['headings, lists, tables, disclosures and paragraph structure',before.shape,after.shape],
         ['commands and Mermaid topology',before.code,after.code],
-        ['relative link targets',links(before.prose),links(after.prose)],
+        ['link targets',editionLinks(before.prose),editionLinks(after.prose)],
         ['stable anchors',anchors(before.prose),anchors(after.prose)],
         ['inline code',inline(before.prose),inline(after.prose)],
         ['technical literals',technicalLiterals(before.prose),technicalLiterals(after.prose)],

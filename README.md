@@ -62,10 +62,15 @@ flowchart LR
 
 Run agent builds from a fresh owned Git staging directory in TMP.
 
+<details>
+<summary><strong>Run governance and Eventuate component checks</strong></summary>
+
 ```powershell
 mvn -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 mvn -B -ntp -pl atf-test-eventuate -am "-Dtest=EventuateComponentSuite,EventuateSqlComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
+
+</details>
 
 The component commands use fixtures and H2; they do not activate the LIVE laboratory. [Testing](docs/testing/ATF_Testing_Guide.md) identifies selections and their limits.
 

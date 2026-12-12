@@ -1,5 +1,7 @@
 # Test-change controls
 
+<a id="controalele-privind-schimbarea-de-încercare"></a>
+
 ## At a glance
 
 Local tests and controls belong to J2. J0 maintains the shared rules and libraries.
