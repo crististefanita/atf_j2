@@ -12,6 +12,12 @@ Raportarea publică datele, comparațiile și verdictul apelantului către Exten
 | HTTP observat | `request.execution(ReportExecutionEvidence)`, cu `ReportResponse` |
 | Capturi de ecran | `UiExtentReportSession`; PNG complet |
 
+## Pachetul Reporting adoptat
+
+[JAR-ul](atf-reporting-1.0.0-j34.jar) și [POM-ul](atf-reporting-1.0.0-j34.pom) se distribuie împreună. [Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j34/README.md) le leagă de sursă și de testele native.
+
+Build-ul proiectului selectează această versiune. Vezi [verificarea consumatorului](../release/reporting-j34/README.md).
+
 ## Exemplu minim
 
 Rula individual: `try (var run = open(output)) { publish(run, actual); }`. O suită păstrează run deschis și deschide un scenariu per invocare:

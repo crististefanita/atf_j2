@@ -7,7 +7,7 @@ J2 consumă șase perechi fizice JAR/POM . Java 21 și Maven rezolvă dependenț
 | Artifact selectat | Ghid | Responsabilitate |
 |---|---|---|
 | atf-core:1.0.0-c6 | [Nucleu](README.Core.md) | Configurație, HTTP, JSON și primitivele ciclului de viață |
-| atf-reporting:1.0.0-j27 | [Raportare](README.Reporting.md) | Porturi de probe publice și de extindere/retragere |
+| atf-reporting:1.0.0-j34 | [Raportare](README.Reporting.md) | Porturi de probe publice și de extindere/retragere |
 | atf-console:1.0.0-c3 | [Consolă](README.Console.md) | Diagnosticarea configurată a consolei |
 | atf-mock:1.0.0-m3 | [MockCity in New York USA](README.Mock.md) | Dispozitive de fixare finită determinantă HTTP |
 | atf-test-kit:1.0.0-k6 | [Kit de încercare](README.TestKit.md) | Comparații înregistrate și ciclul de viață neutru JUnit |
