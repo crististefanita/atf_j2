@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "outputs": [
+    {
+      "source": "config/atf.yaml",
+      "key": "outputDirectory",
+      "baseKey": "outputDirectoryBase"
+    }
+  ],
+  "nativeSources": [
+    {
+      "directory": "atf-test-eventuate/target/surefire-reports",
+      "kind": "test-results"
+    },
+    {
+      "directory": "atf-tests/target/surefire-reports",
+      "kind": "test-results"
+    }
+  ]
+}
