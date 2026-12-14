@@ -7,7 +7,7 @@ J2 consumes six physical JAR/POM pairs. Java 21 and Maven resolve their declared
 | Selected artifact | Guide | Responsibility |
 |---|---|---|
 | atf-core:1.0.0-c6 | [Core](README.Core.md) | Configuration, HTTP, JSON and lifecycle primitives |
-| atf-reporting:1.0.0-j27 | [Reporting](README.Reporting.md) | Public evidence ports and Extent/fallback |
+| atf-reporting:1.0.0-j34 | [Reporting](README.Reporting.md) | Public evidence ports and Extent/fallback |
 | atf-console:1.0.0-c3 | [Console](README.Console.md) | Configured console diagnostics |
 | atf-mock:1.0.0-m3 | [Mock](README.Mock.md) | Deterministic finite HTTP fixtures |
 | atf-test-kit:1.0.0-k6 | [Test Kit](README.TestKit.md) | Recorded comparisons and neutral JUnit lifecycle |
