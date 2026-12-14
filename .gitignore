@@ -15,3 +15,8 @@ atf-test-practice-shop/src/test/resources/practice-software-testing-registration
 .classpath
 .project
 .settings/
+
+# Test report output
+!/artifacts/
+/artifacts/*
+!/artifacts/README.md
