@@ -29,26 +29,7 @@ Kit de guvernare oferă o implementare a documentației portabile și a controal
 
 GOV-006 măsoară un profil neutru. Găsiți chitanța originală prin [sursă bibliotecă](README.md#shared-library-source) și utilizați acceptarea locală de mai sus pentru acest consumator.
 
-<details>
-<summary>GOV-006 — identitatea completă a primirii</summary>
-
-```text
-Library coordinate: atf.api:atf-governance-kit:1.0.0-g2
-Receipt SHA-256: 222f20f65a39a2a6b1eeeb98169f18d4599b59e8e1ea8e793dfead764b9c10ca
-```
-
-</details>
-
-<details>
-<summary>Identitate — hașișuri de publicare și sigiliu sursă</summary>
-
-```text
-JAR SHA-256: 1cfe8f7ed00d95f2b7c7774777999b4352700ebd5081dc2089a7c3dfa7ffd380
-POM SHA-256: 132016d169c57809219e34af18238e2319101f752e68c92140a274dd1de0f25f
-Source seal: 3fccaf7e3ddd67f94bd0a7b302a476b41c40531572c0c1c31801f6c3e5c27c8a
-```
-
-</details>
+Toolkitul Node separat verifică referințele proiectului. [Descriptorul local](../config/atf-documentation-tools.json) fixează arhiva, loaderul și manifestul.
 
 ## Contract verificabil
 
