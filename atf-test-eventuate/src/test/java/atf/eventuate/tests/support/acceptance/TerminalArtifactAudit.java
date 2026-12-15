@@ -61,8 +61,12 @@ final class TerminalArtifactAudit {
     private static List<java.util.regex.MatchResult> assertionSteps(String body) {
         var extent = Pattern.compile("(?is)<div class=\"card-header\"[^>]*>(?:(?!<div class=\"card-header\").)*?<span class=\"badge (pass|fail)-bg log [^\"]*\">(?:(?!<div class=\"card-header\").)*?Component assertions")
                 .matcher(body).results().toList();
-        return extent.isEmpty() ? Pattern.compile("<summary>Component assertions<span class=\"status status-([^\"]+)\"")
-                .matcher(body).results().toList() : extent;
+        if (!extent.isEmpty()) return extent;
+        return Pattern.compile("(?is)<summary\\b[^>]*>\\s*"
+                        + "(?:<span class=\"atf-disclosure-glyph\"[^>]*></span>\\s*)?"
+                        + "(?:<span class=\"se-title\"[^>]*>Component assertions</span>|Component assertions)\\s*"
+                        + "<span class=\"status status-([^\"]+)\"")
+                .matcher(body).results().toList();
     }
     private static void reject(String html, String name, boolean suite, String outcome, int attempts, String phase, boolean expected) {
         try { require(html, name, suite, outcome, attempts, phase, expected); }

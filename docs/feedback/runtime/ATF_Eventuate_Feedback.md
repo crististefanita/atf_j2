@@ -76,3 +76,28 @@ Definește unități explicite și limite pentru chei, câmpuri de plic și reț
 - contractele pure și acceptarea de obiecte de consum stabilesc dovezi delimitate, incomplete și adevărate.
 - Nu etichetați niciodată un prefix trunchiat COMPLETE sau aruncați în tăcere înregistrările străine.
 - Tamponarea clienților și reținerea ATF rămân bugete separate.
+
+<details>
+<summary><strong>Control tehnic pentru oracolul raportului terminal</strong></summary>
+
+```yaml
+testChanges:
+  - id: J2-TERMINAL-FALLBACK-ORACLE-EN
+    status: ACTIVE
+    base: 4f24bd58f8211f86732218b9a80b1c87d19cf01c
+    expires: 2027-01-05
+    reason: Bind assertion verdicts to their visible fallback summary after the library markup change.
+    proof: mvn -B -ntp -pl atf-test-eventuate -am -Dtest=EventuateTerminalEvidenceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/support/acceptance/TerminalArtifactAudit.java
+  - id: J2-TERMINAL-FALLBACK-ORACLE-RO
+    status: ACTIVE
+    base: f77443e2c47978268e7c29989b311df85f64e27d
+    expires: 2027-01-05
+    reason: Bind assertion verdicts to their visible fallback summary after the library markup change.
+    proof: mvn -B -ntp -pl atf-test-eventuate -am -Dtest=EventuateTerminalEvidenceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-test-eventuate/src/test/java/atf/eventuate/tests/support/acceptance/TerminalArtifactAudit.java
+```
+
+</details>
