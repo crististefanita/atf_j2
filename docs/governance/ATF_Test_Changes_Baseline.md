@@ -25,7 +25,7 @@ flowchart LR
 <details>
 <summary><strong>Legendă — domeniu, probă și registru</strong></summary>
 
-- Politica J2 stabilește căile protejate. Mutarea se tratează ca ștergere și adăugare. Pentru ștergere, controlul declară `allowDelete`.
+- J2 stabilește căile protejate. O mutare înseamnă ștergere și adăugare, cu `allowDelete` pe controlul ștergerii.
 - Testul JUnit verifică dacă fiecare cale modificată are un singur control eligibil pentru baza și termenul declarate.
 - Păstrează XML-ul Surefire al probei relevante. Mută controlul verificat din feedback în registru.
 

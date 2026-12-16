@@ -86,7 +86,7 @@ testChanges:
     status: ACTIVE
     base: 4f24bd58f8211f86732218b9a80b1c87d19cf01c
     expires: 2027-01-05
-    reason: Bind assertion verdicts to their visible fallback summary after the library markup change.
+    reason: Leagă verdictele aserțiunilor de rezumatul vizibil după schimbarea formatului bibliotecii.
     proof: mvn -B -ntp -pl atf-test-eventuate -am -Dtest=EventuateTerminalEvidenceTest -Dsurefire.failIfNoSpecifiedTests=false test
     paths:
       - atf-test-eventuate/src/test/java/atf/eventuate/tests/support/acceptance/TerminalArtifactAudit.java
@@ -94,10 +94,39 @@ testChanges:
     status: ACTIVE
     base: f77443e2c47978268e7c29989b311df85f64e27d
     expires: 2027-01-05
-    reason: Bind assertion verdicts to their visible fallback summary after the library markup change.
+    reason: Leagă verdictele aserțiunilor de rezumatul vizibil după schimbarea formatului bibliotecii.
     proof: mvn -B -ntp -pl atf-test-eventuate -am -Dtest=EventuateTerminalEvidenceTest -Dsurefire.failIfNoSpecifiedTests=false test
     paths:
       - atf-test-eventuate/src/test/java/atf/eventuate/tests/support/acceptance/TerminalArtifactAudit.java
+```
+
+</details>
+
+<details>
+<summary><strong>Revizie activă · adoptarea Governance Kit</strong></summary>
+
+```yaml
+testChanges:
+  - id: J2-GOVERNANCE-G20-EN
+    status: ACTIVE
+    base: d5df61c6228ab815ff43d7c38b9ab5cd340bca6c
+    expires: 2026-12-30
+    reason: Leagă perechea Governance Kit calificată și fixează inventarul surselor de test Reporting independente.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/j2/governance/J2DeploymentGovernanceTest.java
+      - pom.xml
+  - id: J2-GOVERNANCE-G20-RO
+    status: ACTIVE
+    base: 149dbfdacaf3afc5c1745e7791c2aca1e87a1c44
+    expires: 2026-12-30
+    reason: Leagă perechea Governance Kit calificată și fixează inventarul surselor de test Reporting independente.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/j2/governance/J2DeploymentGovernanceTest.java
+      - pom.xml
 ```
 
 </details>

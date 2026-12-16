@@ -1,42 +1,42 @@
 <a id="governance-kit"></a>
-# Guvernanță Kit
+# Governance Kit — reguli comune, politici locale
 
 ## Pe scurt
 
-Kit de guvernare oferă o implementare a documentației portabile și a controalelor sursei. Proiectul consumatoare păstrează inventarul, profilul explicit și testele JUnit care decid acceptarea.
+Governance Kit oferă reguli reutilizabile pentru documentație și cod sursă. J2 stabilește inventarul și profilul local și decide acceptarea prin teste JUnit.
 
-| Responsabilitate | Responsabil | Limite |
+| Responsabilitate | Responsabil | Domeniu |
 |---|---|---|
-| Algoritmi, diagnostice și regresii negative | Bibliotecă | Fără norme de aplicare |
-| Module, excepții și cerințe suplimentare | Consumator | Nu există algoritmi copiați |
-| JUnit Selectarea și dovada executării | Ambalaj local | Nicio descoperire implicită a testului de la un JAR |
+| Algoritmi, diagnostice și probe negative | Bibliotecă | Reguli reutilizabile |
+| Module, excepții și cerințe suplimentare | Consumator | Politica proiectului |
+| Selecția JUnit și dovada executării | Adaptor local | Suitele declarate de J2 |
 
 ## Integrare
 
-- Coordonare: `atf.api:atf-governance-kit:1.0.0-g19`; Java 21, fără dependență JUnit .
-- Dependența neutră `atf.api:atf-core:1.0.0-c6` furnizează analiza lexică existentă. Este separată de orice modul de bază definit de consumator.
-- A se indica biblioteca în domeniul de aplicare `test` . Utilizați `compile` numai pentru adaptoarele `src/main` într-un modul de susținere a încercării; nu o expediați cu aplicația.
-- Păstrează JAR/POM pereche în `lib/`Maven. `validate` instalează actual POM cu dependențele sale; nu generați un gol POM.
+- Coordonata `atf.api:atf-governance-kit:1.0.0-g20` necesită Java 21. JUnit aparține suitelor consumatorului.
+- Dependența neutră `atf.api:atf-core:1.0.0-c6` furnizează analiza lexicală. Modulele Core ale consumatorului își păstrează propriul rol.
+- Declară biblioteca în scope `test`. Folosește `compile` pentru adaptoarele din `src/main` ale unui modul de suport al testelor.
+- Păstrează perechea JAR/POM în `lib/`. Faza Maven `validate` instalează POM-ul original cu dependențele sale.
 
 <a id="publication-evidence"></a>
 ## Dovezi de publicare
 
-| Domeniu | Dovezi actuale |
+| Domeniu | Dovadă |
 |---|---|
-| Pereche selectată | [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom) |
-| Calificarea nativă a producătorului | Teste 198 ; defecțiuni/eroare 0 /scuipat |
-| Acceptarea de către consumatori | Ambalaje originale, profile și oracole executa separat |
+| Perechea selectată | [JAR g20](atf-governance-kit-1.0.0-g20.jar) · [POM g20](atf-governance-kit-1.0.0-g20.pom) |
+| Calificarea producătorului | [Proveniența pachetului](library-provenance.json) atestă sursa și rezultatul nativ |
+| Acceptarea locală | J2 rulează adaptoarele, profilul și verificările sale |
 
-GOV-006 măsoară un profil neutru. Găsiți chitanța originală prin [sursă bibliotecă](README.md#shared-library-source) și utilizați acceptarea locală de mai sus pentru acest consumator.
+Mecanismele comune se află în [sursa bibliotecii](README.md#shared-library-source). J2 verifică pachetul încărcat și profilul propriu.
 
-Toolkitul Node separat verifică referințele proiectului. [Descriptorul local](../config/atf-documentation-tools.json) fixează arhiva, loaderul și manifestul.
+Toolkitul Node verifică referințele între proiecte. [Descriptorul local](../config/atf-documentation-tools.json) fixează arhiva, loaderul și manifestul.
 
 ## Contract verificabil
 
-O rădăcină greșită, inventar necesar gol sau regula obligatorie neexecutată ID trebuie să oprească verificarea. Constatări păstrează codul de regulă, calea, linia, observare, cerință și indiciu de reparații.
+O rădăcină greșită, un inventar obligatoriu gol sau o regulă obligatorie neexecutată opresc verificarea. Diagnosticul indică regula, calea, linia, observația, cerința și remedierea.
 
-Testele locale invocă reguli comune și păstrează elementele lor negative. Adăugați în mod explicit o regulă specifică proiectului; aceasta nu trebuie să înlocuiască norma comună prevăzută.
+Testele locale rulează regulile comune și păstrează probele negative. Declară regulile specifice proiectului în profilul J2 și rulează întregul set obligatoriu.
 
 ## Întreținere
 
-A se vedea [contract de distribuție și acceptare](../docs/governance/ATF_Governance_Library.md) pentru proprietatea, verificarea încărcată-binară și limitele de probe. Menține modificările algoritmice și regresiile lor la producător; politicile de produs rămân locale.
+[Contractul de distribuție și acceptare](../docs/governance/ATF_Governance_Library.md) descrie responsabilitățile, verificarea pachetului încărcat și limitele dovezii. Producătorul menține algoritmii și regresiile lor, iar J2 menține politica produsului.

@@ -30,7 +30,7 @@
         <atf.console.version>1.0.0-c3</atf.console.version>
         <atf.mock.version>1.0.0-m3</atf.mock.version>
         <atf.testkit.version>1.0.0-k6</atf.testkit.version>
-        <atf.governancekit.version>1.0.0-g19</atf.governancekit.version>
+        <atf.governancekit.version>1.0.0-g20</atf.governancekit.version>
         <atf.test.heap.max>2g</atf.test.heap.max>
     </properties>
 
