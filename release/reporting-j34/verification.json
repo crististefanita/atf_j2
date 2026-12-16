@@ -1,7 +1,5 @@
 {
   "project": "atf_j2",
-  "edition": "main",
-  "sourceBase": "0558eedb3f0eb1dd7a247cee79f08f251ce2045d",
   "package": {
     "coordinate": "atf.api:atf-reporting:1.0.0-j34",
     "jar": "lib/atf-reporting-1.0.0-j34.jar",
@@ -9,52 +7,16 @@
     "pom": "lib/atf-reporting-1.0.0-j34.pom",
     "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0"
   },
-  "checks": {
-    "scope": "native Maven tests and packaged-JAR probe",
-    "selector": "ReportingGovernanceSurfaceTest,EventuateTerminalEvidenceTest",
-    "nativeTests": [
-      {
-        "cases": [
-          "alteredPublishedBytesCannotReuseTheOriginalProvenance(String)[1]",
-          "alteredPublishedBytesCannotReuseTheOriginalProvenance(String)[2]",
-          "alteredPublishedBytesCannotReuseTheOriginalProvenance(String)[3]",
-          "flatDistributionCannotSubstituteANestedArtifact",
-          "aRehashedButMissingNativeCatalogIsRejected",
-          "coherentPackagingDoesNotAuthorizeAnAtfProductionDependency",
-          "theMinimalLibraryRetainsItsPairAndProvenanceInLib",
-          "liveReportingUsesItsDeclaredSurface",
-          "aCoherentButWrongCoordinateIsRejectedBeforeLoading",
-          "undeclaredCoreReferencesAreDetectedInTheBytecode",
-          "packagedOwnershipAndLoadedIdentityAreIndependentControls",
-          "aDirectoryCannotSatisfyARequiredSourceFile"
-        ],
-        "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
-        "sha256": "925065c50486dab554126da56a7a20a2a3a4dc08efeae4df55cb433eed1291df"
-      },
-      {
-        "cases": [
-          "capturesTheOriginalTerminalSnapshotOnceWithoutAResponse(String)[1]",
-          "capturesTheOriginalTerminalSnapshotOnceWithoutAResponse(String)[2]",
-          "capturesTheOriginalTerminalSnapshotOnceWithoutAResponse(String)[3]",
-          "capturesTheOriginalTerminalSnapshotOnceWithoutAResponse(String)[4]",
-          "capturesTheOriginalTerminalSnapshotOnceWithoutAResponse(String)[5]",
-          "successfulResultSinkFailureIsNotRecapturedAsATransportFailure",
-          "encodingErrorsWithoutSnapshotDoNotInventTerminalEvidence",
-          "preservesCompletedThenTerminalOrderAndDoesNotLeakIntoAnotherInvocation",
-          "selfSuppressionIsAvoidedAndMutationIsNotReplayed",
-          "captureFailureIsSuppressedOnTheSameOriginalExceptionWithoutReexecution",
-          "phaseScopesRestoreOwnershipAfterFailureAndKeepSnapshotsInTheirOwnPhase"
-        ],
-        "class": "atf.eventuate.tests.unit.EventuateTerminalEvidenceTest",
-        "sha256": "4148f4b88d2b0248293d8b466947fab3ca03bbcae3532869a0daa8fa9f8fbc54"
-      }
-    ],
-    "packagedJarProbe": {
-      "codeSourceVerified": true,
-      "plainComparisonPreserved": true,
-      "basicCredentialMasked": true
+  "editions": [
+    {
+      "edition": "main",
+      "path": "verification.en.json",
+      "sha256": "947ba6b97246f855aefe42e15014638ce6a7dbaa7e94adb270508d25589966a3"
     },
-    "runId": "6d647751-903c-4b7a-9385-35eec53c29bb",
-    "mavenLogSha256": "8ad9f80ba57ce44b3f57a035bb6b2b0ccc2327a64725910a36e8edc74bc9f961"
-  }
+    {
+      "edition": "main_RO",
+      "path": "verification.ro.json",
+      "sha256": "fee6d6773573662f22bcdb9d6b0cdf32a1aa4105e13989af85d3b616eaeffb6d"
+    }
+  ]
 }

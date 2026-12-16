@@ -25,7 +25,7 @@ flowchart LR
 <details>
 <summary><strong>Legend — scope, proof and register</strong></summary>
 
-- J2 policy defines protected paths. Treat moves as deletion and addition. A deletion requires `allowDelete` on its control.
+- J2 defines the protected paths. A move counts as deletion and addition, and the deletion requires `allowDelete`.
 - The JUnit gate checks for exactly one eligible control per changed path against the declared base and expiry.
 - Retain the Surefire XML from the relevant selection. Move the verified control from feedback into the register.
 

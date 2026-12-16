@@ -101,3 +101,32 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Active review · Governance Kit adoption</strong></summary>
+
+```yaml
+testChanges:
+  - id: J2-GOVERNANCE-G20-EN
+    status: ACTIVE
+    base: d5df61c6228ab815ff43d7c38b9ab5cd340bca6c
+    expires: 2026-12-30
+    reason: Bind the qualified Governance Kit pair and keep the independent Reporting source allowlist exact.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/j2/governance/J2DeploymentGovernanceTest.java
+      - pom.xml
+  - id: J2-GOVERNANCE-G20-RO
+    status: ACTIVE
+    base: 149dbfdacaf3afc5c1745e7791c2aca1e87a1c44
+    expires: 2026-12-30
+    reason: Bind the qualified Governance Kit pair and keep the independent Reporting source allowlist exact.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/j2/governance/J2DeploymentGovernanceTest.java
+      - pom.xml
+```
+
+</details>

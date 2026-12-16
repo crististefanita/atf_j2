@@ -11,7 +11,7 @@ J2 consumes six physical JAR/POM pairs. Java 21 and Maven resolve their declared
 | atf-console:1.0.0-c3 | [Console](README.Console.md) | Configured console diagnostics |
 | atf-mock:1.0.0-m3 | [Mock](README.Mock.md) | Deterministic finite HTTP fixtures |
 | atf-test-kit:1.0.0-k6 | [Test Kit](README.TestKit.md) | Recorded comparisons and neutral JUnit lifecycle |
-| atf-governance-kit:1.0.0-g19 | [Governance Kit](README.Governance.md) | Portable checks invoked by native consumer tests |
+| atf-governance-kit:1.0.0-g20 | [Governance Kit](README.Governance.md) | Portable checks invoked by native consumer tests |
 
 ## Integration
 

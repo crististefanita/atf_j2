@@ -13,7 +13,7 @@ Governance Kit provides one implementation of portable documentation and source 
 
 ## Integration
 
-- Coordinate: `atf.api:atf-governance-kit:1.0.0-g19`; Java 21, with no JUnit runtime dependency.
+- Coordinate: `atf.api:atf-governance-kit:1.0.0-g20`; Java 21, with no JUnit runtime dependency.
 - Neutral dependency `atf.api:atf-core:1.0.0-c6` supplies the existing lexical analysis. It is separate from any consumer-defined Core module.
 - Declare the library in `test` scope. Use `compile` only for `src/main` adapters in a test-support module; do not ship it with the application.
 - Keep the JAR/POM pair in `lib/`. Maven `validate` installs the actual POM with its dependencies; do not generate an empty POM.
@@ -23,11 +23,11 @@ Governance Kit provides one implementation of portable documentation and source 
 
 | Scope | Current evidence |
 |---|---|
-| Selected pair | [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom) |
-| Producer native qualification | 198 tests; 0 failures/errors/skipped |
+| Selected pair | [JAR g20](atf-governance-kit-1.0.0-g20.jar) · [POM g20](atf-governance-kit-1.0.0-g20.pom) |
+| Producer qualification | [Package provenance](library-provenance.json) records the source seal and native result |
 | Consumer acceptance | Original wrappers, profile and oracles execute separately |
 
-GOV-006 measures a neutral profile. Find the original receipt through the [library source](README.md#shared-library-source) and use the local acceptance above for this consumer.
+The [library source](README.md#shared-library-source) provides the shared mechanisms. J2 verifies the loaded package and its own profile.
 
 The separate Node toolkit runs project-reference checks. Its [local descriptor](../config/atf-documentation-tools.json) pins the archive, loader and manifest.
 

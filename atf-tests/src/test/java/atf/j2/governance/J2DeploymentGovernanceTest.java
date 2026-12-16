@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.*;
+import java.util.Locale;
 import java.util.zip.ZipFile;
 import static org.junit.jupiter.api.Assertions.*;
 @AtfComponentTest
@@ -53,8 +54,8 @@ public class J2DeploymentGovernanceTest {
         assertEquals("atf.api:atf-reporting:" + version, provenance.path("coordinate").asText());
         Path jar = root.resolve("lib/atf-reporting-" + version + ".jar");
         Path pom = root.resolve("lib/atf-reporting-" + version + ".pom");
-        assertEquals(provenance.path("binarySha256").asText(), J2Project.sha256(jar));
-        assertEquals(provenance.path("publishedPomSha256").asText(), J2Project.sha256(pom));
+        assertEquals(provenance.path("binarySha256").asText().toUpperCase(Locale.ROOT), J2Project.sha256(jar));
+        assertEquals(provenance.path("publishedPomSha256").asText().toUpperCase(Locale.ROOT), J2Project.sha256(pom));
         Path loaded = Path.of(atf.reporting.configuration.ReportingSettings.class.getProtectionDomain().getCodeSource().getLocation().toURI());
         assertTrue(Files.isRegularFile(loaded)); assertEquals(J2Project.sha256(jar), J2Project.sha256(loaded));
         try (var archive = new ZipFile(jar.toFile())) {

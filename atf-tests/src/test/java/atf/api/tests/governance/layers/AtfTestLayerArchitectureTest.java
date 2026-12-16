@@ -57,8 +57,9 @@ public class AtfTestLayerArchitectureTest {
             "ReportingStandaloneResourceAutonomyTest.java",
             "ReportConfigurationLayoutTest.java",
             "ReportingStandaloneTagCompatibilityTest.java",
-            "StandaloneBoundaryRules.java", "StandaloneBoundaryRulesTest.java",
-            "ReportingModuleSource.java", "ReportingSourceArchitectureTest.java");
+            "StandaloneBoundaryRulesTest.java",
+            "ReportingSourceArchitectureTest.java", "UiUnifiedFlowProjectionTest.java",
+            "ReportingPublicApiContractTest.java", "ReportingAdapterCapabilitiesTest.java");
 
     @Test
     void testInventoryUsesConfiguredAndDefaultMavenRoots(@TempDir Path root) throws Exception {

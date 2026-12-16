@@ -1,0 +1,60 @@
+{
+  "project": "atf_j2",
+  "edition": "main_RO",
+  "sourceBase": "58b2cf775c6c300effd8d112b703618d4bae0fb8",
+  "package": {
+    "coordinate": "atf.api:atf-reporting:1.0.0-j34",
+    "jar": "lib/atf-reporting-1.0.0-j34.jar",
+    "jarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4",
+    "pom": "lib/atf-reporting-1.0.0-j34.pom",
+    "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0"
+  },
+  "checks": {
+    "scope": "native Maven tests and packaged-JAR probe",
+    "selector": "ReportingGovernanceSurfaceTest,EventuateTerminalEvidenceTest",
+    "nativeTests": [
+      {
+        "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+        "sha256": "4d146e356af2e05c8c2c932998e21f9f715da9ff5228f0c239186a39d80bea5b",
+        "cases": [
+          "alteredPublishedBytesCannotReuseTheOriginalProvenance(String)[1]",
+          "alteredPublishedBytesCannotReuseTheOriginalProvenance(String)[2]",
+          "alteredPublishedBytesCannotReuseTheOriginalProvenance(String)[3]",
+          "flatDistributionCannotSubstituteANestedArtifact",
+          "aRehashedButMissingNativeCatalogIsRejected",
+          "coherentPackagingDoesNotAuthorizeAnAtfProductionDependency",
+          "theMinimalLibraryRetainsItsPairAndProvenanceInLib",
+          "liveReportingUsesItsDeclaredSurface",
+          "aCoherentButWrongCoordinateIsRejectedBeforeLoading",
+          "undeclaredCoreReferencesAreDetectedInTheBytecode",
+          "packagedOwnershipAndLoadedIdentityAreIndependentControls",
+          "aDirectoryCannotSatisfyARequiredSourceFile"
+        ]
+      },
+      {
+        "class": "atf.eventuate.tests.unit.EventuateTerminalEvidenceTest",
+        "sha256": "60dba96e8334bab7b455d5e81b5346295e770bdcffd18f49a959b7cf93f93bdb",
+        "cases": [
+          "capturesTheOriginalTerminalSnapshotOnceWithoutAResponse(String)[1]",
+          "capturesTheOriginalTerminalSnapshotOnceWithoutAResponse(String)[2]",
+          "capturesTheOriginalTerminalSnapshotOnceWithoutAResponse(String)[3]",
+          "capturesTheOriginalTerminalSnapshotOnceWithoutAResponse(String)[4]",
+          "capturesTheOriginalTerminalSnapshotOnceWithoutAResponse(String)[5]",
+          "successfulResultSinkFailureIsNotRecapturedAsATransportFailure",
+          "encodingErrorsWithoutSnapshotDoNotInventTerminalEvidence",
+          "preservesCompletedThenTerminalOrderAndDoesNotLeakIntoAnotherInvocation",
+          "selfSuppressionIsAvoidedAndMutationIsNotReplayed",
+          "captureFailureIsSuppressedOnTheSameOriginalExceptionWithoutReexecution",
+          "phaseScopesRestoreOwnershipAfterFailureAndKeepSnapshotsInTheirOwnPhase"
+        ]
+      }
+    ],
+    "packagedJarProbe": {
+      "codeSourceVerified": true,
+      "plainComparisonPreserved": true,
+      "basicCredentialMasked": true
+    },
+    "runId": "9b7c0a7e-3806-4794-8900-51c56112e68b",
+    "mavenLogSha256": "d74bef9f625132a02a88e0bf1ca61c3ca2f60d860293dd3d1294964496f45e76"
+  }
+}
